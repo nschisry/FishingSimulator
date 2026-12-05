@@ -254,7 +254,10 @@ public class FishingSystem {
         int[] baseChance;
 
         if (quality <= 0) {
-            baseChance = new int[]{75, 18, 5, 1, 1};
+            // Bare Hook: คูณ 2 ทุกระดับยกเว้น Legendary (= Legendary เหลือครึ่งเดียว)
+            // เดิม {75, 18, 5, 1, 1} ทำให้โซนไกลสุดได้ Legendary 4.8% มากกว่า Basic Bait (3.7%)
+            // ตอนนี้ได้ 2.4% เหยื่อฟรีจึงได้ปลาหายากน้อยกว่าเหยื่อที่ซื้อเสมอ
+            baseChance = new int[]{150, 36, 10, 2, 1};
         } else if (quality == 1) {
             baseChance = new int[]{60, 25, 10, 4, 1};
         } else if (quality == 2) {

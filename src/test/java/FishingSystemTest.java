@@ -179,4 +179,27 @@ public class FishingSystemTest {
         assertTrue(shinyCount >= 200);
         assertTrue(shinyCount <= 400);
     }
+
+    @Test
+    void bareHookGetsFewerLegendaryThanBasicBait() {
+        // เหยื่อฟรี (Bare Hook) ต้องได้ Legendary น้อยกว่า Basic Bait แม้เหวี่ยงไกลสุด (โซน 4)
+        // ค่าที่คาดไว้: Bare Hook ประมาณ 2.4%, Basic Bait ประมาณ 3.7%
+        FishingSystem seeded = new FishingSystem(new Random(42));
+        Bait bareHook = new Bait("Bare Hook", 0, 0);
+        Bait basicBait = new Bait("Basic Bait", 8, 1);
+
+        int bareHookLegendary = 0;
+        int basicLegendary = 0;
+
+        for (int i = 0; i < 20000; i++) {
+            if (seeded.catchFish(bareHook, 1.0, true, false).getRarity().equals("Legendary")) {
+                bareHookLegendary++;
+            }
+            if (seeded.catchFish(basicBait, 1.0, true, false).getRarity().equals("Legendary")) {
+                basicLegendary++;
+            }
+        }
+
+        assertTrue(bareHookLegendary < basicLegendary);
+    }
 }
