@@ -53,3 +53,4 @@ Claude outputs/
 .idea/gradle.xml
 # ไฟล์เซฟเกม (ถ้าเผลอคัดลอกมาไว้ในโปรเจกต์)
 fishing_simulator_save*
+_to_delete/
