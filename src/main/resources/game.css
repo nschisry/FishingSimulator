@@ -1,0 +1,97 @@
+/*
+ * ธีมสีของเกม (โหลดด้วย UIStyle.applyTheme)
+ * ใช้เปลี่ยนสีส่วนย่อยที่ setStyle() เข้าไม่ถึง:
+ * แถบเลื่อน (ScrollBar), หัวแท็บ (TabPane) และรายการของ ComboBox
+ * สีเดียวกับ UIStyle: ครีม #F4E3B5, น้ำตาลกลาง #A0703C, น้ำตาลเข้ม #4A2F17, ทอง #FFD966
+ */
+
+/* ---------- แถบเลื่อน ---------- */
+
+.scroll-bar {
+    -fx-background-color: #2A1A0C;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #2A1A0C;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #A0703C;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover,
+.scroll-bar .thumb:pressed {
+    -fx-background-color: #FFD966;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: #4A2F17;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: #F4E3B5;
+}
+
+/* มุมที่แถบแนวตั้งกับแนวนอนชนกัน */
+.scroll-pane .corner {
+    -fx-background-color: #2A1A0C;
+}
+
+/* ---------- หัวแท็บ ---------- */
+
+.tab-pane .tab-header-background {
+    -fx-background-color: #2A1A0C;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #4A2F17;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 4 10 4 10;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #F4E3B5;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #A0703C;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #FFD966;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #4A2F17;
+}
+
+/* ไม่เอากรอบฟ้าตอนแท็บได้โฟกัส */
+.tab-pane .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* ---------- รายการของ ComboBox (เลือกเหยื่อ) ---------- */
+
+.combo-box-popup .list-view {
+    -fx-background-color: #F4E3B5;
+    -fx-border-color: #4A2F17;
+    -fx-border-width: 2;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #F4E3B5;
+    -fx-text-fill: #4A2F17;
+    -fx-font-family: 'Monospaced';
+    -fx-font-weight: bold;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #FFD966;
+}

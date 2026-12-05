@@ -214,6 +214,7 @@ public class GameScreen {
         // ถ้าสร้าง Scene ใหม่พร้อมกำหนดขนาด หน้าต่างจะถูกย่อลงเหลือขนาดนั้น
         if (stage.getScene() == null) {
             scene = new Scene(root, 1280, 720);
+            UIStyle.applyTheme(scene);
             stage.setScene(scene);
         } else {
             scene = stage.getScene();

@@ -109,7 +109,9 @@ public class Main extends Application {
         // ใช้ Scene เดิมแล้วเปลี่ยนแค่เนื้อหาข้างใน (setRoot)
         // หน้าต่างจะคงขนาดเดิม ไม่ถูกย่อเมื่อสลับหน้า
         if (stage.getScene() == null) {
-            stage.setScene(new Scene(root, 1280, 720));
+            Scene scene = new Scene(root, 1280, 720);
+            UIStyle.applyTheme(scene);
+            stage.setScene(scene);
         } else {
             stage.getScene().setRoot(root);
         }

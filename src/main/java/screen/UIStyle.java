@@ -3,6 +3,7 @@ package screen;
 import javafx.animation.ScaleTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -110,6 +111,18 @@ public final class UIStyle {
         Button button = new Button(text);
         styleButton(button);
         return button;
+    }
+
+    /**
+     * โหลดธีมสีจากไฟล์ game.css ให้ทั้งหน้าจอ
+     * (สีของแถบเลื่อน หัวแท็บ และรายการ ComboBox ซึ่ง setStyle() เปลี่ยนไม่ได้)
+     * เรียกครั้งเดียวตอนสร้าง Scene
+     */
+    public static void applyTheme(Scene scene) {
+        String css = UIStyle.class.getResource("/game.css").toExternalForm();
+        if (!scene.getStylesheets().contains(css)) {
+            scene.getStylesheets().add(css);
+        }
     }
 
     public static void styleComboBox(ComboBox<?> comboBox) {
