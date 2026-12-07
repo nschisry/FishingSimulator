@@ -1,4 +1,7 @@
 @startuml
+interface interfaces.Sellable {
+}
+
 abstract class model.Fish {
 - String rarity
 - int basePrice

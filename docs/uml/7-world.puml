@@ -1,4 +1,7 @@
 @startuml
+interface interfaces.Interactable {
+}
+
 class world.NoticeBoard {
 - Runnable onRead
 + <<Create>> NoticeBoard(Runnable)

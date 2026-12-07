@@ -1,0 +1,179 @@
+@startuml
+title screen (2/2): ฉากเกมและการวาดภาพ
+
+class screen.SparkleArt {
++ {static} Color SHINY_COLOR
++ {static} Color ELECTRIC_COLOR
++ {static} void drawStar(GraphicsContext,double,double,double,Color,double)
++ {static} void drawSparkles(GraphicsContext,double,double,double,double,double,double,Color)
++ {static} boolean isElectric(String)
++ {static} void drawLightning(GraphicsContext,double,double,double,double,double)
+}
+
+
+class screen.MenuBackground {
++ <<Create>> MenuBackground()
++ void start()
++ void stop()
+}
+
+
+class screen.FishLook {
+}
+
+
+class screen.RiverBackground {
++ <<Create>> RiverBackground(GameMap)
+# void drawLand(GraphicsContext,double)
+# void drawWaterDecorations(GraphicsContext,double)
+# void drawShoreDecorations(GraphicsContext,double)
+# void drawTree(GraphicsContext,double,double,double,double)
+}
+
+
+class screen.SeaBackground {
++ <<Create>> SeaBackground(GameMap)
+# Color getWaterColor(int)
+# void drawLand(GraphicsContext,double)
+# void drawWaterDecorations(GraphicsContext,double)
+# void drawShoreDecorations(GraphicsContext,double)
++ void drawObjects(GraphicsContext,double,double,boolean)
+# void drawTree(GraphicsContext,double,double,double,double)
+}
+
+
+abstract class screen.WorldBackground {
+# {static} int TILE
+# GameMap map
+# double width
+# double height
+# ArrayList<double[]> trees
+# ArrayList<double[]> rocks
+# double viewX
+# double viewY
+# double viewWidth
+# double viewHeight
++ <<Create>> WorldBackground(GameMap)
+# {abstract}void drawLand(GraphicsContext,double)
+# {abstract}void drawWaterDecorations(GraphicsContext,double)
+# {abstract}void drawShoreDecorations(GraphicsContext,double)
+# {abstract}void drawTree(GraphicsContext,double,double,double,double)
+# Color getWaterColor(int)
++ double getWaterY()
++ double getDockLeft()
++ double getDockRight()
++ double getDockEnd()
++ void setView(double,double,double,double)
+# boolean isVisible(double,double,double)
+# boolean isNearTree(double,double,double)
++ void drawGround(GraphicsContext,double)
+# Color getWaterColorAt(double)
++ void drawObjects(GraphicsContext,double,double,boolean)
+# void drawRock(GraphicsContext,double,double,double)
++ void drawSky(GraphicsContext,double)
+}
+
+
+class screen.FishArt {
++ {static} int GRID_W
++ {static} int GRID_H
++ {static} Canvas createCanvas(String,double)
++ {static} Canvas createCanvas(String,double,boolean)
++ {static} Canvas createSilhouette(String,double)
++ {static} void draw(GraphicsContext,String,double,double,double)
++ {static} void draw(GraphicsContext,String,double,double,double,Color)
+}
+
+
+class screen.PlayerCharacter {
++ double getX()
++ double getY()
++ double getFeetY()
++ String getDirection()
++ void setPosition(double,double)
++ void faceUp()
++ void stand()
++ void showFish(String,double,boolean)
++ void stopShowingFish()
++ void updateShow(double)
++ double[] getNextPosition(double,boolean,boolean,boolean,boolean)
++ double[] getHandPosition()
++ void draw(GraphicsContext,double)
+}
+
+
+class screen.RodAndBobber {
++ <<Create>> RodAndBobber(PlayerCharacter,ArrayList<Effect>)
++ boolean isCharging()
++ boolean isBusy()
++ boolean isMovementLocked()
++ double getDistanceRatio()
++ double getBobberX()
++ double getBobberY()
++ void setCastBonus(double)
++ void startCharging()
++ void cancelCharging()
++ boolean cast()
++ void setBiting(boolean)
++ void setReelingFish(String)
++ void setReelState(double,double,double,boolean)
++ void finish(boolean)
++ void reset()
++ boolean update(double,double,double,double,double)
++ void drawBobber(GraphicsContext)
++ void drawRod(GraphicsContext)
++ void drawIndicators(GraphicsContext)
+}
+
+
+class screen.FishingWorld {
++ <<Create>> FishingWorld()
++ void stopAnimation()
++ void addWorldObject(WorldObject)
++ void changeMap(GameMap)
++ GameMap getMap()
++ void warpPlayer(double,double)
++ double[] getPlayerScreenPosition()
++ void setInputLocked(boolean)
++ void showFish(String,String,String,Color,boolean)
++ void showMessage(String,Color)
++ void setClock(GameClock)
++ GameClock getClock()
++ boolean isNight()
++ boolean isBobberInDeepWater()
++ boolean isRaining()
++ String getWeatherType()
++ boolean isNightFishTime()
++ boolean wasGlowCast()
++ boolean wasHotspotCast()
++ void setOnCast(DoubleConsumer)
++ void setFishingInProgress(boolean)
++ void setOnMoveWhileWaiting(Runnable)
++ void setCastBonus(double)
++ void setBiting(boolean)
++ void setReelingFish(String)
++ void setReelState(double,double,double,boolean)
++ void cancelFishing()
++ void finishFishing(boolean,String,String,Color,boolean)
++ boolean wasBossCast()
++ String getBossName()
++ void setCollection(FishCollection)
++ void stopRain()
++ void setDemoBoss(boolean)
+}
+
+
+class screen.ItemArt {
++ {static} int SIZE
++ {static} Canvas createCanvas(String,double)
++ {static} Canvas createEquipmentCanvas(String,int,double)
++ {static} boolean hasIcon(String)
++ {static} void draw(GraphicsContext,String,double,double,double)
+}
+
+
+javafx.scene.canvas.Canvas <|-- screen.MenuBackground
+screen.WorldBackground <|-- screen.RiverBackground
+screen.WorldBackground <|-- screen.SeaBackground
+javafx.scene.canvas.Canvas <|-- screen.FishingWorld
+@enduml
