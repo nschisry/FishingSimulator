@@ -44,19 +44,33 @@ public final class UIStyle {
     // ปุ่ม
     // ---------------------------------
 
+    /** สไตล์ปุ่มขนาดปกติ */
     private static String buttonStyle(String background) {
+        return buttonStyle(background, 15, "8 18 8 18", 3, 4);
+    }
+
+    /**
+     * สไตล์ปุ่มไม้
+     *
+     * @param fontSize    ขนาดตัวอักษร
+     * @param padding     ระยะขอบใน (บน ขวา ล่าง ซ้าย)
+     * @param borderWidth ความหนาขอบ
+     * @param shadow      ความสูงเงาใต้ปุ่ม
+     */
+    private static String buttonStyle(String background, int fontSize, String padding,
+                                      int borderWidth, int shadow) {
         return "-fx-background-color: " + background + ";"
                 + "-fx-text-fill: " + WOOD_DARK + ";"
                 + "-fx-font-family: '" + FONT_NAME + "';"
                 + "-fx-font-weight: bold;"
-                + "-fx-font-size: 15px;"
+                + "-fx-font-size: " + fontSize + "px;"
                 + "-fx-background-radius: 6;"
                 + "-fx-border-color: " + WOOD_DARK + ";"
-                + "-fx-border-width: 3;"
+                + "-fx-border-width: " + borderWidth + ";"
                 + "-fx-border-radius: 6;"
-                + "-fx-padding: 8 18 8 18;"
+                + "-fx-padding: " + padding + ";"
                 + "-fx-cursor: hand;"
-                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 0, 0, 0, 4);";
+                + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 0, 0, 0, " + shadow + ");";
     }
 
     /** ใส่สไตล์ไม้ให้ปุ่ม พร้อมเอฟเฟกต์ขยายเมื่อเอาเมาส์ไปชี้ */
@@ -71,9 +85,11 @@ public final class UIStyle {
 
     /** ใส่สไตล์ปุ่มด้วยสีพื้นที่กำหนด (ปกติ / ตอนเอาเมาส์ชี้) */
     private static void styleButton(Button button, String normalColor, String hoverColor) {
-        String normal = buttonStyle(normalColor);
-        String hover = buttonStyle(hoverColor);
+        applyButtonStyle(button, buttonStyle(normalColor), buttonStyle(hoverColor));
+    }
 
+    /** ใส่สไตล์ปกติ / ตอนเอาเมาส์ชี้ + เอฟเฟกต์ขยายและยุบตอนกด */
+    private static void applyButtonStyle(Button button, String normal, String hover) {
         button.setStyle(normal);
 
         // ปุ่มห้ามถูกบีบจนข้อความเหลือ "..." (ถ้าแถวแคบ ของอื่นในแถวจะหดแทน)
@@ -110,6 +126,15 @@ public final class UIStyle {
     public static Button createButton(String text) {
         Button button = new Button(text);
         styleButton(button);
+        return button;
+    }
+
+    /** ปุ่มไม้ขนาดเล็ก (ตัวอักษรเล็ก ขอบบาง) ใช้ในแถบปุ่มวาร์ปที่ไม่อยากให้บังฉากเกม */
+    public static Button createSmallButton(String text) {
+        Button button = new Button(text);
+        applyButtonStyle(button,
+                buttonStyle(WOOD_LIGHT, 12, "4 10 4 10", 2, 2),
+                buttonStyle(GOLD, 12, "4 10 4 10", 2, 2));
         return button;
     }
 

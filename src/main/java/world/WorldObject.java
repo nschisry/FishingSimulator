@@ -37,6 +37,10 @@ public abstract class WorldObject {
                 && py < y + 4;
     }
 
+    public double getX() {
+        return x;
+    }
+
     public double getY() {
         return y;
     }

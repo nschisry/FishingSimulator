@@ -54,6 +54,11 @@ public class PlayerCharacter {
         this.y = y;
     }
 
+    /** หันหน้าขึ้น (เช่น วาร์ปมายืนหน้าร้าน) */
+    public void faceUp() {
+        direction = "UP";
+    }
+
     /** หยุดเดิน (เช่น ตอนกำลังตกปลา) */
     public void stand() {
         moving = false;

@@ -114,8 +114,14 @@ public class FishingMinigame {
         this.onFinished = onFinished;
         this.previousScene = stage.getScene();
 
-        BorderPane previousRoot =
-                (BorderPane) previousScene.getRoot();
+        // รากของ Scene เป็น StackPane (BorderPane ของเกม + ชั้นเอฟเฟกต์ RewardEffects ทับด้านบน)
+        // จึงหา BorderPane ที่อยู่ชั้นล่างสุดก่อน
+        Node rootNode = previousScene.getRoot();
+        if (rootNode instanceof StackPane) {
+            StackPane rootStack = (StackPane) rootNode;
+            rootNode = rootStack.getChildren().get(0);
+        }
+        BorderPane previousRoot = (BorderPane) rootNode;
 
         previousCenter = previousRoot.getCenter();
         // ตรวจว่าเป็น StackPane ก่อน แล้วค่อยแปลงชนิด (cast)

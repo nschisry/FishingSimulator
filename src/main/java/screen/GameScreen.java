@@ -38,12 +38,14 @@ import model.Bait;
 import model.CatchItem;
 import model.Fish;
 import model.Food;
+import model.JunkItem;
 import model.Player;
 import model.Recipe;
 import model.buff.Buff;
 import model.map.GameMap;
 import model.map.RiverMap;
 import model.map.SeaMap;
+import model.quest.Quest;
 
 import system.CookingSystem;
 import system.FishingSystem;
@@ -61,6 +63,7 @@ import world.DigSpot;
 import world.NoticeBoard;
 import world.QuestBoard;
 import world.ShopBuilding;
+import world.WorldObject;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -142,6 +145,27 @@ public class GameScreen {
     // หน้าต่างที่เปิดทับอยู่ (ร้านค้า / สมุดสะสมปลา)
     private Node openPanel;
 
+    // ชั้นเอฟเฟกต์ทับทั้งหน้าจอ: ของลอยเข้ากระเป๋า / เหรียญ / ป้ายเควสเสร็จ
+    private RewardEffects rewardEffects;
+    private FlowPane topBarPane;
+
+    // ค่าครั้งก่อน ไว้เทียบว่าได้อะไรเพิ่ม (checkRewards)
+    private boolean rewardsReady = false;
+    private int lastCoins;
+    private int lastFishCount;
+    private int lastJunkCount;
+    private int lastFoodCount;
+    private int[] lastBaitCounts = new int[0];
+    private final ArrayList<Quest> knownCompleteQuests = new ArrayList<>();
+
+    // แถบปุ่มวาร์ปด้านซ้าย + สิ่งก่อสร้างที่วาร์ปไปได้ (แผนที่ทะเลไม่มีตู้ปลา/บอร์ดเควส = null)
+    private QuickTravelBar travelBar;
+    private boolean traveling = false;
+    private WorldObject shopObject;
+    private WorldObject campfireObject;
+    private WorldObject aquariumObject;
+    private WorldObject questBoardObject;
+
     /**
      * @param demoMode     true = โหมดทดลอง (ไม่บันทึกเกม)
      * @param onExitToMenu สิ่งที่ทำเมื่อกดกลับเมนูหลัก
@@ -211,21 +235,30 @@ public class GameScreen {
 
         createResultPanel();
         createBuffBox();
+        refreshTravelBar();
 
         BorderPane root = new BorderPane();
-        root.setTop(createTopBar());
+        topBarPane = createTopBar();
+        root.setTop(topBarPane);
         root.setCenter(gameArea);
         root.setBottom(createBottomBar());
+
+        // ชั้นเอฟเฟกต์ทับทั้งหน้าจอ (ของลอยจากฉากเกมขึ้นไปที่ปุ่มบนแถบด้านบนได้)
+        rewardEffects = new RewardEffects();
+        StackPane screenRoot = new StackPane(root, rewardEffects);
+        topBarPane.heightProperty().addListener((obs, oldValue, newValue) ->
+                rewardEffects.setToastTop(newValue.doubleValue() + 12)
+        );
 
         // ใช้ Scene เดิมของหน้าต่าง แล้วเปลี่ยนแค่เนื้อหาข้างใน (setRoot)
         // ถ้าสร้าง Scene ใหม่พร้อมกำหนดขนาด หน้าต่างจะถูกย่อลงเหลือขนาดนั้น
         if (stage.getScene() == null) {
-            scene = new Scene(root, 1280, 720);
+            scene = new Scene(screenRoot, 1280, 720);
             UIStyle.applyTheme(scene);
             stage.setScene(scene);
         } else {
             scene = stage.getScene();
-            scene.setRoot(root);
+            scene.setRoot(screenRoot);
         }
 
         stage.setTitle("Fishing Simulator");
@@ -251,24 +284,35 @@ public class GameScreen {
         world.addWorldObject(new Boat(currentMap, player, () -> useBoat()));
 
         if (currentMap instanceof SeaMap) {
-            world.addWorldObject(new ShopBuilding(SEA_SHOP_X, SEA_SHOP_Y, () -> openShop()));
-            world.addWorldObject(new Campfire(SEA_CAMPFIRE_X, SEA_CAMPFIRE_Y,
-                    player.getClock(), () -> openCampfireMenu()));
+            shopObject = new ShopBuilding(SEA_SHOP_X, SEA_SHOP_Y, () -> openShop());
+            campfireObject = new Campfire(SEA_CAMPFIRE_X, SEA_CAMPFIRE_Y,
+                    player.getClock(), () -> openCampfireMenu());
+            aquariumObject = null;
+            questBoardObject = null;
+
+            world.addWorldObject(shopObject);
+            world.addWorldObject(campfireObject);
             // ถ้วย Kraken ระหว่างร้านกับกองไฟฝั่งทะเล
             world.addWorldObject(new BossTrophy(world.getBossName(), SEA_TROPHY_X, SEA_TROPHY_Y,
                     player.getCollection(), () -> openCollection()));
             return;
         }
 
-        world.addWorldObject(new ShopBuilding(() -> openShop()));
+        // เก็บไว้ในตัวแปรด้วย เพื่อให้แถบปุ่มวาร์ปรู้ตำแหน่ง
+        shopObject = new ShopBuilding(() -> openShop());
+        campfireObject = new Campfire(player.getClock(), () -> openCampfireMenu());
+        aquariumObject = new Aquarium(player.getCollection(), player.getTank(), () -> openAquarium());
+        questBoardObject = new QuestBoard(player.getQuests(), () -> openQuestBoard());
+
+        world.addWorldObject(shopObject);
         world.addWorldObject(new NoticeBoard(() -> openCollection()));
         world.addWorldObject(new DigSpot(wormDigging, () -> digWorms()));
         // กองไฟ: กด E แล้วเลือกพักผ่อน หรือทำอาหาร
-        world.addWorldObject(new Campfire(player.getClock(), () -> openCampfireMenu()));
+        world.addWorldObject(campfireObject);
         // ตู้ปลา: เลือกปลาโชว์ (สมุดสะสมปลาเปิดที่บอร์ดหรือปุ่มบน HUD)
-        world.addWorldObject(new Aquarium(player.getCollection(), player.getTank(), () -> openAquarium()));
+        world.addWorldObject(aquariumObject);
         // บอร์ดเควส: ดูเควส 3 ข้อและรับรางวัล
-        world.addWorldObject(new QuestBoard(player.getQuests(), () -> openQuestBoard()));
+        world.addWorldObject(questBoardObject);
         // ถ้วยบอส: แท่นว่าง (กด E = คำใบ้) / จับบอสได้แล้วมีรูปปั้นทอง (กด E = เปิดสมุดสะสม)
         world.addWorldObject(new BossTrophy(world.getBossName(), player.getCollection(), () -> openCollection()));
     }
@@ -364,10 +408,23 @@ public class GameScreen {
         });
 
         inventoryButton = createHudButton("INVENTORY");
-        inventoryButton.setOnAction(event -> showInventory());
+        // กดซ้ำตอนเปิดอยู่ = ปิด, เปิดหน้าต่างอื่นอยู่ = สลับมาหน้านี้
+        inventoryButton.setOnAction(event -> {
+            if (openPanel instanceof InventoryPanel) {
+                closeOverlay();
+            } else {
+                showInventory();
+            }
+        });
 
         collectionButton = createHudButton("COLLECTION");
-        collectionButton.setOnAction(event -> openCollection());
+        collectionButton.setOnAction(event -> {
+            if (openPanel instanceof CollectionPanel) {
+                closeOverlay();
+            } else {
+                openCollection();
+            }
+        });
 
         // ปุ่มเปิด/ปิดเสียง + แถบปรับความดัง (ปรับเสร็จแล้วคืนโฟกัสให้ฉากเกม)
         VolumeControls volumeControls = new VolumeControls(() -> world.requestFocus());
@@ -539,6 +596,97 @@ public class GameScreen {
         baitComboBox.setValue(null);
         baitComboBox.getItems().setAll(player.getBaits());
         baitComboBox.setValue(selected);
+
+        checkRewards();
+    }
+
+    /**
+     * เทียบของกับครั้งก่อนที่อัปเดต HUD แล้วเล่นเอฟเฟกต์ของที่ได้เพิ่ม
+     * - เงินเพิ่ม = เหรียญลอยเข้าตัวเลข Coins
+     * - ปลา / ขยะ / อาหาร / เหยื่อ เพิ่ม = รูปของลอยเข้าปุ่ม INVENTORY
+     * - เควสเพิ่งเสร็จ = ป้ายแจ้งเตือนมุมขวาบน
+     * ครั้งแรก (เริ่มเกม) แค่จำค่าไว้ ไม่มีเอฟเฟกต์
+     */
+    private void checkRewards() {
+        ArrayList<Bait> baits = player.getBaits();
+        ArrayList<Fish> fishes = player.getInventory().getFishes();
+        ArrayList<JunkItem> junkItems = player.getInventory().getJunkItems();
+        ArrayList<Food> foods = player.getInventory().getFoods();
+
+        if (rewardsReady && rewardEffects != null) {
+            double[] start = getRewardStart();
+            double delay = 0.3;
+
+            if (player.getCoins() > lastCoins) {
+                rewardEffects.flyCoins(player.getCoins() - lastCoins, start[0], start[1], coinsLabel);
+            }
+
+            // ของที่ได้ล่าสุดอยู่ท้ายรายการเสมอ
+            if (fishes.size() > lastFishCount) {
+                Fish fish = fishes.get(fishes.size() - 1);
+                rewardEffects.flyIcon(FishArt.createCanvas(fish.getName(), 2, fish.isShiny()),
+                        start[0], start[1], inventoryButton, delay);
+                delay += 0.15;
+            }
+            if (junkItems.size() > lastJunkCount) {
+                delay = flyItemIcon(junkItems.get(junkItems.size() - 1).getName(), start, delay);
+            }
+            if (foods.size() > lastFoodCount) {
+                delay = flyItemIcon(foods.get(foods.size() - 1).getName(), start, delay);
+            }
+            for (int i = 0; i < baits.size() && i < lastBaitCounts.length; i++) {
+                if (baits.get(i).getQuantity() > lastBaitCounts[i]) {
+                    delay = flyItemIcon(baits.get(i).getName(), start, delay);
+                }
+            }
+
+            for (Quest quest : player.getQuests().getQuests()) {
+                if (quest.isComplete() && !knownCompleteQuests.contains(quest)) {
+                    rewardEffects.showQuestToast(quest.getDescription());
+                }
+            }
+        }
+
+        // จำค่าไว้เทียบครั้งหน้า
+        lastCoins = player.getCoins();
+        lastFishCount = fishes.size();
+        lastJunkCount = junkItems.size();
+        lastFoodCount = foods.size();
+        lastBaitCounts = new int[baits.size()];
+        for (int i = 0; i < baits.size(); i++) {
+            lastBaitCounts[i] = baits.get(i).getQuantity();
+        }
+        knownCompleteQuests.clear();
+        for (Quest quest : player.getQuests().getQuests()) {
+            if (quest.isComplete()) {
+                knownCompleteQuests.add(quest);
+            }
+        }
+        rewardsReady = true;
+    }
+
+    /** รูปของจาก ItemArt ลอยเข้าปุ่ม INVENTORY (ไม่มีรูป = ข้าม) แล้วคืนเวลารอของชิ้นถัดไป */
+    private double flyItemIcon(String itemName, double[] start, double delay) {
+        if (!ItemArt.hasIcon(itemName)) {
+            return delay;
+        }
+        rewardEffects.flyIcon(ItemArt.createCanvas(itemName, 2), start[0], start[1], inventoryButton, delay);
+        return delay + 0.15;
+    }
+
+    /** จุดเริ่มของเอฟเฟกต์ (พิกัด Scene): กลางหน้าต่างที่เปิดอยู่ หรือเหนือหัวตัวละคร */
+    private double[] getRewardStart() {
+        if (openPanel != null) {
+            javafx.geometry.Bounds bounds = openPanel.localToScene(openPanel.getBoundsInLocal());
+            return new double[]{
+                    bounds.getMinX() + bounds.getWidth() / 2,
+                    bounds.getMinY() + bounds.getHeight() / 2
+            };
+        }
+
+        double[] position = world.getPlayerScreenPosition();
+        javafx.geometry.Point2D point = world.localToScene(position[0], position[1]);
+        return new double[]{point.getX(), point.getY()};
     }
 
     private void setFishingControlsDisabled(boolean disabled) {
@@ -768,8 +916,17 @@ public class GameScreen {
     }
 
     private void openOverlay(Node panel) {
-        if (openPanel != null || fishing) {
+        if (fishing) {
             return;
+        }
+
+        // เปิดหน้าต่างเมนูอื่นอยู่ = ปิดอันเก่าก่อน แล้วเปิดอันใหม่ทันที
+        // (มินิเกมย่างปลา / หน้าต่างอื่น ๆ สลับไม่ได้ กันกดพลาดกลางมินิเกม)
+        if (openPanel != null) {
+            if (!isMenuPanel(openPanel)) {
+                return;
+            }
+            closeOverlay();
         }
 
         openPanel = panel;
@@ -779,6 +936,16 @@ public class GameScreen {
         gameArea.getChildren().add(panel);
         StackPane.setAlignment(panel, Pos.CENTER);
         panel.requestFocus();
+    }
+
+    /** หน้าต่างเมนูที่สลับไปหน้าอื่นได้ทันที (ไม่มีอะไรค้างระหว่างทำ) */
+    private boolean isMenuPanel(Node panel) {
+        return panel instanceof InventoryPanel
+                || panel instanceof CollectionPanel
+                || panel instanceof ShopPanel
+                || panel instanceof AquariumPanel
+                || panel instanceof QuestPanel
+                || panel instanceof CookingPanel;
     }
 
     /**
@@ -1015,6 +1182,17 @@ public class GameScreen {
      * @param whenDone สิ่งที่ทำเมื่อจอสว่างแล้ว (แสดงข้อความ)
      */
     private void fadeThroughBlack(Runnable whenDark, Runnable whenDone) {
+        fadeThroughBlack(whenDark, whenDone, 0.8, 0.6);
+    }
+
+    /**
+     * จอมืดแล้วสว่างกลับ แบบกำหนดความเร็วเอง (วาร์ปใช้แบบเร็ว)
+     *
+     * @param fadeSeconds  เวลาที่จอค่อย ๆ มืด (และค่อย ๆ สว่าง)
+     * @param pauseSeconds เวลาที่จอมืดค้างไว้
+     */
+    private void fadeThroughBlack(Runnable whenDark, Runnable whenDone,
+                                  double fadeSeconds, double pauseSeconds) {
         world.setInputLocked(true);
 
         // แผ่นสีดำทับฉากเกม
@@ -1024,13 +1202,13 @@ public class GameScreen {
         blackScreen.setMouseTransparent(true);
         gameArea.getChildren().add(blackScreen);
 
-        FadeTransition fadeOut = new FadeTransition(Duration.seconds(0.8), blackScreen);
+        FadeTransition fadeOut = new FadeTransition(Duration.seconds(fadeSeconds), blackScreen);
         fadeOut.setFromValue(0);
         fadeOut.setToValue(1);
 
-        PauseTransition pause = new PauseTransition(Duration.seconds(0.6));
+        PauseTransition pause = new PauseTransition(Duration.seconds(pauseSeconds));
 
-        FadeTransition fadeIn = new FadeTransition(Duration.seconds(0.8), blackScreen);
+        FadeTransition fadeIn = new FadeTransition(Duration.seconds(fadeSeconds), blackScreen);
         fadeIn.setFromValue(1);
         fadeIn.setToValue(0);
 
@@ -1121,6 +1299,7 @@ public class GameScreen {
                     world.changeMap(target);
                     addMapObjects();
                     fishingSystem.setMap(target);
+                    refreshTravelBar();
                 },
                 () -> {
                     if (target instanceof SeaMap) {
@@ -1132,6 +1311,90 @@ public class GameScreen {
                     }
                 }
         );
+    }
+
+    // =================================
+    // แถบปุ่มวาร์ปด้านซ้าย
+    // =================================
+
+    /** สร้างแถบปุ่มวาร์ปใหม่ตามแผนที่ (ทะเลมีปุ่มน้อยกว่า) */
+    private void refreshTravelBar() {
+        if (travelBar != null) {
+            gameArea.getChildren().remove(travelBar);
+        }
+
+        travelBar = new QuickTravelBar(currentMap instanceof SeaMap, place -> travelTo(place));
+
+        // ใส่ไว้ถัดจากฉากเกม (ใต้หน้าต่างที่เปิดทับ)
+        gameArea.getChildren().add(1, travelBar);
+        StackPane.setAlignment(travelBar, Pos.CENTER_LEFT);
+        StackPane.setMargin(travelBar, new Insets(12));
+    }
+
+    /** กดปุ่มวาร์ป: จอมืดแวบหนึ่ง แล้วตัวละครไปยืนหน้าที่หมาย (กด E เปิดเอง) */
+    private void travelTo(String place) {
+        if (traveling) {
+            return;
+        }
+        if (fishing) {
+            statusLabel.setText("Finish fishing first!");
+            return;
+        }
+
+        // เปิดหน้าต่างเมนูอยู่ = ปิดก่อน (มินิเกม / หน้าต่างอื่น = ไม่วาร์ป)
+        if (openPanel != null) {
+            if (!isMenuPanel(openPanel)) {
+                return;
+            }
+            closeOverlay();
+        }
+
+        double[] spot = getTravelSpot(place);
+        if (spot == null) {
+            return;
+        }
+
+        traveling = true;
+        hideResultPanel();
+        statusLabel.setText("Going to the " + place.toLowerCase() + "...");
+
+        fadeThroughBlack(
+                () -> world.warpPlayer(spot[0], spot[1]),
+                () -> {
+                    traveling = false;
+                    statusLabel.setText("Press E to use the " + place.toLowerCase() + ".");
+                },
+                0.25, 0.1
+        );
+    }
+
+    /**
+     * จุดยืนของแต่ละที่หมาย (ตำแหน่งตัวละคร)
+     * - สิ่งก่อสร้าง: ใต้ฐาน 18 px (เท้าห่างฐาน 30 px) อยู่ในระยะกด E ของทุกชิ้น และไม่ชนฐาน
+     * - เรือ: ปลายท่าเรือ (จุดเดียวกับตอนล่องเรือมาถึง)
+     *
+     * @return {x, y} หรือ null ถ้าแผนที่นี้ไม่มีที่หมายนั้น
+     */
+    private double[] getTravelSpot(String place) {
+        if (place.equals(QuickTravelBar.BOAT)) {
+            return new double[]{currentMap.getArrivalX(), currentMap.getArrivalY()};
+        }
+
+        WorldObject target = null;
+        if (place.equals(QuickTravelBar.SHOP)) {
+            target = shopObject;
+        } else if (place.equals(QuickTravelBar.CAMPFIRE)) {
+            target = campfireObject;
+        } else if (place.equals(QuickTravelBar.AQUARIUM)) {
+            target = aquariumObject;
+        } else if (place.equals(QuickTravelBar.QUESTS)) {
+            target = questBoardObject;
+        }
+
+        if (target == null) {
+            return null;
+        }
+        return new double[]{target.getX(), target.getY() + 18};
     }
 
     // =================================

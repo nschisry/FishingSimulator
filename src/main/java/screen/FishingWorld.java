@@ -385,6 +385,24 @@ public class FishingWorld extends Canvas {
         player.setPosition(x, y);
     }
 
+    /** วาร์ปตัวละครไปยืนที่ตำแหน่งนี้ หันหน้าขึ้น (แถบปุ่มวาร์ปด้านซ้าย) */
+    public void warpPlayer(double x, double y) {
+        stopMovement();
+        player.stopShowingFish();
+        player.setPosition(x, y);
+        player.faceUp();
+    }
+
+    /**
+     * ตำแหน่งเหนือหัวตัวละครบนจอ (พิกัดของ Canvas นี้)
+     * ใช้เป็นจุดเริ่มของเอฟเฟกต์ของลอยเข้ากระเป๋า
+     */
+    public double[] getPlayerScreenPosition() {
+        double screenX = player.getX() - camera.getX();
+        double screenY = player.getY() - 50 - camera.getY();
+        return new double[]{screenX, screenY};
+    }
+
     /** ล็อก/ปลดล็อกการควบคุม (ตอนเปิดหน้าต่างอื่นทับ) */
     public void setInputLocked(boolean locked) {
         this.inputLocked = locked;
