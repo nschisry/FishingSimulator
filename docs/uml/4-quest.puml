@@ -1,0 +1,80 @@
+@startuml
+class model.quest.JunkQuest {
++ <<Create>> JunkQuest(int)
++ boolean matches(CatchItem,boolean,boolean)
++ String getDescription()
++ String getType()
+}
+
+class model.quest.CatchRarityQuest {
+- String minRarity
++ <<Create>> CatchRarityQuest(String,int)
++ boolean matches(CatchItem,boolean,boolean)
++ String getDescription()
++ String getType()
++ String getParameter()
+- {static} String rewardBaitFor(String)
+- {static} int rewardAmountFor(String)
+}
+
+
+abstract class model.quest.Quest {
+- int target
+- int progress
+- String rewardBaitName
+- int rewardAmount
++ <<Create>> Quest(int,String,int)
++ {abstract}boolean matches(CatchItem,boolean,boolean)
++ {abstract}String getDescription()
++ {abstract}String getType()
++ String getParameter()
++ boolean onCatch(CatchItem,boolean,boolean)
++ boolean isComplete()
++ int getProgress()
++ int getTarget()
++ void setProgress(int)
++ String getProgressText()
++ String getRewardBaitName()
++ int getRewardAmount()
++ String getRewardText()
++ String getSaveCode()
++ {static} int rarityRank(String)
+}
+
+
+class model.quest.DeepWaterQuest {
++ <<Create>> DeepWaterQuest(int)
++ boolean matches(CatchItem,boolean,boolean)
++ String getDescription()
++ String getType()
+}
+
+class model.quest.NightCatchQuest {
++ <<Create>> NightCatchQuest(int)
++ boolean matches(CatchItem,boolean,boolean)
++ String getDescription()
++ String getType()
+}
+
+class model.quest.CatchSpeciesQuest {
+- String fishName
++ <<Create>> CatchSpeciesQuest(String,int)
++ boolean matches(CatchItem,boolean,boolean)
++ String getDescription()
++ String getType()
++ String getParameter()
++ String getFishName()
+- {static} String rarityOf(String)
+- {static} String rewardBaitFor(String)
+- {static} int rewardAmountFor(String)
+}
+
+
+
+
+model.quest.Quest <|-- model.quest.JunkQuest
+model.quest.Quest <|-- model.quest.CatchRarityQuest
+model.quest.Quest <|-- model.quest.DeepWaterQuest
+model.quest.Quest <|-- model.quest.NightCatchQuest
+model.quest.Quest <|-- model.quest.CatchSpeciesQuest
+@enduml

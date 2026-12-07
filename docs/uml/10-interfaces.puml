@@ -1,0 +1,22 @@
+@startuml
+interface interfaces.Upgradeable {
+~ int getLevel()
+~ int getMaxLevel()
+~ int getUpgradeCost()
+~ int getRequiredSpecies()
+~ boolean canUpgrade(int,int)
+~ void upgrade()
+}
+
+interface interfaces.Sellable {
+~ String getName()
+~ int getSellPrice()
+}
+
+interface interfaces.Interactable {
+~ boolean isNear(double,double)
+~ String getPromptText()
+~ void interact()
+}
+
+@enduml

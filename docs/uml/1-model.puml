@@ -1,0 +1,409 @@
+@startuml
+abstract class model.Fish {
+- String rarity
+- int basePrice
+- double weight
+- double minWeight
+- double maxWeight
+- boolean shiny
++ <<Create>> Fish(String,String,int,double,double)
++ {abstract}Fish copy()
++ double getWeightRatio()
++ double getWeightFactor()
++ String getRarity()
++ int getBasePrice()
++ int getSellPrice()
++ String getResultText()
++ double getWeight()
++ double getMinWeight()
++ double getMaxWeight()
++ void setWeight(double)
++ boolean isShiny()
++ void setShiny(boolean)
+}
+
+
+class model.CommonFish {
++ <<Create>> CommonFish(String,int,double,double)
++ double getTensionRate(double)
++ double getEscapeSpeed()
++ double getReelFactor()
++ double getRunDistance()
++ Fish copy()
+}
+
+
+class model.UncommonFish {
++ <<Create>> UncommonFish(String,int,double,double)
++ double getTensionRate(double)
++ double getEscapeSpeed()
++ double getReelFactor()
++ double getRunDistance()
++ Fish copy()
+}
+
+class model.RareFish {
+- {static} double BASE_TENSION
+- {static} double SURGE_INTERVAL
+- {static} double SURGE_DURATION
+- {static} double SURGE_MULTIPLIER
++ <<Create>> RareFish(String,int,double,double)
++ double getTensionRate(double)
++ double getEscapeSpeed()
++ boolean isStruggling(double)
++ double getReelFactor()
++ double getRunDistance()
++ Fish copy()
+}
+
+
+class model.Bait {
+- String name
+- int price
+- int quality
+- int quantity
++ <<Create>> Bait(String,int,int)
++ String getName()
++ int getPrice()
++ int getQuality()
++ int getQuantity()
++ void addQuantity(int)
++ void setQuantity(int)
++ boolean isUnlimited()
++ void checkAvailable()
++ void useBait()
++ String toString()
+}
+
+
+abstract class model.CatchItem {
+- String name
++ <<Create>> CatchItem(String)
++ String getName()
++ {abstract}double getTensionRate(double)
++ {abstract}double getEscapeSpeed()
++ {abstract}double getReelFactor()
++ {abstract}double getRunDistance()
++ boolean isStruggling(double)
++ double getPullBackSpeed(double)
++ double getWeightFactor()
++ {abstract}String getRarity()
++ String getCatchMessage()
++ {abstract}String getResultText()
+}
+
+
+class model.Seasoning {
++ {static} String HERBS
++ {static} String SALT_PEPPER
++ {static} String SPICE_BOX
+- String name
+- int price
+- int quantity
++ <<Create>> Seasoning(String,int)
++ String getName()
++ int getPrice()
++ int getQuantity()
++ void addQuantity(int)
++ void setQuantity(int)
++ boolean use(int)
++ String toString()
+}
+
+
+class model.TreasureChest {
++ {static} String NAME
+- String rewardBaitName
+- int rewardAmount
++ <<Create>> TreasureChest(String,int)
++ String getRewardBaitName()
++ int getRewardAmount()
++ int getSellPrice()
++ double getTensionRate(double)
++ double getEscapeSpeed()
++ double getReelFactor()
++ double getRunDistance()
++ String getRarity()
++ String getCatchMessage()
++ String getResultText()
+}
+
+
+class model.JunkItem {
++ {static} String OLD_BOOT
++ {static} String TIN_CAN
++ {static} String SEAWEED
++ {static} String[] ALL_NAMES
+- int sellPrice
++ <<Create>> JunkItem(String)
++ {static} int priceOf(String)
++ boolean isSeaweed()
++ int getSellPrice()
++ double getTensionRate(double)
++ double getEscapeSpeed()
++ double getReelFactor()
++ double getRunDistance()
++ String getRarity()
++ String getCatchMessage()
++ String getResultText()
+}
+
+
+class model.LegendaryFish {
+- {static} double BASE_TENSION
+- {static} double SURGE_CHANCE
+- {static} double SURGE_DURATION
+- {static} double SURGE_MULTIPLIER
+- Random random
+- double nextCheckTime
+- double surgeEndTime
++ <<Create>> LegendaryFish(String,int,double,double)
++ double getTensionRate(double)
++ double getEscapeSpeed()
++ boolean isStruggling(double)
++ double getReelFactor()
++ double getRunDistance()
++ Fish copy()
+}
+
+
+class model.Player {
+- int coins
+- Inventory inventory
+- ArrayList<Bait> baits
+- FishingRod rod
+- Reel reel
+- FishingLine line
+- ArrayList<Equipment> equipmentList
+- FishCollection collection
+- AquariumTank tank
+- GameClock clock
+- QuestSystem quests
+- ArrayList<Seasoning> seasonings
+- Buff buff
+- boolean seaUnlocked
+- String mapId
++ <<Create>> Player()
++ int getCoins()
++ Inventory getInventory()
++ ArrayList<Bait> getBaits()
++ void addCoins(int)
++ void spendCoins(int)
++ int catchFish(Fish)
++ boolean catchBoss(BossFish)
++ void catchJunk(JunkItem)
++ boolean openTreasure(TreasureChest)
++ boolean hasDiscovered(String)
++ int getDiscoveredCount()
++ FishCollection getCollection()
++ AquariumTank getTank()
++ GameClock getClock()
++ QuestSystem getQuests()
++ Bait findBait(String)
++ ArrayList<Seasoning> getSeasonings()
++ Seasoning findSeasoning(String)
++ Buff getBuff()
++ void setBuff(Buff)
++ Buff eatFood(Food)
++ boolean updateBuff(double)
++ boolean isSeaUnlocked()
++ void setSeaUnlocked(boolean)
++ String getMapId()
++ void setMapId(String)
++ void setCoins(int)
++ FishingRod getRod()
++ Reel getReel()
++ ArrayList<Equipment> getEquipmentList()
++ ReelStats getReelStats()
+}
+
+
+class model.OldWhiskers {
++ {static} String NAME
++ <<Create>> OldWhiskers()
+# double getBaseTension()
+# double getDashInterval()
+# double getDashDuration()
+# double getDashTensionMultiplier()
+# double getDashPullSpeed()
++ double getEscapeSpeed()
++ double getReelFactor()
++ double getRunDistance()
++ String getAppearHint()
++ boolean canAppear(boolean,String)
++ Fish copy()
+}
+
+
+class model.Food {
+- Recipe recipe
+- String result
++ <<Create>> Food(Recipe,String)
++ String getName()
++ String getResult()
++ double getBuffSeconds()
++ Buff createBuff()
++ String getSaveCode()
++ {static} Food createFromCode(String)
+}
+
+
+class model.Recipe {
+- String name
+- String mainRarity
+- int extraFishCount
+- String seasoningName
+- int seaweedCount
+- String buffType
+- double baseSeconds
+- double grillSpeed
++ <<Create>> Recipe(String,String,int,String,int,String,double,double)
++ String getName()
++ String getMainRarity()
++ boolean usesMainFish()
++ int getExtraFishCount()
++ String getSeasoningName()
++ boolean usesSeasoning()
++ int getSeaweedCount()
++ String getBuffType()
++ double getBaseSeconds()
++ double getGrillSpeed()
+}
+
+
+class model.FishCollection {
+- {static} int[] MILESTONES
+- {static} int[] REWARDS
+- HashMap<String,Integer> caughtCount
+- HashMap<String,Double> bestWeight
+- int milestonesClaimed
+- ArrayList<String> shinySpecies
++ <<Create>> FishCollection()
++ boolean record(Fish)
++ int claimRewards()
++ boolean hasDiscovered(String)
++ int getCaughtCount(String)
++ double getBestWeight(String)
++ boolean hasShiny(String)
++ int getShinyCount()
++ int getDiscoveredCount()
++ int getBossCount()
++ int getNextMilestone()
++ int getNextReward()
++ HashMap<String,Integer> getAllCaughtCounts()
++ int getMilestonesClaimed()
++ void setMilestonesClaimed(int)
++ void setRecord(String,int,double)
++ ArrayList<String> getShinySpecies()
++ void addShiny(String)
+}
+
+
+abstract class model.BossFish {
++ {static} String MYTHIC
++ <<Create>> BossFish(String,double,double)
+# {abstract}double getBaseTension()
+# {abstract}double getDashInterval()
+# {abstract}double getDashDuration()
+# {abstract}double getDashTensionMultiplier()
+# {abstract}double getDashPullSpeed()
++ {abstract}String getAppearHint()
++ {abstract}boolean canAppear(boolean,String)
++ double getFirstChance()
++ double getRepeatChance()
++ boolean isStruggling(double)
++ double getTensionRate(double)
++ double getPullBackSpeed(double)
++ String getCatchMessage()
++ String getResultText()
+}
+
+
+class model.EpicFish {
+- {static} double BASE_TENSION
+- {static} double WAVE_SIZE
+- {static} double WAVE_SPEED
++ <<Create>> EpicFish(String,int,double,double)
++ double getTensionRate(double)
++ double getEscapeSpeed()
++ boolean isStruggling(double)
++ double getReelFactor()
++ double getRunDistance()
++ Fish copy()
+}
+
+
+class model.Kraken {
++ {static} String NAME
++ <<Create>> Kraken()
+# double getBaseTension()
+# double getDashInterval()
+# double getDashDuration()
+# double getDashTensionMultiplier()
+# double getDashPullSpeed()
++ double getEscapeSpeed()
++ double getReelFactor()
++ double getRunDistance()
++ String getAppearHint()
++ boolean canAppear(boolean,String)
++ Fish copy()
+}
+
+
+class model.Inventory {
+- ArrayList<Fish> fishes
+- ArrayList<JunkItem> junkItems
++ {static} int MAX_FOOD
+- ArrayList<Food> foods
++ <<Create>> Inventory()
++ void addFish(Fish)
++ ArrayList<Fish> getFishes()
++ int getFishCount()
++ int sellFish(Fish)
++ boolean removeFish(Fish)
++ int getTotalValue()
++ int getSellAllValue()
++ int getShinyCount()
++ int sellAllFish()
++ void addJunk(JunkItem)
++ ArrayList<Food> getFoods()
++ boolean isFoodFull()
++ boolean addFood(Food)
++ boolean removeFood(Food)
++ ArrayList<JunkItem> getJunkItems()
++ int getJunkCount(String)
++ boolean removeJunk(String,int)
++ int getJunkSellValue()
++ int sellJunk()
+}
+
+
+class model.AquariumTank {
++ {static} int SLOT_COUNT
+- String[] slots
++ <<Create>> AquariumTank()
++ void setSlot(int,String,FishCollection)
++ void clearSlot(int)
++ void resetAuto()
++ String getSlot(int)
++ boolean isAuto(int)
++ String[] getSlotFish(FishCollection)
+- ArrayList<String> getAutoOrder()
++ ArrayList<String> getShownFish(FishCollection)
+- boolean contains(String[],String)
+}
+
+
+model.CatchItem <|-- model.Fish
+model.Fish <|-- model.CommonFish
+model.Fish <|-- model.UncommonFish
+model.Fish <|-- model.RareFish
+interfaces.Sellable <|.. model.CatchItem
+model.CatchItem <|-- model.TreasureChest
+model.CatchItem <|-- model.JunkItem
+model.Fish <|-- model.LegendaryFish
+model.BossFish <|-- model.OldWhiskers
+model.Fish <|-- model.BossFish
+model.Fish <|-- model.EpicFish
+model.BossFish <|-- model.Kraken
+@enduml

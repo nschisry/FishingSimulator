@@ -1,0 +1,307 @@
+@startuml
+
+
+class screen.ShopPanel {
++ <<Create>> ShopPanel(Player,ShopSystem,Runnable,Runnable)
+}
+
+
+class screen.SoundManager {
++ {static} void play(String)
++ {static} void startMusic()
++ {static} void stopMusic()
++ {static} void setRain(boolean)
++ {static} boolean isEnabled()
++ {static} void setEnabled(boolean)
++ {static} double getMusicVolume()
++ {static} void setMusicVolume(double)
++ {static} double getEffectVolume()
++ {static} void setEffectVolume(double)
+}
+
+
+class screen.GameScreen {
++ <<Create>> GameScreen(boolean,Runnable)
++ void show(Stage,Player)
+}
+
+
+class screen.FishingMinigame {
++ void setCatchPlace(boolean,boolean)
++ void show(Stage,Player,CatchItem,Bait,double,Label,Runnable,Runnable)
+}
+
+
+class screen.SparkleArt {
++ {static} Color SHINY_COLOR
++ {static} Color ELECTRIC_COLOR
++ {static} void drawStar(GraphicsContext,double,double,double,Color,double)
++ {static} void drawSparkles(GraphicsContext,double,double,double,double,double,double,Color)
++ {static} boolean isElectric(String)
++ {static} void drawLightning(GraphicsContext,double,double,double,double,double)
+}
+
+
+class screen.RewardEffects {
++ <<Create>> RewardEffects()
++ void setToastTop(double)
++ void flyIcon(Node,double,double,Node,double)
++ void flyCoins(int,double,double,Node)
++ void showQuestToast(String)
+}
+
+
+class screen.MenuBackground {
++ <<Create>> MenuBackground()
++ void start()
++ void stop()
+}
+
+
+class screen.FishLook {
+}
+
+
+class screen.QuickTravelBar {
++ {static} String SHOP
++ {static} String QUESTS
++ {static} String AQUARIUM
++ {static} String CAMPFIRE
++ {static} String BOAT
++ <<Create>> QuickTravelBar(boolean,Consumer<String>)
+}
+
+
+class screen.RiverBackground {
++ <<Create>> RiverBackground(GameMap)
+# void drawLand(GraphicsContext,double)
+# void drawWaterDecorations(GraphicsContext,double)
+# void drawShoreDecorations(GraphicsContext,double)
+# void drawTree(GraphicsContext,double,double,double,double)
+}
+
+
+class screen.SeaBackground {
++ <<Create>> SeaBackground(GameMap)
+# Color getWaterColor(int)
+# void drawLand(GraphicsContext,double)
+# void drawWaterDecorations(GraphicsContext,double)
+# void drawShoreDecorations(GraphicsContext,double)
++ void drawObjects(GraphicsContext,double,double,boolean)
+# void drawTree(GraphicsContext,double,double,double,double)
+}
+
+
+class screen.UIStyle {
++ {static} String FONT_NAME
++ {static} String WOOD_LIGHT
++ {static} String WOOD_MID
++ {static} String WOOD_DARK
++ {static} String GOLD
++ {static} Font font(double)
++ {static} void styleButton(Button)
++ {static} void styleWarningButton(Button)
++ {static} Button createButton(String)
++ {static} Button createCloseButton(Runnable)
++ {static} void closeOnEscape(Node,Runnable)
++ {static} Button createSmallButton(String)
++ {static} void applyTheme(Scene)
++ {static} void styleComboBox(ComboBox<?>)
++ {static} Label createLabel(String,double)
++ {static} void allowWrap(Label)
++ {static} Label createNameLabel(String,double,double)
++ {static} void centerCardText(Pane,double)
++ {static} void stylePanel(Region)
++ {static} String progressBarStyle(String)
++ {static} Color rarityColor(String)
+}
+
+
+class screen.MessageDialog {
++ <<Create>> MessageDialog(String,String,String,String,Runnable)
++ <<Create>> MessageDialog(String,String,String,Runnable,String,Runnable,String)
++ void show(StackPane)
++ void setOnClosed(Runnable)
+}
+
+
+class screen.CookingPanel {
++ <<Create>> CookingPanel(Player,CookingSystem,Runnable,Consumer<Recipe>)
+}
+
+
+abstract class screen.WorldBackground {
+# {static} int TILE
+# GameMap map
+# double width
+# double height
+# ArrayList<double[]> trees
+# ArrayList<double[]> rocks
+# double viewX
+# double viewY
+# double viewWidth
+# double viewHeight
++ <<Create>> WorldBackground(GameMap)
+# {abstract}void drawLand(GraphicsContext,double)
+# {abstract}void drawWaterDecorations(GraphicsContext,double)
+# {abstract}void drawShoreDecorations(GraphicsContext,double)
+# {abstract}void drawTree(GraphicsContext,double,double,double,double)
+# Color getWaterColor(int)
++ double getWaterY()
++ double getDockLeft()
++ double getDockRight()
++ double getDockEnd()
++ void setView(double,double,double,double)
+# boolean isVisible(double,double,double)
+# boolean isNearTree(double,double,double)
++ void drawGround(GraphicsContext,double)
+# Color getWaterColorAt(double)
++ void drawObjects(GraphicsContext,double,double,boolean)
+# void drawRock(GraphicsContext,double,double,double)
++ void drawSky(GraphicsContext,double)
+}
+
+
+class screen.FishArt {
++ {static} int GRID_W
++ {static} int GRID_H
++ {static} Canvas createCanvas(String,double)
++ {static} Canvas createCanvas(String,double,boolean)
++ {static} Canvas createSilhouette(String,double)
++ {static} void draw(GraphicsContext,String,double,double,double)
++ {static} void draw(GraphicsContext,String,double,double,double,Color)
+}
+
+
+class screen.GrillingMinigame {
++ <<Create>> GrillingMinigame(Recipe,String,boolean,Consumer<String>,Consumer<String>,Runnable)
+}
+
+
+class screen.PlayerCharacter {
++ double getX()
++ double getY()
++ double getFeetY()
++ String getDirection()
++ void setPosition(double,double)
++ void faceUp()
++ void stand()
++ void showFish(String,double,boolean)
++ void stopShowingFish()
++ void updateShow(double)
++ double[] getNextPosition(double,boolean,boolean,boolean,boolean)
++ double[] getHandPosition()
++ void draw(GraphicsContext,double)
+}
+
+
+class screen.VolumeControls {
++ <<Create>> VolumeControls(Runnable)
+}
+
+class screen.RodAndBobber {
++ <<Create>> RodAndBobber(PlayerCharacter,ArrayList<Effect>)
++ boolean isCharging()
++ boolean isBusy()
++ boolean isMovementLocked()
++ double getDistanceRatio()
++ double getBobberX()
++ double getBobberY()
++ void setCastBonus(double)
++ void startCharging()
++ void cancelCharging()
++ boolean cast()
++ void setBiting(boolean)
++ void setReelingFish(String)
++ void setReelState(double,double,double,boolean)
++ void finish(boolean)
++ void reset()
++ boolean update(double,double,double,double,double)
++ void drawBobber(GraphicsContext)
++ void drawRod(GraphicsContext)
++ void drawIndicators(GraphicsContext)
+}
+
+
+class screen.AquariumPanel {
++ <<Create>> AquariumPanel(Player,Runnable,Runnable)
+}
+
+
+class screen.QuestPanel {
++ <<Create>> QuestPanel(Player,Runnable,Runnable)
+}
+
+
+class screen.FishingWorld {
++ <<Create>> FishingWorld()
++ void stopAnimation()
++ void addWorldObject(WorldObject)
++ void changeMap(GameMap)
++ GameMap getMap()
++ void warpPlayer(double,double)
++ double[] getPlayerScreenPosition()
++ void setInputLocked(boolean)
++ void showFish(String,String,String,Color,boolean)
++ void showMessage(String,Color)
++ void setClock(GameClock)
++ GameClock getClock()
++ boolean isNight()
++ boolean isBobberInDeepWater()
++ boolean isRaining()
++ String getWeatherType()
++ boolean isNightFishTime()
++ boolean wasGlowCast()
++ boolean wasHotspotCast()
++ void setOnCast(DoubleConsumer)
++ void setFishingInProgress(boolean)
++ void setOnMoveWhileWaiting(Runnable)
++ void setCastBonus(double)
++ void setBiting(boolean)
++ void setReelingFish(String)
++ void setReelState(double,double,double,boolean)
++ void cancelFishing()
++ void finishFishing(boolean,String,String,Color,boolean)
++ boolean wasBossCast()
++ String getBossName()
++ void setCollection(FishCollection)
++ void stopRain()
++ void setDemoBoss(boolean)
+}
+
+
+class screen.InventoryPanel {
++ <<Create>> InventoryPanel(Player,Runnable,Consumer<Fish>,Consumer<Food>)
+}
+
+
+class screen.ItemArt {
++ {static} int SIZE
++ {static} Canvas createCanvas(String,double)
++ {static} Canvas createEquipmentCanvas(String,int,double)
++ {static} boolean hasIcon(String)
++ {static} void draw(GraphicsContext,String,double,double,double)
+}
+
+
+class screen.CollectionPanel {
++ <<Create>> CollectionPanel(Player,Runnable)
+}
+
+
+javafx.scene.layout.VBox <|-- screen.ShopPanel
+javafx.scene.layout.Pane <|-- screen.RewardEffects
+javafx.scene.canvas.Canvas <|-- screen.MenuBackground
+javafx.scene.layout.VBox <|-- screen.QuickTravelBar
+screen.WorldBackground <|-- screen.RiverBackground
+screen.WorldBackground <|-- screen.SeaBackground
+javafx.scene.layout.StackPane <|-- screen.MessageDialog
+javafx.scene.layout.VBox <|-- screen.CookingPanel
+javafx.scene.layout.VBox <|-- screen.GrillingMinigame
+javafx.scene.layout.HBox <|-- screen.VolumeControls
+javafx.scene.layout.VBox <|-- screen.AquariumPanel
+javafx.scene.layout.VBox <|-- screen.QuestPanel
+javafx.scene.canvas.Canvas <|-- screen.FishingWorld
+javafx.scene.layout.VBox <|-- screen.InventoryPanel
+javafx.scene.layout.VBox <|-- screen.CollectionPanel
+@enduml

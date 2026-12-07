@@ -1,0 +1,85 @@
+@startuml
+class model.buff.LuckBuff {
++ {static} String TYPE
++ {static} String FOOD_NAME
+- {static} double RARE_MULTIPLIER
++ <<Create>> LuckBuff(double)
++ String getType()
++ String getDescription()
++ double getRareMultiplier()
+}
+
+
+class model.buff.BiteSpeedBuff {
++ {static} String TYPE
++ {static} String FOOD_NAME
+- {static} double WAIT_MULTIPLIER
++ <<Create>> BiteSpeedBuff(double)
++ String getType()
++ String getDescription()
++ double getWaitMultiplier()
+}
+
+
+class model.buff.CastBuff {
++ {static} String TYPE
++ {static} String FOOD_NAME
++ {static} double CAST_BONUS
++ <<Create>> CastBuff(double)
++ String getType()
++ String getDescription()
++ void applyTo(ReelStats)
+}
+
+
+class model.buff.TensionBuff {
++ {static} String TYPE
++ {static} String FOOD_NAME
++ {static} double MAX_TENSION_MULTIPLIER
++ <<Create>> TensionBuff(double)
++ String getType()
++ String getDescription()
++ void applyTo(ReelStats)
+}
+
+
+abstract class model.buff.Buff {
+- String foodName
+- double remainingSeconds
++ <<Create>> Buff(String,double)
++ {abstract}String getType()
++ {abstract}String getDescription()
++ void applyTo(ReelStats)
++ double getWaitMultiplier()
++ double getRareMultiplier()
++ double getJunkMultiplier()
++ void update(double)
++ boolean isActive()
++ String getFoodName()
++ double getRemainingSeconds()
++ String getTimeText()
++ String getSaveCode()
++ {static} Buff createBuff(String,double)
++ {static} Buff createFromCode(String)
+}
+
+
+class model.buff.JunkGuardBuff {
++ {static} String TYPE
++ {static} String FOOD_NAME
+- {static} double JUNK_MULTIPLIER
++ <<Create>> JunkGuardBuff(double)
++ String getType()
++ String getDescription()
++ double getJunkMultiplier()
+}
+
+
+
+
+model.buff.Buff <|-- model.buff.LuckBuff
+model.buff.Buff <|-- model.buff.BiteSpeedBuff
+model.buff.Buff <|-- model.buff.CastBuff
+model.buff.Buff <|-- model.buff.TensionBuff
+model.buff.Buff <|-- model.buff.JunkGuardBuff
+@enduml

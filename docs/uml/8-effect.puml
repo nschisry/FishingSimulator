@@ -1,0 +1,120 @@
+@startuml
+class screen.effect.BossShadow {
++ {static} double RADIUS
+- {static} double SWIM_RANGE_X
+- {static} double SWIM_RANGE_Y
+- {static} double SWIM_SPEED
++ <<Create>> BossShadow(double,double,double)
++ double getShadowX()
++ double getShadowY()
+# double getCenterX()
+# double getCenterY()
++ void draw(GraphicsContext)
+}
+
+
+abstract class screen.effect.WaterSpot {
+- double radius
++ <<Create>> WaterSpot(double,double,double,double)
++ boolean isGroundLayer()
+# double getCenterX()
+# double getCenterY()
++ boolean contains(double,double)
++ void consume()
+}
+
+
+class screen.effect.Sparkle {
+- double velocityX
+- double velocityY
+- double size
+- Color color
++ <<Create>> Sparkle(double,double,double,double,double,double,Color)
+# void onUpdate(double)
++ void draw(GraphicsContext)
+}
+
+
+class screen.effect.FloatingText {
+- String text
+- Color color
++ <<Create>> FloatingText(double,double,String,Color)
+# void onUpdate(double)
++ void draw(GraphicsContext)
+}
+
+
+class screen.effect.KrakenShadow {
+- {static} double RISE_SECONDS
+- {static} double[][] TENTACLE_SPOTS
+- {static} Color TENTACLE
+- {static} Color TENTACLE_DARK
+- {static} Color SUCKER
++ <<Create>> KrakenShadow(double,double,double)
++ void draw(GraphicsContext)
+- void drawBodyShadow(GraphicsContext,double,double,double)
+- void drawTentacle(GraphicsContext,double,double,double,int,double)
+- Color withAlpha(Color,double)
+}
+
+
+class screen.effect.GlowSpot {
++ {static} double RADIUS
++ <<Create>> GlowSpot(double,double)
++ void draw(GraphicsContext)
+}
+
+
+class screen.effect.SplashParticle {
+- {static} double GRAVITY
+- double velocityX
+- double velocityY
+- double size
++ <<Create>> SplashParticle(double,double,double,double,double,double)
+# void onUpdate(double)
++ void draw(GraphicsContext)
+}
+
+
+class screen.effect.BubbleSpot {
++ {static} double RADIUS
++ <<Create>> BubbleSpot(double,double)
++ void draw(GraphicsContext)
+}
+
+
+abstract class screen.effect.Effect {
+# double x
+# double y
+# double age
+# double lifetime
++ <<Create>> Effect(double,double,double)
++ void update(double)
+# void onUpdate(double)
++ boolean isAlive()
+# double getProgress()
++ boolean isGroundLayer()
++ {abstract}void draw(GraphicsContext)
+}
+
+
+class screen.effect.Ripple {
+- double maxRadius
++ <<Create>> Ripple(double,double,double,double)
++ boolean isGroundLayer()
++ void draw(GraphicsContext)
+}
+
+
+
+
+screen.effect.WaterSpot <|-- screen.effect.BossShadow
+screen.effect.Effect <|-- screen.effect.WaterSpot
+screen.effect.Effect <|-- screen.effect.Sparkle
+screen.effect.Effect <|-- screen.effect.FloatingText
+screen.effect.BossShadow <|-- screen.effect.KrakenShadow
+screen.effect.WaterSpot <|-- screen.effect.GlowSpot
+screen.effect.Effect <|-- screen.effect.SplashParticle
+screen.effect.WaterSpot <|-- screen.effect.BubbleSpot
+screen.effect.Effect <|-- screen.effect.Ripple
+@enduml

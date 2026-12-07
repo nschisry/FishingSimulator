@@ -1,0 +1,353 @@
+@startuml
+class system.CatchCelebration {
++ {static} double SHOW_SECONDS
++ {static} int NORMAL_SPARKLES
++ {static} int EPIC_SPARKLES
++ {static} int LEGENDARY_SPARKLES
++ {static} int MYTHIC_SPARKLES
++ {static} int JUNK_SPARKLES
++ {static} int TREASURE_SPARKLES
++ {static} int SHINY_BONUS_SPARKLES
++ {static} boolean shouldShowFish(boolean)
++ {static} int getSparkleCount(String)
++ {static} int getSparkleCount(String,boolean)
+}
+
+
+class system.Camera {
+- double worldWidth
+- double worldHeight
+- double x
+- double y
++ <<Create>> Camera(double,double)
++ void follow(double,double,double,double)
+- double clampAxis(double,double,double)
++ double getX()
++ double getY()
++ double toScreenX(double)
++ double toScreenY(double)
+}
+
+
+class system.GameClock {
++ {static} double SECONDS_PER_HOUR
+- {static} int NIGHT_START
+- {static} int NIGHT_END
+- {static} double MAX_DARKNESS
+- int day
+- double hour
++ void update(double)
++ int getDay()
++ double getHour()
++ void setTime(int,double)
++ void skipTo(double)
++ boolean isNight()
++ double getDarkness()
++ String getTimeText()
+}
+
+
+enum system.ReelState {
++  REELING
++  CAUGHT
++  ESCAPED
++  LINE_BROKEN
+}
+
+class system.Weather {
++ {static} String CLEAR
++ {static} String RAIN
++ {static} String STORM
++ {static} String FOG
+- {static} double STORM_CHANCE
+- {static} double RAIN_CHANCE
+- {static} double FOG_CHANCE
+- {static} double FOG_START_HOUR
+- Random random
+- String type
+- boolean stormsAllowed
+- double timeUntilChange
+- double fogEndHour
+- double lastHour
+- double rainStrength
+- double stormStrength
+- double fogStrength
++ <<Create>> Weather()
++ <<Create>> Weather(Random)
++ void update(double)
++ void update(double,double)
+- void updateRainAndStorm(double)
+- void updateFog(double)
++ void startRain(double)
++ void startStorm(double)
++ void startFog(double)
++ void setStormsAllowed(boolean)
++ void stopRain()
++ String getType()
++ boolean isRaining()
++ boolean isStorm()
++ boolean isFoggy()
++ {static} boolean isRainType(String)
++ double getRainStrength()
++ double getStormStrength()
++ double getFogStrength()
+- double moveToward(double,double,double)
+- double randomBetween(double,double)
+}
+
+
+class system.WorldLayout {
++ {static} double WORLD_WIDTH
++ {static} double WORLD_HEIGHT
++ {static} double WATER_Y
++ {static} double SHORE_WATER_DEPTH
++ {static} double DOCK_LEFT
++ {static} double DOCK_WIDTH
++ {static} double DOCK_LENGTH
++ {static} double getDockRight()
++ {static} double getDockEnd()
++ {static} double getDockCenterX()
+}
+
+
+class system.BossSpawner {
++ {static} double ROLL_COOLDOWN
++ {static} double CONDITION_DELAY
++ {static} double SHADOW_SECONDS
+- BossFish boss
+- Random random
+- boolean guaranteed
+- boolean caughtBefore
+- double timeSinceRoll
+- int rollCount
+- int lastRolledNight
+- double conditionTime
+- int appearCount
++ <<Create>> BossSpawner(BossFish,Random)
++ BossFish getBoss()
++ void setGuaranteed(boolean)
++ void setCaughtBefore(boolean)
++ double getAppearChance()
++ int getRollCount()
++ boolean hasAppeared()
++ boolean update(double,boolean,String,int)
++ boolean update(double,boolean,boolean,int)
++ {static} int getNightNumber(int,double)
+}
+
+
+class system.HotspotPlanner {
++ {static} double SHORE_CHANCE
+- Random random
+- GameMap map
++ <<Create>> HotspotPlanner(Random)
++ <<Create>> HotspotPlanner(Random,GameMap)
++ double[] randomSpot()
++ {static} boolean isDeepWater(double)
+- double[] randomShoreSpot()
++ double[] randomDeepSpot()
+}
+
+
+class system.QuestSystem {
++ {static} int QUEST_COUNT
+- {static} int TYPE_COUNT
+- Random random
+- ArrayList<Quest> quests
+- int completedCount
+- boolean seaUnlocked
++ <<Create>> QuestSystem()
++ <<Create>> QuestSystem(Random)
++ ArrayList<Quest> getQuests()
++ Quest getQuest(int)
++ int getCompletedCount()
++ void setCompletedCount(int)
++ void setSeaUnlocked(boolean)
++ boolean hasCompletedQuest()
++ ArrayList<Quest> onCatch(CatchItem,boolean,boolean)
++ Quest claim(int,Player)
+- void fillBoard()
+- Quest createNewQuest()
+- boolean isTypeOnBoard(String)
+- Quest createRandomQuest()
+- Quest createSpeciesQuest()
+- Quest createRarityQuest()
++ {static} ArrayList<String> getSpeciesQuestFish(boolean)
++ String toSaveText()
++ void loadSaveText(String)
++ {static} Quest createFromCode(String)
+}
+
+
+class system.GrillingSystem {
++ {static} String RAW
++ {static} String PERFECT
++ {static} String GOOD
++ {static} String BURNT
++ {static} int SIDE_COUNT
++ {static} double GOLDEN_START
++ {static} double PERFECT_START
++ {static} double PERFECT_END
++ {static} double GOLDEN_END
++ {static} double BURN_LIMIT
++ {static} double SECOND_SIDE_SPEEDUP
++ {static} double MAX_ZONE_SHIFT
+- double speed
+- Random random
+- double zoneOffset
+- int side
+- double sideTime
+- String[] sideResults
+- boolean finished
++ <<Create>> GrillingSystem()
++ <<Create>> GrillingSystem(double,Random)
+- double randomZoneOffset()
++ boolean update(double)
++ String flip()
+- void finishSide(String)
++ double getCurrentSpeed()
++ double getZoneOffset()
++ double getBurnLimit()
++ {static} String gradeSide(double)
++ String getResult()
++ {static} double getDurationMultiplier(String)
++ boolean isFinished()
++ int getSide()
++ double getSideTime()
++ String getSideResult(int)
+}
+
+
+class system.ReelStats {
+- double reelSpeed
+- double recoveryRate
+- double maxTension
+- double castBonus
++ double getReelSpeed()
++ void setReelSpeed(double)
++ double getRecoveryRate()
++ void setRecoveryRate(double)
++ double getMaxTension()
++ void setMaxTension(double)
++ double getCastBonus()
++ void setCastBonus(double)
+}
+
+
+class system.SaveManager {
++ {static} String DEFAULT_PATH
+- File file
+- {static} String[] OLD_FISH_NAMES
+- {static} String[] NEW_FISH_NAMES
+- {static} double[][] OLD_WEIGHT_RANGES
++ <<Create>> SaveManager()
++ <<Create>> SaveManager(File)
++ boolean hasSave()
++ void save(Player)
+- void writeLine(FileWriter,String,String)
++ Player load()
+- HashMap<String,String> readFile()
++ void deleteSave()
+- int findOldName(String)
+- String updateFishName(String)
+- double updateFishWeight(String,double)
+- String readText(HashMap<String,String>,String)
+- int readInt(HashMap<String,String>,String,int)
+}
+
+
+class system.ShopSystem {
++ int sellFish(Player,Fish)
++ int sellAllFish(Player)
++ int sellJunk(Player)
++ void buyBait(Player,Bait,int)
++ void buySeasoning(Player,Seasoning,int)
++ boolean buySeaTicket(Player)
++ void upgrade(Player,Upgradeable)
++ String getUpgradeBlockReason(Player,Upgradeable)
+}
+
+class system.WormDigging {
++ {static} double COOLDOWN
+- Random random
+- double cooldownLeft
++ <<Create>> WormDigging()
++ <<Create>> WormDigging(Random)
++ void update(double)
++ boolean canDig()
++ double getCooldownLeft()
++ int dig(Player)
+}
+
+
+class system.FishingSystem {
++ {static} double SHINY_CHANCE
++ {static} double TREASURE_CHANCE
++ {static} double HOTSPOT_TREASURE_CHANCE
+- Random random
+- Buff activeBuff
+- GameMap map
++ <<Create>> FishingSystem()
++ <<Create>> FishingSystem(Random)
++ void setActiveBuff(Buff)
++ void setMap(GameMap)
++ GameMap getMap()
+- double getWaitMultiplier()
+- double getRareMultiplier()
+- double getJunkMultiplier()
++ Fish catchFish(Bait,double,boolean,boolean)
++ CatchItem catchSomething(Bait,double,boolean,boolean)
++ double getJunkChance(int)
++ double getTreasureChance(boolean)
+- JunkItem randomJunk()
+- TreasureChest randomTreasure()
++ BossFish catchBoss(String)
++ Fish catchFish(Bait,double)
+- String randomRarity(int,double)
+- Fish randomSpecies(ArrayList<Fish>)
++ int getWaitTime(Bait,boolean)
++ int getWaitTime(Bait,String)
++ int getWaitTime(Bait)
+}
+
+
+class system.CookingSystem {
++ {static} boolean canUseFish(Fish)
++ Fish findMainFish(Recipe,Inventory)
++ ArrayList<Fish> findExtraFish(Recipe,Inventory,Fish)
++ boolean hasMainFish(Recipe,Player)
++ boolean hasExtraFish(Recipe,Player)
++ boolean hasSeasoning(Recipe,Player)
++ boolean hasSeaweed(Recipe,Player)
++ boolean canCook(Recipe,Player)
++ String getMissingText(Recipe,Player)
+- String addText(String,String)
++ void checkIngredients(Recipe,Player)
++ Food cook(Recipe,Player,String)
++ {static} double getBuffSeconds(Recipe,String)
+}
+
+class system.ReelingSystem {
+- {static} double MIN_START_DISTANCE
+- {static} double MAX_START_DISTANCE
+- CatchItem fish
+- ReelStats stats
+- double startDistance
+- double distance
+- double tension
+- double time
+- ReelState state
++ <<Create>> ReelingSystem(CatchItem,ReelStats,double)
++ {static} double calculateStartDistance(double)
++ void update(double,boolean)
++ ReelState getState()
++ double getDistance()
++ double getStartDistance()
++ double getTension()
++ double getMaxTension()
++ double getTensionPercent()
++ boolean isFishStruggling()
+}
+
+
+@enduml

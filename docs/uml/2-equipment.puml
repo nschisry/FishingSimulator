@@ -1,0 +1,55 @@
+@startuml
+class model.equipment.FishingLine {
+- {static} double[] RECOVERY_RATE
++ <<Create>> FishingLine()
++ void applyTo(ReelStats)
++ String getEffectText()
+}
+
+
+abstract class model.equipment.Equipment {
+# {static} int MAX_LEVEL
+- {static} int[] UPGRADE_COST
+- {static} int[] REQUIRED_SPECIES
+- String name
+- int level
++ <<Create>> Equipment(String)
++ String getName()
++ int getLevel()
++ int getMaxLevel()
++ int getUpgradeCost()
++ int getRequiredSpecies()
++ boolean canUpgrade(int,int)
++ void upgrade()
++ void setLevel(int)
+# double valueForLevel(double[])
++ {abstract}void applyTo(ReelStats)
++ {abstract}String getEffectText()
++ String toString()
+}
+
+
+class model.equipment.Reel {
+- {static} double[] REEL_SPEED
++ <<Create>> Reel()
++ void applyTo(ReelStats)
++ String getEffectText()
+}
+
+
+class model.equipment.FishingRod {
+- {static} double[] MAX_TENSION
+- {static} double[] CAST_BONUS
++ <<Create>> FishingRod()
++ void applyTo(ReelStats)
++ String getEffectText()
+}
+
+
+
+
+model.equipment.Equipment <|-- model.equipment.FishingLine
+interfaces.Upgradeable <|.. model.equipment.Equipment
+model.equipment.Equipment <|-- model.equipment.Reel
+model.equipment.Equipment <|-- model.equipment.FishingRod
+@enduml

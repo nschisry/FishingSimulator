@@ -1,0 +1,58 @@
+@startuml
+abstract class model.map.GameMap {
+- double waterY
+- double shoreWaterDepth
+- double dockLeft
+- double dockWidth
+- double dockLength
+# <<Create>> GameMap(double,double,double,double,double)
++ {abstract}String getId()
++ {abstract}String getDisplayName()
++ {abstract}boolean canCatch(String)
++ {abstract}String getBossName()
++ boolean hasStorms()
++ double getWorldWidth()
++ double getWorldHeight()
++ double getWaterY()
++ double getShoreWaterDepth()
++ double getDockLeft()
++ double getDockRight()
++ double getDockEnd()
++ double getDockCenterX()
++ boolean isDeepWater(double)
++ double getBoatX()
++ double getBoatY()
++ double getArrivalX()
++ double getArrivalY()
++ {static} GameMap createMap(String)
+}
+
+
+class model.map.SeaMap {
++ {static} String ID
++ {static} int TICKET_PRICE
++ {static} int REQUIRED_SPECIES
++ <<Create>> SeaMap()
++ String getId()
++ String getDisplayName()
++ boolean canCatch(String)
++ String getBossName()
++ boolean hasStorms()
+}
+
+
+class model.map.RiverMap {
++ {static} String ID
++ <<Create>> RiverMap()
++ String getId()
++ String getDisplayName()
++ boolean canCatch(String)
++ String getBossName()
+}
+
+
+
+
+model.map.GameMap <|-- model.map.SeaMap
+model.map.GameMap <|-- model.map.RiverMap
+@enduml

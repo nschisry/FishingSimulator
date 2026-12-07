@@ -1,0 +1,61 @@
+@startuml
+class exception.OutOfBaitException {
+- String baitName
++ <<Create>> OutOfBaitException(String)
++ String getBaitName()
+}
+
+
+class exception.QuestNotCompleteException {
+- String questDescription
++ <<Create>> QuestNotCompleteException(String)
++ String getQuestDescription()
+}
+
+
+class exception.NotEnoughCoinsException {
+- int needed
+- int have
++ <<Create>> NotEnoughCoinsException(int,int)
++ int getNeeded()
++ int getHave()
+}
+
+
+class exception.UpgradeLockedException {
++ <<Create>> UpgradeLockedException(String)
+}
+
+class exception.SeaLockedException {
+- int required
+- int have
++ <<Create>> SeaLockedException(int,int)
++ int getRequired()
++ int getHave()
+}
+
+
+class exception.MissingIngredientException {
+- String missingText
++ <<Create>> MissingIngredientException(String,String)
++ String getMissingText()
+}
+
+
+class exception.FishNotDiscoveredException {
+- String fishName
++ <<Create>> FishNotDiscoveredException(String)
++ String getFishName()
+}
+
+
+
+
+exception.Exception <|-- exception.OutOfBaitException
+exception.Exception <|-- exception.QuestNotCompleteException
+exception.Exception <|-- exception.NotEnoughCoinsException
+exception.Exception <|-- exception.UpgradeLockedException
+exception.Exception <|-- exception.SeaLockedException
+exception.Exception <|-- exception.MissingIngredientException
+exception.Exception <|-- exception.FishNotDiscoveredException
+@enduml

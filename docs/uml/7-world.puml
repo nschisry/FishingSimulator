@@ -1,0 +1,146 @@
+@startuml
+class world.NoticeBoard {
+- Runnable onRead
++ <<Create>> NoticeBoard(Runnable)
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
+}
+
+
+class world.Campfire {
+- GameClock clock
+- Runnable onUse
++ <<Create>> Campfire(GameClock,Runnable)
++ <<Create>> Campfire(double,double,GameClock,Runnable)
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
+- void drawTent(GraphicsContext)
++ void drawNightLight(GraphicsContext,double)
+}
+
+
+class world.Aquarium {
+- FishCollection collection
+- AquariumTank tank
+- Runnable onOpen
+- double lastTime
++ <<Create>> Aquarium(FishCollection,AquariumTank,Runnable)
++ ArrayList<String> getShownFish()
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
++ void drawNightLight(GraphicsContext,double)
+}
+
+
+class world.Boat {
+- GameMap map
+- Player player
+- Runnable onUse
++ <<Create>> Boat(GameMap,Player,Runnable)
+- boolean isAtSea()
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
++ void drawNightLight(GraphicsContext,double)
+}
+
+
+class world.BossTrophy {
+- {static} Color GOLD
+- {static} Color GOLD_DARK
+- String bossName
+- FishCollection collection
+- Runnable onOpen
++ <<Create>> BossTrophy(String,FishCollection,Runnable)
++ <<Create>> BossTrophy(String,double,double,FishCollection,Runnable)
++ boolean isUnlocked()
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
+- void drawStatue(GraphicsContext,double)
+- void drawQuestionMark(GraphicsContext)
++ void drawNightLight(GraphicsContext,double)
+}
+
+
+abstract class world.WorldObject {
+# double x
+# double y
+# double width
+# double depth
++ <<Create>> WorldObject(double,double,double,double)
++ boolean blocks(double,double)
+# boolean isWithin(double,double,double)
++ double getX()
++ double getY()
++ void update(double)
++ void drawNightLight(GraphicsContext,double)
++ {abstract}void draw(GraphicsContext,double)
+}
+
+
+class world.DigSpot {
+- WormDigging digging
+- Runnable onDig
++ <<Create>> DigSpot(WormDigging,Runnable)
++ void update(double)
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
+}
+
+
+class world.ShopBuilding {
+- Runnable onEnter
++ <<Create>> ShopBuilding(Runnable)
++ <<Create>> ShopBuilding(double,double,Runnable)
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
++ void drawNightLight(GraphicsContext,double)
+- void drawWindow(GraphicsContext,double,double)
+}
+
+
+class world.QuestBoard {
+- QuestSystem quests
+- Runnable onOpen
++ <<Create>> QuestBoard(QuestSystem,Runnable)
++ boolean isNear(double,double)
++ String getPromptText()
++ void interact()
++ void draw(GraphicsContext,double)
+- void drawQuestPaper(GraphicsContext,double,double,boolean)
+- void drawReadyMark(GraphicsContext,double)
+}
+
+
+
+
+interfaces.Interactable <|.. world.NoticeBoard
+world.WorldObject <|-- world.NoticeBoard
+interfaces.Interactable <|.. world.Campfire
+world.WorldObject <|-- world.Campfire
+interfaces.Interactable <|.. world.Aquarium
+world.WorldObject <|-- world.Aquarium
+interfaces.Interactable <|.. world.Boat
+world.WorldObject <|-- world.Boat
+interfaces.Interactable <|.. world.BossTrophy
+world.WorldObject <|-- world.BossTrophy
+interfaces.Interactable <|.. world.DigSpot
+world.WorldObject <|-- world.DigSpot
+interfaces.Interactable <|.. world.ShopBuilding
+world.WorldObject <|-- world.ShopBuilding
+interfaces.Interactable <|.. world.QuestBoard
+world.WorldObject <|-- world.QuestBoard
+@enduml
