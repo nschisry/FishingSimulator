@@ -162,10 +162,6 @@ public class Weather {
         }
     }
 
-    public boolean isStormsAllowed() {
-        return stormsAllowed;
-    }
-
     /** กลับเป็นแจ่มใสทันที (ฝน พายุ หมอก หยุดหมด) — ใช้ตอนนอนที่กองไฟ */
     public void stopRain() {
         type = CLEAR;

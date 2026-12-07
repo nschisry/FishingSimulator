@@ -80,10 +80,6 @@ public class BossSpawner {
         return appearCount > 0;
     }
 
-    public int getAppearCount() {
-        return appearCount;
-    }
-
     /**
      * เรียกทุกเฟรม
      *

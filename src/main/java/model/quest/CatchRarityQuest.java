@@ -44,10 +44,6 @@ public class CatchRarityQuest extends Quest {
         return minRarity;
     }
 
-    public String getMinRarity() {
-        return minRarity;
-    }
-
     // =================================
     // รางวัลตามระดับที่ต้องจับ
     // =================================

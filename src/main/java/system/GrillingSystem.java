@@ -216,12 +216,4 @@ public class GrillingSystem {
     public String getSideResult(int index) {
         return sideResults[index];
     }
-
-    /**
-     * ด้านนี้สุกแค่ไหน 0.0 (ดิบ) ถึง 1.0 (ไหม้เต็มที่)
-     * หน้าจอใช้คำนวณสีปลา ดิบ → เหลืองทอง → ไหม้
-     */
-    public double getCookRatio() {
-        return Math.min(1.0, sideTime / getBurnLimit());
-    }
 }

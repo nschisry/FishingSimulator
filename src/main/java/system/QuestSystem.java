@@ -224,11 +224,6 @@ public class QuestSystem {
         }
     }
 
-    /** รายชื่อปลาที่ใช้ทำเควสจับปลาชนิดที่กำหนดได้ (ทุกแผนที่) */
-    public static ArrayList<String> getSpeciesQuestFish() {
-        return getSpeciesQuestFish(true);
-    }
-
     /**
      * รายชื่อปลาที่ใช้ทำเควสจับปลาชนิดที่กำหนดได้
      *

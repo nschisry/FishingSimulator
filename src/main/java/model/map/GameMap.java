@@ -88,10 +88,6 @@ public abstract class GameMap {
         return dockLeft;
     }
 
-    public double getDockWidth() {
-        return dockWidth;
-    }
-
     public double getDockRight() {
         return dockLeft + dockWidth;
     }

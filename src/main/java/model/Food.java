@@ -25,10 +25,6 @@ public class Food {
         this.result = result;
     }
 
-    public Recipe getRecipe() {
-        return recipe;
-    }
-
     public String getName() {
         return recipe.getName();
     }

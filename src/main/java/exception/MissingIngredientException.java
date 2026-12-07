@@ -5,7 +5,6 @@ package exception;
  */
 public class MissingIngredientException extends Exception {
 
-    private final String recipeName;
     private final String missingText;
 
     /**
@@ -14,12 +13,7 @@ public class MissingIngredientException extends Exception {
      */
     public MissingIngredientException(String recipeName, String missingText) {
         super("Missing ingredients for " + recipeName + ": " + missingText);
-        this.recipeName = recipeName;
         this.missingText = missingText;
-    }
-
-    public String getRecipeName() {
-        return recipeName;
     }
 
     public String getMissingText() {

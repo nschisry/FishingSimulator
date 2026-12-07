@@ -20,7 +20,6 @@ import system.ReelStats;
 public abstract class Buff {
 
     private final String foodName;       // ชื่ออาหารที่ให้บัฟนี้ เช่น "Grilled Fish"
-    private final double totalSeconds;   // เวลาบัฟทั้งหมด (วินาที)
     private double remainingSeconds;     // เวลาที่เหลือ (วินาที)
 
     /**
@@ -29,8 +28,7 @@ public abstract class Buff {
      */
     public Buff(String foodName, double seconds) {
         this.foodName = foodName;
-        this.totalSeconds = Math.max(0, seconds);
-        this.remainingSeconds = this.totalSeconds;
+        this.remainingSeconds = Math.max(0, seconds);
     }
 
     // =================================
@@ -85,17 +83,8 @@ public abstract class Buff {
         return foodName;
     }
 
-    public double getTotalSeconds() {
-        return totalSeconds;
-    }
-
     public double getRemainingSeconds() {
         return remainingSeconds;
-    }
-
-    /** ใช้ตอนโหลดเซฟ (ไม่เกินเวลาทั้งหมด) */
-    public void setRemainingSeconds(double seconds) {
-        remainingSeconds = Math.max(0, Math.min(totalSeconds, seconds));
     }
 
     /** เวลาที่เหลือแบบ นาที:วินาที เช่น "1:05" (ปัดวินาทีขึ้น จะได้ไม่ขึ้น 0:00 ตอนยังเหลือเวลา) */

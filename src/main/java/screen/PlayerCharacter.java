@@ -69,13 +69,9 @@ public class PlayerCharacter {
     // ท่าชูปลาโชว์
     // =================================
 
-    /** ชูปลาขึ้นเหนือหัว หันหน้าเข้าจอ ค้างไว้ตามเวลาที่กำหนด */
-    public void showFish(String fishName, double seconds) {
-        showFish(fishName, seconds, false);
-    }
-
     /**
-     * ชูปลา โดยระบุว่าเป็นตัวเรืองแสงไหม (ตัวเรืองแสงมีประกายกะพริบรอบปลา)
+     * ชูปลาขึ้นเหนือหัว หันหน้าเข้าจอ ค้างไว้ตามเวลาที่กำหนด
+     * ตัวเรืองแสง (shiny) มีประกายกะพริบรอบปลา
      */
     public void showFish(String fishName, double seconds, boolean shiny) {
         shownFish = fishName;
@@ -83,10 +79,6 @@ public class PlayerCharacter {
         showTimeLeft = seconds;
         direction = "DOWN";
         stand();
-    }
-
-    public boolean isShowingFish() {
-        return shownFish != null;
     }
 
     public void stopShowingFish() {

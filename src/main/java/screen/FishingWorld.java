@@ -380,11 +380,6 @@ public class FishingWorld extends Canvas {
         return map;
     }
 
-    /** ย้ายตัวละครไปตำแหน่งที่กำหนด (ใช้ตอนเริ่มเกมที่แม่น้ำ = หน้ากองไฟ) */
-    public void setPlayerPosition(double x, double y) {
-        player.setPosition(x, y);
-    }
-
     /** วาร์ปตัวละครไปยืนที่ตำแหน่งนี้ หันหน้าขึ้น (แถบปุ่มวาร์ปด้านซ้าย) */
     public void warpPlayer(double x, double y) {
         stopMovement();
