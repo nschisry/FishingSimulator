@@ -92,9 +92,14 @@ public class RodAndBobber {
         return charging;
     }
 
-    /** กำลังชาร์จ เหวี่ยง ปลากิน หรือดึงปลาอยู่ (ตัวละครเดินไม่ได้) */
+    /** กำลังชาร์จ เหวี่ยง ปลากิน หรือดึงปลาอยู่ (กด E / เหวี่ยงใหม่ไม่ได้) */
     public boolean isBusy() {
         return charging || casting || biting || reeling;
+    }
+
+    /** ตัวละครเดินไม่ได้: ทุ่นกำลังลอย ปลากิน หรือดึงปลา (ตอนชาร์จพลังเดินได้) */
+    public boolean isMovementLocked() {
+        return casting || biting || reeling;
     }
 
     /** ระยะเหวี่ยงล่าสุด 0.0 (ใกล้) ถึง 1.0 (ไกลสุด) */

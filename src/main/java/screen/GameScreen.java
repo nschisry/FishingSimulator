@@ -165,6 +165,13 @@ public class GameScreen {
         world.setCollection(player.getCollection());   // บอสโผล่ยากขึ้นหลังจับได้แล้ว
         world.setOnCast(distanceRatio -> startWaiting(distanceRatio));
 
+        // กดปุ่มเดินระหว่างรอปลากิน = ยกเลิกการตกปลา (ปลากินแล้ว waitTimeline เป็น null = ไม่ยกเลิก)
+        world.setOnMoveWhileWaiting(() -> {
+            if (waitTimeline != null) {
+                cancelWaiting();
+            }
+        });
+
         // Demo Mode: คืนแรกฝนตกและเงาบอสโผล่แน่นอน (ไว้อัดวิดีโอ)
         if (demoMode) {
             world.setDemoBoss(true);

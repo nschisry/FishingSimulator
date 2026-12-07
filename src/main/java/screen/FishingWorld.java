@@ -88,6 +88,9 @@ public class FishingWorld extends Canvas {
     private DoubleConsumer onCast;
     private boolean fishingInProgress = false;
 
+    // กดปุ่มเดินระหว่างรอปลากิน (GameScreen จะยกเลิกการตกปลา)
+    private Runnable onMoveWhileWaiting;
+
     // ล็อกการควบคุมตอนเปิดหน้าร้านค้า / สมุดสะสมปลา
     private boolean inputLocked = false;
 
@@ -186,17 +189,22 @@ public class FishingWorld extends Canvas {
             KeyCode key = event.getCode();
 
             switch (key) {
+                // เช็กก่อนตั้งค่า: ปุ่มที่ยังไม่ได้กดอยู่ = กดใหม่จริง
                 case W, UP -> {
-                    if (!isLocked()) up = true;
+                    checkMoveWhileWaiting(up);
+                    if (!isMoveLocked()) up = true;
                 }
                 case S, DOWN -> {
-                    if (!isLocked()) down = true;
+                    checkMoveWhileWaiting(down);
+                    if (!isMoveLocked()) down = true;
                 }
                 case A, LEFT -> {
-                    if (!isLocked()) left = true;
+                    checkMoveWhileWaiting(left);
+                    if (!isMoveLocked()) left = true;
                 }
                 case D, RIGHT -> {
-                    if (!isLocked()) right = true;
+                    checkMoveWhileWaiting(right);
+                    if (!isMoveLocked()) right = true;
                 }
                 case SPACE -> startCharging();
                 case E -> tryInteract();
@@ -236,6 +244,27 @@ public class FishingWorld extends Canvas {
         return rod.isBusy() || inputLocked;
     }
 
+    /** เดินไม่ได้: ทุ่นกำลังลอย ปลากิน ดึงปลา หรือเปิดหน้าต่างอยู่ (ตอนชาร์จพลังเดินได้) */
+    private boolean isMoveLocked() {
+        return rod.isMovementLocked() || inputLocked;
+    }
+
+    /**
+     * กดปุ่มเดินระหว่างรอปลากิน = ยกเลิกการตกปลา (เหมือนกด CANCEL FISHING, ไม่เสียเหยื่อ)
+     *
+     * @param alreadyHeld ปุ่มนี้กดค้างอยู่แล้วหรือยัง
+     *                    (กดค้างมาตั้งแต่ตอนชาร์จ / ระบบส่งปุ่มซ้ำตอนกดค้าง = ไม่นับ)
+     */
+    private void checkMoveWhileWaiting(boolean alreadyHeld) {
+        if (alreadyHeld) {
+            return;
+        }
+
+        if (fishingInProgress && !rod.isBusy() && onMoveWhileWaiting != null) {
+            onMoveWhileWaiting.run();
+        }
+    }
+
     private void stopMovement() {
         up = false;
         down = false;
@@ -248,7 +277,7 @@ public class FishingWorld extends Canvas {
             return;
         }
 
-        stopMovement();
+        // ไม่หยุดเดิน: ชาร์จพลังไปพร้อมเดินได้ ปล่อยปุ่มแล้วเหวี่ยงไปทางที่หันอยู่
         player.stopShowingFish();
         rod.startCharging();
     }
@@ -506,6 +535,11 @@ public class FishingWorld extends Canvas {
 
     public void setFishingInProgress(boolean fishingInProgress) {
         this.fishingInProgress = fishingInProgress;
+    }
+
+    /** เรียกเมื่อกดปุ่มเดินระหว่างรอปลากิน */
+    public void setOnMoveWhileWaiting(Runnable onMoveWhileWaiting) {
+        this.onMoveWhileWaiting = onMoveWhileWaiting;
     }
 
     /** ระยะเหวี่ยงเพิ่มจากคันเบ็ด (อัปเกรดคันเบ็ดแล้วเรียกใหม่) */
@@ -897,7 +931,8 @@ public class FishingWorld extends Canvas {
     private void updatePlayer(double deltaTime) {
         player.updateShow(deltaTime);
 
-        if (isLocked()) {
+        // ตอนชาร์จพลังเดินได้ แต่ตอนรอปลา / ดึงปลา ยืนนิ่ง (ทุ่นอยู่ในน้ำแล้ว)
+        if (isMoveLocked() || fishingInProgress) {
             player.stand();
             return;
         }
