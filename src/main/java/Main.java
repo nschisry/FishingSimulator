@@ -13,7 +13,10 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import data.FishData;
 import model.Bait;
+import model.Fish;
+import model.FishCollection;
 import model.Player;
 import screen.GameScreen;
 import screen.MenuBackground;
@@ -191,6 +194,22 @@ public class Main extends Application {
 
         // เริ่มตอนเย็น จะได้เห็นฉากค่อย ๆ มืดลงเร็ว ๆ
         player.getClock().setTime(1, 17.5);
+
+        // เปิดสมุดสะสมไว้ 14 ชนิด (ปลาแม่น้ำที่ตกยาก) ยังไม่ครบ 15 จึงไปทะเลไม่ได้
+        // ตกปลาง่ายอีกตัวเดียวก็ครบ 15 → ซื้อตั๋วเรือไปเจอ Kraken ได้เลย (ไว้อัดวิดีโอ)
+        String[] demoSpecies = {
+                "Salmon", "Pike",
+                "Peacock Bass", "Giant Snakehead", "Muskellunge", "Arapaima",
+                "Sturgeon", "Alligator Gar", "Giant Freshwater Stingray", "Mekong Giant Catfish",
+                "Golden Mahseer", "Golden Koi", "Golden Arowana", "Electric Eel"
+        };
+        FishCollection collection = player.getCollection();
+        for (String name : demoSpecies) {
+            Fish fish = FishData.createFish(name);
+            collection.setRecord(name, 1, fish.getMinWeight());
+        }
+        // นับว่ารับรางวัลขั้น 5 และ 10 ชนิดไปแล้ว (ตกตัวที่ 15 จะได้รางวัลขั้นถัดไป)
+        collection.setMilestonesClaimed(2);
 
         startGame(stage, player, true);
     }
