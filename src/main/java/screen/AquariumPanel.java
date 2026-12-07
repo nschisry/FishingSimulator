@@ -5,7 +5,6 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -92,19 +91,12 @@ public class AquariumPanel extends VBox {
             changed();
         });
 
-        Button closeButton = UIStyle.createButton("CLOSE (ESC)");
-        closeButton.setFocusTraversable(false);
-        closeButton.setOnAction(event -> onClose.run());
+        // ปุ่ม CLOSE + กด ESC ปิดหน้าต่าง (ใช้ร่วมกันทุกหน้าต่าง อยู่ใน UIStyle)
+        Button closeButton = UIStyle.createCloseButton(onClose);
+        UIStyle.closeOnEscape(this, onClose);
 
         HBox buttonRow = new HBox(12, autoButton, closeButton);
         buttonRow.setAlignment(Pos.CENTER);
-
-        setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ESCAPE) {
-                onClose.run();
-                event.consume();
-            }
-        });
 
         getChildren().addAll(title, hint, slotRow, messageLabel, scroll, buttonRow);
 

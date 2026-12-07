@@ -9,31 +9,14 @@ import screen.SparkleArt;
  * จุดแสงเรืองใต้น้ำ: โผล่ตอนหมอกยามเช้า หมอกละ 1 จุด อยู่ได้ 40 วินาที
  * ถ้าทุ่นตกลงในวงแสง ปลาที่ได้จะเป็นปลาเรืองแสง (Shiny) แน่นอน
  *
- * คล้าย BubbleSpot (คลาสลูกของ Effect เหมือนกัน) แต่วาดเป็นแสงเรืองสีทองกับประกายดาว
+ * คล้าย BubbleSpot (คลาสลูกของ WaterSpot เหมือนกัน) แต่วาดเป็นแสงเรืองสีทองกับประกายดาว
  */
-public class GlowSpot extends Effect {
+public class GlowSpot extends WaterSpot {
 
     public static final double RADIUS = 36;
 
     public GlowSpot(double x, double y) {
-        super(x, y, 40);
-    }
-
-    @Override
-    public boolean isGroundLayer() {
-        return true;
-    }
-
-    /** จุด (px, py) อยู่ในวงแสงหรือไม่ */
-    public boolean contains(double px, double py) {
-        double dx = px - x;
-        double dy = py - y;
-        return Math.sqrt(dx * dx + dy * dy) <= RADIUS;
-    }
-
-    /** ใช้จุดนี้ไปแล้ว ให้หายไปทันที */
-    public void consume() {
-        age = lifetime;
+        super(x, y, 40, RADIUS);
     }
 
     @Override

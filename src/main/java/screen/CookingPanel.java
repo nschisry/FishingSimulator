@@ -4,7 +4,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -81,16 +80,9 @@ public class CookingPanel extends VBox {
 
         messageLabel = UIStyle.createLabel("", 14);
 
-        Button closeButton = UIStyle.createButton("CLOSE (ESC)");
-        closeButton.setFocusTraversable(false);
-        closeButton.setOnAction(event -> onClose.run());
-
-        setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ESCAPE) {
-                onClose.run();
-                event.consume();
-            }
-        });
+        // ปุ่ม CLOSE + กด ESC ปิดหน้าต่าง (ใช้ร่วมกันทุกหน้าต่าง อยู่ใน UIStyle)
+        Button closeButton = UIStyle.createCloseButton(onClose);
+        UIStyle.closeOnEscape(this, onClose);
 
         getChildren().addAll(title, pantryLabel, buffLabel, recipeList, messageLabel, closeButton);
 

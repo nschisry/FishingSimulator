@@ -37,6 +37,20 @@ public abstract class WorldObject {
                 && py < y + 4;
     }
 
+    /**
+     * ผู้เล่นยืนอยู่ในวงกลมรัศมีนี้รอบสิ่งก่อสร้างไหม
+     * ใช้ร่วมกันในคลาสลูกที่เช็กระยะกด E เป็นวงกลม (ต่างกันแค่รัศมี)
+     *
+     * @param px     ตำแหน่งผู้เล่น แกน x
+     * @param py     ตำแหน่งเท้าผู้เล่น แกน y
+     * @param radius รัศมี (พิกเซล)
+     */
+    protected boolean isWithin(double px, double py, double radius) {
+        double dx = px - x;
+        double dy = py - y;
+        return Math.sqrt(dx * dx + dy * dy) < radius;
+    }
+
     public double getX() {
         return x;
     }

@@ -7,29 +7,12 @@ import javafx.scene.paint.Color;
  * จุดตกปลาพิเศษ: ฟองน้ำผุดขึ้นบนผิวน้ำ อยู่ได้ 25 วินาที
  * ถ้าทุ่นตกลงในวงฟอง จะได้ปลาหายากขึ้น
  */
-public class BubbleSpot extends Effect {
+public class BubbleSpot extends WaterSpot {
 
     public static final double RADIUS = 40;
 
     public BubbleSpot(double x, double y) {
-        super(x, y, 25);
-    }
-
-    @Override
-    public boolean isGroundLayer() {
-        return true;
-    }
-
-    /** จุด (px, py) อยู่ในวงฟองหรือไม่ */
-    public boolean contains(double px, double py) {
-        double dx = px - x;
-        double dy = py - y;
-        return Math.sqrt(dx * dx + dy * dy) <= RADIUS;
-    }
-
-    /** ใช้จุดนี้ไปแล้ว ให้หายไปทันที */
-    public void consume() {
-        age = lifetime;
+        super(x, y, 25, RADIUS);
     }
 
     @Override

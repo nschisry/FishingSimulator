@@ -5,7 +5,6 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -64,16 +63,9 @@ public class QuestPanel extends VBox {
 
         cardRow.setAlignment(Pos.CENTER);
 
-        Button closeButton = UIStyle.createButton("CLOSE (ESC)");
-        closeButton.setFocusTraversable(false);
-        closeButton.setOnAction(event -> onClose.run());
-
-        setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ESCAPE) {
-                onClose.run();
-                event.consume();
-            }
-        });
+        // ปุ่ม CLOSE + กด ESC ปิดหน้าต่าง (ใช้ร่วมกันทุกหน้าต่าง อยู่ใน UIStyle)
+        Button closeButton = UIStyle.createCloseButton(onClose);
+        UIStyle.closeOnEscape(this, onClose);
 
         getChildren().addAll(title, hint, countLabel, cardRow, messageLabel, closeButton);
 

@@ -60,9 +60,7 @@ public class BossTrophy extends WorldObject implements Interactable {
 
     @Override
     public boolean isNear(double px, double py) {
-        double dx = px - x;
-        double dy = py - y;
-        return Math.sqrt(dx * dx + dy * dy) < 55;
+        return isWithin(px, py, 55);
     }
 
     @Override

@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
@@ -127,6 +128,24 @@ public final class UIStyle {
         Button button = new Button(text);
         styleButton(button);
         return button;
+    }
+
+    /** ปุ่ม CLOSE (ESC) ของหน้าต่างที่เปิดทับ กดแล้วเรียก onClose */
+    public static Button createCloseButton(Runnable onClose) {
+        Button button = createButton("CLOSE (ESC)");
+        button.setFocusTraversable(false);   // ไม่แย่งโฟกัส ปุ่ม ESC จะได้ทำงาน
+        button.setOnAction(event -> onClose.run());
+        return button;
+    }
+
+    /** กด ESC ตอนหน้าต่างนี้เปิดอยู่ = ปิดหน้าต่าง (ใช้คู่กับ createCloseButton) */
+    public static void closeOnEscape(Node panel, Runnable onClose) {
+        panel.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ESCAPE) {
+                onClose.run();
+                event.consume();
+            }
+        });
     }
 
     /** ปุ่มไม้ขนาดเล็ก (ตัวอักษรเล็ก ขอบบาง) ใช้ในแถบปุ่มวาร์ปที่ไม่อยากให้บังฉากเกม */

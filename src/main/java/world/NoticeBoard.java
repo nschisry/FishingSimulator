@@ -24,9 +24,7 @@ public class NoticeBoard extends WorldObject implements Interactable {
     /** ยืนอยู่รอบ ๆ บอร์ดในระยะ 60 พิกเซล */
     @Override
     public boolean isNear(double px, double py) {
-        double dx = px - x;
-        double dy = py - y;
-        return Math.sqrt(dx * dx + dy * dy) < 60;
+        return isWithin(px, py, 60);
     }
 
     @Override

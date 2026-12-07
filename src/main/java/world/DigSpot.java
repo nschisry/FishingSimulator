@@ -32,9 +32,7 @@ public class DigSpot extends WorldObject implements Interactable {
 
     @Override
     public boolean isNear(double px, double py) {
-        double dx = px - x;
-        double dy = py - y;
-        return Math.sqrt(dx * dx + dy * dy) < 50;
+        return isWithin(px, py, 50);
     }
 
     @Override

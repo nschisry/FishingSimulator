@@ -6,8 +6,10 @@ import javafx.scene.paint.Color;
 /**
  * เงาปลาบอสใต้น้ำ: เงาปลาดุกยักษ์สีเข้มว่ายวนช้า ๆ มีวงคลื่นรอบตัว
  * ถ้าทุ่นตกลงในเงา จะได้สู้กับบอส (เหมือน BubbleSpot แต่หายากกว่ามาก)
+ *
+ * เงาว่ายวนไปมา จึง override getCenterX/Y ให้ WaterSpot.contains() เช็กจากตำแหน่งเงาตอนนี้
  */
-public class BossShadow extends Effect {
+public class BossShadow extends WaterSpot {
 
     /** รัศมีที่นับว่าทุ่นตกในเงา (กว้างกว่าฟองน้ำนิดหน่อย เพราะเงาว่ายไปมา) */
     public static final double RADIUS = 55;
@@ -23,12 +25,7 @@ public class BossShadow extends Effect {
      * @param lifetime อยู่นานกี่วินาที
      */
     public BossShadow(double x, double y, double lifetime) {
-        super(x, y, lifetime);
-    }
-
-    @Override
-    public boolean isGroundLayer() {
-        return true;
+        super(x, y, lifetime, RADIUS);
     }
 
     /** ตำแหน่งเงาตอนนี้ แกน x */
@@ -41,16 +38,15 @@ public class BossShadow extends Effect {
         return y + Math.sin(age * SWIM_SPEED) * SWIM_RANGE_Y;
     }
 
-    /** จุด (px, py) อยู่ในเงาไหม */
-    public boolean contains(double px, double py) {
-        double dx = px - getShadowX();
-        double dy = py - getShadowY();
-        return Math.sqrt(dx * dx + dy * dy) <= RADIUS;
+    /** ทุ่นตกในเงาไหม เช็กจากตำแหน่งเงาตอนนี้ (เงาว่ายวนอยู่) */
+    @Override
+    protected double getCenterX() {
+        return getShadowX();
     }
 
-    /** ใช้เงานี้ไปแล้ว (ทุ่นตกในเงา) ให้หายไปทันที */
-    public void consume() {
-        age = lifetime;
+    @Override
+    protected double getCenterY() {
+        return getShadowY();
     }
 
     @Override

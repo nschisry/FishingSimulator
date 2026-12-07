@@ -9,7 +9,6 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -92,16 +91,9 @@ public class CollectionPanel extends VBox {
             tabs.getSelectionModel().select(1);
         }
 
-        Button closeButton = UIStyle.createButton("CLOSE (ESC)");
-        closeButton.setFocusTraversable(false);
-        closeButton.setOnAction(event -> onClose.run());
-
-        setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.ESCAPE) {
-                onClose.run();
-                event.consume();
-            }
-        });
+        // ปุ่ม CLOSE + กด ESC ปิดหน้าต่าง (ใช้ร่วมกันทุกหน้าต่าง อยู่ใน UIStyle)
+        Button closeButton = UIStyle.createCloseButton(onClose);
+        UIStyle.closeOnEscape(this, onClose);
 
         getChildren().addAll(title, progressLabel, progressBar, rewardLabel, tabs, closeButton);
     }
