@@ -1166,6 +1166,8 @@ public class GameScreen {
 
                     // นอนไปหลายชั่วโมงแล้ว ฝนก็หยุด (กันการพาฝนกลางวันไปเป็นคืนฝนตกเพื่อเรียกบอส)
                     world.stopRain();
+                    // เงาบอสที่โผล่ก่อนนอนต้องหายไปด้วย (บอสโผล่เฉพาะคืนที่ฝนตก)
+                    world.clearBossShadow();
                     updateTimeAndWeather();
                 },
                 () -> statusLabel.setText(night

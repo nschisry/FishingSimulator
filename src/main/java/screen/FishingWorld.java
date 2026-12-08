@@ -903,6 +903,14 @@ public class FishingWorld extends Canvas {
         weather.stopRain();
     }
 
+    /** เอาเงาบอสที่ค้างอยู่ออก (ใช้ตอนนอนข้ามเวลา: เช้าแล้วบอสต้องไม่อยู่ต่อ) */
+    public void clearBossShadow() {
+        if (bossShadow != null) {
+            bossShadow.consume();
+            bossShadow = null;
+        }
+    }
+
     /** Demo Mode: คืนแรกฝนตกและเงาบอสโผล่แน่นอน */
     public void setDemoBoss(boolean demoBoss) {
         this.demoBoss = demoBoss;

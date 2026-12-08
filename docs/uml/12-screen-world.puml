@@ -159,6 +159,7 @@ class screen.FishingWorld {
 + String getBossName()
 + void setCollection(FishCollection)
 + void stopRain()
++ void clearBossShadow()
 + void setDemoBoss(boolean)
 }
 
