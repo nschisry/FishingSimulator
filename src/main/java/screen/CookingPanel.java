@@ -104,15 +104,23 @@ public class CookingPanel extends VBox {
         return text;
     }
 
-    /** บัฟตอนนี้ + อาหารที่เก็บไว้ในกระเป๋า เช่น "Current: Fish Soup (1:12)  ·  Food bag 2/5" */
+    /** บัฟตอนนี้ + อาหารที่เก็บไว้ในกระเป๋า เช่น "Current: Fish Soup (1:12), Fish Steak (0:40)  ·  Food bag 2/5" */
     private String getCurrentBuffText() {
-        Buff buff = player.getBuff();
         String bagText = "Food bag " + player.getInventory().getFoods().size() + "/" + Inventory.MAX_FOOD;
 
-        if (buff == null) {
+        if (player.getBuffs().isEmpty()) {
             return "No buff right now  ·  " + bagText;
         }
-        return "Current: " + buff.getFoodName() + " (" + buff.getTimeText() + ")  ·  " + bagText;
+
+        String text = "Current: ";
+        for (int i = 0; i < player.getBuffs().size(); i++) {
+            Buff buff = player.getBuffs().get(i);
+            if (i > 0) {
+                text += ", ";
+            }
+            text += buff.getFoodName() + " (" + buff.getTimeText() + ")";
+        }
+        return text + "  ·  " + bagText;
     }
 
     // =================================

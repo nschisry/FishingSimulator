@@ -168,10 +168,13 @@ public class SaveManager {
             writeLine(writer, "quests", player.getQuests().toSaveText());
             writeLine(writer, "questsDone", String.valueOf(player.getQuests().getCompletedCount()));
 
-            // บัฟจากอาหารที่ยังเหลือเวลา
+            // บัฟจากอาหารที่ยังเหลือเวลา คั่นด้วย ; เช่น "Tension:73.5;Cast:20.0"
             String buffText = "";
-            if (player.getBuff() != null) {
-                buffText = player.getBuff().getSaveCode();
+            for (Buff buff : player.getBuffs()) {
+                if (!buffText.isEmpty()) {
+                    buffText += ";";
+                }
+                buffText += buff.getSaveCode();
             }
             writeLine(writer, "buff", buffText);
 
@@ -326,10 +329,12 @@ public class SaveManager {
         }
         player.getQuests().setCompletedCount(readInt(data, "questsDone", 0));
 
-        // บัฟจากอาหาร (เซฟเก่าไม่มีค่านี้ / ข้อความผิดรูปแบบ = ไม่มีบัฟ)
+        // บัฟจากอาหาร (เซฟเก่ามีบัฟเดียวก็อ่านได้ / ข้อความผิดรูปแบบ = ข้ามตัวนั้น)
         String buffText = readText(data, "buff");
         if (!buffText.isEmpty()) {
-            player.setBuff(Buff.createFromCode(buffText));
+            for (String code : buffText.split(";")) {
+                player.addBuff(Buff.createFromCode(code));
+            }
         }
 
         // อาหารที่เก็บไว้ (เซฟเก่าไม่มีค่านี้ = ไม่มีอาหาร, จานที่อ่านไม่ออกข้ามไป)

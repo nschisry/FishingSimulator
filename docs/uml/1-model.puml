@@ -183,7 +183,7 @@ class model.Player {
 - GameClock clock
 - QuestSystem quests
 - ArrayList<Seasoning> seasonings
-- Buff buff
+- ArrayList<Buff> buffs
 - boolean seaUnlocked
 - String mapId
 + <<Create>> Player()
@@ -205,8 +205,10 @@ class model.Player {
 + Bait findBait(String)
 + ArrayList<Seasoning> getSeasonings()
 + Seasoning findSeasoning(String)
++ ArrayList<Buff> getBuffs()
 + Buff getBuff()
 + void setBuff(Buff)
++ void addBuff(Buff)
 + Buff eatFood(Food)
 + boolean updateBuff(double)
 + boolean isSeaUnlocked()

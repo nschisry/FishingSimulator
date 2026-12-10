@@ -29,8 +29,8 @@ public class FishingSystem {
 
     private Random random;
 
-    // บัฟจากอาหารที่ผู้เล่นกินอยู่ (null = ไม่มีบัฟ)
-    private Buff activeBuff;
+    // บัฟจากอาหารที่ผู้เล่นกินอยู่ (ว่าง = ไม่มีบัฟ)
+    private ArrayList<Buff> activeBuffs = new ArrayList<>();
 
     // แผนที่ที่ผู้เล่นอยู่ (null = ไม่กรองแผนที่ สุ่มจากปลาทุกชนิด ใช้ในเทสต์เดิม)
     private GameMap map;
@@ -51,7 +51,15 @@ public class FishingSystem {
      * บัฟปรับเวลารอปลา โอกาสได้ปลาหายาก และโอกาสได้ขยะ
      */
     public void setActiveBuff(Buff buff) {
-        this.activeBuff = buff;
+        activeBuffs = new ArrayList<>();
+        if (buff != null) {
+            activeBuffs.add(buff);
+        }
+    }
+
+    /** ตั้งบัฟหลายตัวพร้อมกัน (กินอาหารหลายอย่าง) ตัวคูณของแต่ละบัฟคูณกัน */
+    public void setActiveBuffs(ArrayList<Buff> buffs) {
+        activeBuffs = new ArrayList<>(buffs);
     }
 
     /**
@@ -68,15 +76,27 @@ public class FishingSystem {
 
     // ตัวคูณจากบัฟ (ไม่มีบัฟ = 1.0 ไม่เปลี่ยนอะไร)
     private double getWaitMultiplier() {
-        return (activeBuff == null) ? 1.0 : activeBuff.getWaitMultiplier();
+        double multiplier = 1.0;
+        for (Buff buff : activeBuffs) {
+            multiplier *= buff.getWaitMultiplier();
+        }
+        return multiplier;
     }
 
     private double getRareMultiplier() {
-        return (activeBuff == null) ? 1.0 : activeBuff.getRareMultiplier();
+        double multiplier = 1.0;
+        for (Buff buff : activeBuffs) {
+            multiplier *= buff.getRareMultiplier();
+        }
+        return multiplier;
     }
 
     private double getJunkMultiplier() {
-        return (activeBuff == null) ? 1.0 : activeBuff.getJunkMultiplier();
+        double multiplier = 1.0;
+        for (Buff buff : activeBuffs) {
+            multiplier *= buff.getJunkMultiplier();
+        }
+        return multiplier;
     }
 
     /**
