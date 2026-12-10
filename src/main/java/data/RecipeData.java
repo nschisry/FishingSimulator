@@ -16,7 +16,7 @@ import java.util.ArrayList;
  * | อาหาร          | วัตถุดิบ                                       | บัฟ                    | เวลา | ความเร็วย่าง |
  * | Grilled Fish   | ปลา Common 1                                  | ปลากินเหยื่อเร็วขึ้น 30% | 60  | x1.5 |
  * | Fish Soup      | ปลา Uncommon 1 + ปลาอะไรก็ได้ 1 + Herbs        | เหวี่ยงไกลขึ้น +40       | 90  | x2.0 |
- * | Fish Steak     | ปลา Rare 1 + Salt & Pepper                    | สายรับแรงตึง +25%       | 90  | x2.0 |
+ * | Fish Steak     | ปลา Rare 1 + Salt &amp; Pepper                    | สายรับแรงตึง +25%       | 90  | x2.0 |
  * | Seafood Feast  | ปลา Epic 1 + ปลาอะไรก็ได้ 2 + Spice Box        | ปลา Rare+ บ่อยขึ้น      | 120 | x2.5 |
  * | Seaweed Snack  | สาหร่าย 2                                      | ขยะลดลงครึ่งหนึ่ง        | 60  | x1.5 |
  */

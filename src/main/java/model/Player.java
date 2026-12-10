@@ -42,8 +42,8 @@ public class Player {
     // เครื่องปรุงสำหรับทำอาหาร (ซื้อจากร้าน)
     private ArrayList<Seasoning> seasonings;
 
-    // บัฟจากอาหารที่กินอยู่ (มีได้ทีละ 1 อย่าง, null = ไม่มีบัฟ)
-    private Buff buff;
+    // บัฟจากอาหารที่กินอยู่ (ต่างชนิดกันซ้อนได้, ชนิดเดียวกันมีได้ 1 ตัว)
+    private ArrayList<Buff> buffs;
 
     // แผนที่ทะเล: ซื้อตั๋วเรือแล้วหรือยัง และตอนนี้อยู่แผนที่ไหน ("RIVER" / "SEA")
     private boolean seaUnlocked;
@@ -84,7 +84,7 @@ public class Player {
         for (int i = 0; i < RecipeData.SEASONING_NAMES.length; i++) {
             seasonings.add(new Seasoning(RecipeData.SEASONING_NAMES[i], RecipeData.SEASONING_PRICES[i]));
         }
-        buff = null;
+        buffs = new ArrayList<>();
 
         seaUnlocked = false;
         mapId = RiverMap.ID;
@@ -223,45 +223,75 @@ public class Player {
         return null;
     }
 
-    /** บัฟที่มีผลอยู่ตอนนี้ (null = ไม่มี) */
-    public Buff getBuff() {
-        return buff;
+    /** บัฟทุกตัวที่มีผลอยู่ตอนนี้ (ว่าง = ไม่มีบัฟ) */
+    public ArrayList<Buff> getBuffs() {
+        return buffs;
     }
 
-    /** กินอาหารใหม่: บัฟใหม่ทับของเดิม */
+    /** บัฟตัวล่าสุดที่กิน (null = ไม่มีบัฟ) */
+    public Buff getBuff() {
+        if (buffs.isEmpty()) {
+            return null;
+        }
+        return buffs.get(buffs.size() - 1);
+    }
+
+    /** ล้างบัฟทั้งหมดแล้วตั้งเป็นบัฟนี้ตัวเดียว (null = ไม่มีบัฟ) */
     public void setBuff(Buff buff) {
-        this.buff = buff;
+        buffs.clear();
+        addBuff(buff);
     }
 
     /**
-     * กินอาหาร 1 จาน: ได้บัฟตามอาหาร (ทับบัฟเดิม)
+     * เพิ่มบัฟ: บัฟต่างชนิดซ้อนกันได้
+     * ถ้ามีบัฟชนิดเดียวกันอยู่แล้ว ตัวเก่าจะถูกแทนด้วยตัวใหม่ (เหมือนเริ่มนับเวลาใหม่ ไม่คูณซ้ำ)
+     */
+    public void addBuff(Buff buff) {
+        if (buff == null) {
+            return;
+        }
+
+        for (int i = 0; i < buffs.size(); i++) {
+            if (buffs.get(i).getType().equals(buff.getType())) {
+                buffs.remove(i);
+                break;
+            }
+        }
+        buffs.add(buff);
+    }
+
+    /**
+     * กินอาหาร 1 จาน: ได้บัฟตามอาหาร (ซ้อนกับบัฟชนิดอื่นที่มีอยู่)
      * ถ้าจานนี้อยู่ในกระเป๋า จะเอาออกจากกระเป๋าด้วย (จานที่เพิ่งย่างเสร็จแล้วกินเลยจะไม่อยู่ในกระเป๋า)
      *
      * @return บัฟที่ได้
      */
     public Buff eatFood(Food food) {
         inventory.removeFood(food);
-        buff = food.createBuff();
+        Buff buff = food.createBuff();
+        addBuff(buff);
         return buff;
     }
 
     /**
-     * นับเวลาบัฟ (เรียกทุกเฟรม) หมดเวลาแล้วบัฟหายไป
+     * นับเวลาบัฟทุกตัว (เรียกทุกเฟรม) ตัวที่หมดเวลาจะหายไป
      *
-     * @return true ถ้าบัฟเพิ่งหมดในเฟรมนี้ (หน้าจอใช้แสดงข้อความ)
+     * @return true ถ้ามีบัฟเพิ่งหมดในเฟรมนี้ (หน้าจอใช้แสดงข้อความ)
      */
     public boolean updateBuff(double deltaTime) {
-        if (buff == null) {
-            return false;
-        }
+        boolean wornOff = false;
 
-        buff.update(deltaTime);
+        // วนจากท้ายไปหน้า เพราะลบออกจาก ArrayList ระหว่างวนได้โดยไม่ข้ามตัว
+        for (int i = buffs.size() - 1; i >= 0; i--) {
+            Buff buff = buffs.get(i);
+            buff.update(deltaTime);
 
-        if (!buff.isActive()) {
-            buff = null;
-            return true;
+            if (!buff.isActive()) {
+                buffs.remove(i);
+                wornOff = true;
+            }
         }
-        return false;
+        return wornOff;
     }
 
     // --------------------------------
@@ -322,7 +352,7 @@ public class Player {
         }
 
         // บัฟจากอาหารปรับค่าต่อจากอุปกรณ์ (เช่น Fish Soup เหวี่ยงไกลขึ้น, Fish Steak สายทนขึ้น)
-        if (buff != null) {
+        for (Buff buff : buffs) {
             buff.applyTo(stats);
         }
 

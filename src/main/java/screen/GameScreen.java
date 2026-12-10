@@ -137,9 +137,7 @@ public class GameScreen {
     private boolean rainSoundOn = false;
 
     // ป้ายบัฟจากอาหาร มุมซ้ายบนของฉากเกม (ซ่อนเมื่อไม่มีบัฟ)
-    private HBox buffBox;
-    private Canvas buffIcon;
-    private Label buffLabel;
+    private VBox buffBox;
     private boolean fishing = false;
 
     // หน้าต่างที่เปิดทับอยู่ (ร้านค้า / สมุดสะสมปลา)
@@ -541,10 +539,8 @@ public class GameScreen {
 
     /** ป้ายบัฟจากอาหาร มุมซ้ายบนของฉากเกม: ไอคอนอาหาร + ชื่อ + เวลาที่เหลือ */
     private void createBuffBox() {
-        buffIcon = new Canvas(32, 32);
-        buffLabel = UIStyle.createLabel("", 13);
-
-        buffBox = new HBox(8, buffIcon, buffLabel);
+        // กินได้หลายอย่าง: 1 แถวต่อ 1 บัฟ (สร้างแถวใหม่ทุกครั้งที่อัปเดตใน refreshBuffBox)
+        buffBox = new VBox(6);
         buffBox.setAlignment(Pos.CENTER_LEFT);
         buffBox.setPadding(new Insets(6, 12, 6, 8));
         buffBox.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
@@ -570,21 +566,25 @@ public class GameScreen {
         refreshBuffBox();
     }
 
-    /** อัปเดตป้ายบัฟ (ไม่มีบัฟ = ซ่อน, เหลือไม่ถึง 10 วินาที = ตัวแดง) */
+    /** อัปเดตป้ายบัฟ 1 แถวต่อ 1 บัฟ (ไม่มีบัฟ = ซ่อน, เหลือไม่ถึง 10 วินาที = ตัวแดง) */
     private void refreshBuffBox() {
-        Buff buff = player.getBuff();
+        ArrayList<Buff> buffs = player.getBuffs();
 
-        buffBox.setVisible(buff != null);
-        if (buff == null) {
-            return;
+        buffBox.setVisible(!buffs.isEmpty());
+        buffBox.getChildren().clear();
+
+        for (Buff buff : buffs) {
+            Canvas icon = new Canvas(32, 32);
+            GraphicsContext gc = icon.getGraphicsContext2D();
+            ItemArt.draw(gc, buff.getFoodName(), 0, 0, 2);
+
+            Label label = UIStyle.createLabel(buff.getFoodName() + "  " + buff.getTimeText() + "\n" + buff.getDescription(), 13);
+            label.setTextFill(buff.getRemainingSeconds() <= 10 ? Color.web("#FF6B6B") : Color.web(UIStyle.GOLD));
+
+            HBox row = new HBox(8, icon, label);
+            row.setAlignment(Pos.CENTER_LEFT);
+            buffBox.getChildren().add(row);
         }
-
-        buffLabel.setText(buff.getFoodName() + "  " + buff.getTimeText() + "\n" + buff.getDescription());
-        buffLabel.setTextFill(buff.getRemainingSeconds() <= 10 ? Color.web("#FF6B6B") : Color.web(UIStyle.GOLD));
-
-        GraphicsContext gc = buffIcon.getGraphicsContext2D();
-        gc.clearRect(0, 0, 32, 32);
-        ItemArt.draw(gc, buff.getFoodName(), 0, 0, 2);
     }
 
     /** อัปเดตเงินและจำนวนเหยื่อบนแถบด้านบน */
@@ -736,7 +736,7 @@ public class GameScreen {
         });
 
         // บัฟจากอาหาร มีผลกับเวลารอปลา โอกาสปลาหายาก และโอกาสได้ขยะ
-        fishingSystem.setActiveBuff(player.getBuff());
+        fishingSystem.setActiveBuffs(player.getBuffs());
 
         // ทุ่นตกในเงาบอส / จุดฟองน้ำไหม / ฝนตกไหม
         bossCast = world.wasBossCast();
@@ -1134,7 +1134,7 @@ public class GameScreen {
         refreshBuffBox();
     }
 
-    /** กินอาหาร 1 จาน (จานที่เพิ่งย่าง หรือจานที่เก็บไว้ในกระเป๋า): ได้บัฟทับของเดิม */
+    /** กินอาหาร 1 จาน (จานที่เพิ่งย่าง หรือจานที่เก็บไว้ในกระเป๋า): ได้บัฟซ้อนกับบัฟชนิดอื่นที่มีอยู่ */
     private void eatFood(Food food) {
         Buff buff = player.eatFood(food);
 

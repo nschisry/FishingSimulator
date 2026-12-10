@@ -285,11 +285,12 @@ class system.FishingSystem {
 + {static} double TREASURE_CHANCE
 + {static} double HOTSPOT_TREASURE_CHANCE
 - Random random
-- Buff activeBuff
+- ArrayList<Buff> activeBuffs
 - GameMap map
 + <<Create>> FishingSystem()
 + <<Create>> FishingSystem(Random)
 + void setActiveBuff(Buff)
++ void setActiveBuffs(ArrayList<Buff>)
 + void setMap(GameMap)
 + GameMap getMap()
 - double getWaitMultiplier()

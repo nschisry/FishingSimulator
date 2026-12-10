@@ -9,7 +9,7 @@ public class MissingIngredientException extends Exception {
 
     /**
      * @param recipeName  ชื่ออาหาร เช่น "Fish Steak"
-     * @param missingText วัตถุดิบที่ขาด เช่น "1 Rare fish, Salt & Pepper"
+     * @param missingText วัตถุดิบที่ขาด เช่น "1 Rare fish, Salt &amp; Pepper"
      */
     public MissingIngredientException(String recipeName, String missingText) {
         super("Missing ingredients for " + recipeName + ": " + missingText);

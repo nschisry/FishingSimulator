@@ -8,12 +8,12 @@ import java.util.HashMap;
 
 /**
  * วาดรูปปลาแต่ละชนิดแบบ Pixel Art ด้วยโค้ด (ไม่ใช้ไฟล์รูป)
- *
+ * <p>
  * หลักการ
  * 1. กำหนด "ลักษณะ" ของปลาแต่ละชนิด (FishLook) เช่น ความยาว ความอ้วน สี ลาย ทรงหาง
  * 2. สร้างตาราง pixel ขนาด 44 x 20 ช่อง แล้วระบายสีทีละช่องตามลักษณะนั้น
  * 3. ใส่เส้นขอบรอบตัวปลา แล้ววาดออกมาด้วย fillRect ทีละช่อง
- *
+ * <p>
  * ตารางของปลาแต่ละชนิดถูกสร้างครั้งเดียว แล้วเก็บไว้ใน cache
  */
 public final class FishArt {
@@ -35,7 +35,9 @@ public final class FishArt {
     // เมธอดที่หน้าจออื่นเรียกใช้
     // =================================
 
-    /** สร้าง Canvas ที่มีรูปปลา ใช้ใส่ใน Label หรือ Layout ได้เลย */
+    /**
+     * สร้าง Canvas ที่มีรูปปลา ใช้ใส่ใน Label หรือ Layout ได้เลย
+     */
     public static Canvas createCanvas(String fishName, double pixelSize) {
         Canvas canvas = new Canvas(GRID_W * pixelSize, GRID_H * pixelSize);
         draw(canvas.getGraphicsContext2D(), fishName, 0, 0, pixelSize);
@@ -68,14 +70,18 @@ public final class FishArt {
         return canvas;
     }
 
-    /** สร้าง Canvas รูปเงาดำของปลา (ใช้กับปลาที่ยังไม่ค้นพบ) */
+    /**
+     * สร้าง Canvas รูปเงาดำของปลา (ใช้กับปลาที่ยังไม่ค้นพบ)
+     */
     public static Canvas createSilhouette(String fishName, double pixelSize) {
         Canvas canvas = new Canvas(GRID_W * pixelSize, GRID_H * pixelSize);
         draw(canvas.getGraphicsContext2D(), fishName, 0, 0, pixelSize, Color.web("#3B2414"));
         return canvas;
     }
 
-    /** วาดปลาลงบน GraphicsContext ที่ตำแหน่ง (x, y) โดยจัดให้อยู่กึ่งกลางกรอบ 44 x 20 ช่อง */
+    /**
+     * วาดปลาลงบน GraphicsContext ที่ตำแหน่ง (x, y) โดยจัดให้อยู่กึ่งกลางกรอบ 44 x 20 ช่อง
+     */
     public static void draw(GraphicsContext gc, String fishName,
                             double x, double y, double pixelSize) {
         draw(gc, fishName, x, y, pixelSize, null);
@@ -923,7 +929,9 @@ public final class FishArt {
         }
     }
 
-    /** เหงือกฉลาม 3 เส้นแนวตั้ง เริ่มที่คอลัมน์ startX แล้วไล่ไปทางหาง */
+    /**
+     * เหงือกฉลาม 3 เส้นแนวตั้ง เริ่มที่คอลัมน์ startX แล้วไล่ไปทางหาง
+     */
     private static void drawGills(Color[][] grid, int startX, Color color) {
         for (int i = 0; i < 3; i++) {
             int gx = startX - i * 2;
@@ -937,7 +945,7 @@ public final class FishArt {
 
     /**
      * กระเบน (มองจากด้านบน): ตัวแบนเกือบกลม ปีกกว้าง หางยาวเรียวไปทางซ้าย
-     * ใช้สมการ |x|^1.5 + |y|^1.5 <= 1 ได้รูปกลมที่มีมุมแหลมเล็กน้อยแบบกระเบน
+     * ใช้สมการ |x|^1.5 + |y|^1.5 &lt;= 1 ได้รูปกลมที่มีมุมแหลมเล็กน้อยแบบกระเบน
      */
     private static Color[][] buildRay(FishLook look) {
         Color[][] grid = new Color[GRID_H][GRID_W];
@@ -1083,7 +1091,9 @@ public final class FishArt {
         return grid;
     }
 
-    /** ใส่เส้นขอบสีเข้มรอบช่องที่มีสี */
+    /**
+     * ใส่เส้นขอบสีเข้มรอบช่องที่มีสี
+     */
     private static void addOutline(Color[][] grid, Color outline) {
         boolean[][] filled = new boolean[GRID_H][GRID_W];
 
@@ -1132,7 +1142,9 @@ public final class FishArt {
     // ตัวช่วย
     // =================================
 
-    /** ตำแหน่งจุดลายแบบสุ่มที่คงที่ (ได้ผลเหมือนเดิมทุกครั้ง) */
+    /**
+     * ตำแหน่งจุดลายแบบสุ่มที่คงที่ (ได้ผลเหมือนเดิมทุกครั้ง)
+     */
     private static boolean isSpot(int gx, int gy) {
         int hash = (gx * 92821 + gy * 68917) % 97;
         return hash % 5 == 0;
@@ -1154,7 +1166,9 @@ public final class FishArt {
         return gx >= 0 && gx < GRID_W && gy >= 0 && gy < GRID_H && filled[gy][gx];
     }
 
-    /** ทำให้สีเข้มขึ้น (factor < 1) */
+    /**
+     * ทำให้สีเข้มขึ้น (factor &lt; 1)
+     */
     private static Color shade(Color color, double factor) {
         return Color.color(
                 color.getRed() * factor,

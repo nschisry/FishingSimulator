@@ -119,7 +119,7 @@ public class CookingSystem {
     }
 
     /**
-     * ข้อความบอกวัตถุดิบที่ขาด เช่น "1 Rare fish, Salt & Pepper"
+     * ข้อความบอกวัตถุดิบที่ขาด เช่น "1 Rare fish, Salt &amp; Pepper"
      *
      * @return ข้อความว่าง ถ้าวัตถุดิบครบ
      */

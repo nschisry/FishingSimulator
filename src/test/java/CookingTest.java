@@ -27,6 +27,7 @@ import system.ShopSystem;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -297,7 +298,8 @@ public class CookingTest {
         player.setBuff(new CastBuff(30));                        // มีบัฟอื่นอยู่
         Buff buff = player.eatFood(food);
 
-        assertTrue(buff instanceof BiteSpeedBuff);                // กินแล้วทับบัฟเดิม
+        assertTrue(buff instanceof BiteSpeedBuff);                // บัฟล่าสุดคือจานที่เพิ่งกิน
+        assertEquals(2, player.getBuffs().size());               // บัฟเดิม (Cast) ยังอยู่ ซ้อนกัน
         assertEquals(90, buff.getRemainingSeconds(), 0.001);     // Perfect 60 x 1.5 ยังอยู่
         assertEquals(0, player.getInventory().getFoods().size());
     }
@@ -506,5 +508,98 @@ public class CookingTest {
         assertEquals(null, Food.createFromCode("Pizza:Good"));
         assertEquals(null, Food.createFromCode("Fish Soup:Delicious"));
         assertEquals(null, Food.createFromCode("Fish Soup"));
+    }
+
+    /** กินอาหารต่างชนิดซ้อนกันได้: Fish Soup + Fish Steak ได้ทั้งเหวี่ยงไกลและสายทน */
+    @Test
+    void differentBuffsStack() {
+        Player player = new Player();
+        ReelStats normal = player.getReelStats();
+
+        player.addBuff(new CastBuff(60));
+        player.addBuff(new TensionBuff(60));
+
+        assertEquals(2, player.getBuffs().size());
+        assertEquals(normal.getCastBonus() + 40, player.getReelStats().getCastBonus(), 0.001);
+        assertEquals(normal.getMaxTension() * 1.25, player.getReelStats().getMaxTension(), 0.001);
+    }
+
+    /** กินชนิดเดิมซ้ำ = แทนตัวเก่า (เริ่มนับเวลาใหม่) ไม่คูณซ้ำ */
+    @Test
+    void sameBuffTypeReplacesOldOne() {
+        Player player = new Player();
+        ReelStats normal = player.getReelStats();
+
+        player.addBuff(new CastBuff(10));
+        player.addBuff(new CastBuff(60));
+
+        assertEquals(1, player.getBuffs().size());
+        assertEquals("1:00", player.getBuff().getTimeText());
+        assertEquals(normal.getCastBonus() + 40, player.getReelStats().getCastBonus(), 0.001);
+    }
+
+    /** บัฟแต่ละตัวหมดเวลาแยกกัน ตัวที่หมดหายไป ตัวที่เหลือยังอยู่ */
+    @Test
+    void stackedBuffsWearOffSeparately() {
+        Player player = new Player();
+        player.addBuff(new CastBuff(5));
+        player.addBuff(new TensionBuff(30));
+
+        assertTrue(player.updateBuff(6));          // Cast หมด
+        assertEquals(1, player.getBuffs().size());
+        assertTrue(player.getBuff() instanceof TensionBuff);
+        assertFalse(player.updateBuff(1));
+    }
+
+    /** FishingSystem รับหลายบัฟ: Grilled Fish + Seaweed Snack ได้ทั้งรอปลาสั้นลงและขยะน้อยลง */
+    @Test
+    void fishingSystemUsesAllBuffs() {
+        Bait bait = new Bait("Basic Bait", 5, 1);
+        ArrayList<Buff> both = new ArrayList<>();
+        both.add(new BiteSpeedBuff(60));
+        both.add(new JunkGuardBuff(60));
+
+        FishingSystem normal = new FishingSystem(new Random(42));
+        FishingSystem buffed = new FishingSystem(new Random(42));
+        buffed.setActiveBuffs(both);
+
+        int normalWait = 0;
+        int buffedWait = 0;
+        for (int i = 0; i < 2000; i++) {
+            normalWait += normal.getWaitTime(bait, false);
+            buffedWait += buffed.getWaitTime(bait, false);
+        }
+        assertTrue(buffedWait < normalWait * 0.8, "wait " + normalWait + " -> " + buffedWait);
+
+        int[] plain = countCatches(null, bait);
+        FishingSystem system = new FishingSystem(new Random(42));
+        system.setActiveBuffs(both);
+        int junk = 0;
+        for (int i = 0; i < 20000; i++) {
+            if (system.catchSomething(bait, 0.6, true, false) instanceof JunkItem) {
+                junk++;
+            }
+        }
+        assertTrue(junk < plain[0] * 0.7, "junk " + plain[0] + " -> " + junk);
+    }
+
+    /** เซฟ/โหลดหลายบัฟ และเซฟเก่าที่มีบัฟเดียวยังอ่านได้ */
+    @Test
+    void saveAndLoadStackedBuffs() throws IOException {
+        File file = File.createTempFile("fishing_buffs", ".properties");
+        file.deleteOnExit();
+
+        Player player = new Player();
+        player.addBuff(new TensionBuff(73.5));
+        player.addBuff(new CastBuff(20));
+
+        SaveManager saveManager = new SaveManager(file);
+        saveManager.save(player);
+        Player loaded = saveManager.load();
+
+        assertEquals(2, loaded.getBuffs().size());
+        assertTrue(loaded.getBuffs().get(0) instanceof TensionBuff);
+        assertEquals(73.5, loaded.getBuffs().get(0).getRemainingSeconds(), 0.001);
+        assertTrue(loaded.getBuffs().get(1) instanceof CastBuff);
     }
 }
