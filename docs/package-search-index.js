@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"data"},{"l":"exception"},{"l":"interfaces"},{"l":"model"},{"l":"model.buff"},{"l":"model.equipment"},{"l":"model.map"},{"l":"model.quest"},{"l":"screen"},{"l":"screen.effect"},{"l":"system"},{"l":"world"}];updateSearchResults();
