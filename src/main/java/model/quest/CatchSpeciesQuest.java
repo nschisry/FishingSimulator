@@ -1,8 +1,8 @@
 package model.quest;
 
 import data.FishData;
-import model.CatchItem;
-import model.Fish;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
 
 /**
  * เควสจับปลาชนิดที่กำหนด เช่น "Catch 2 Salmon"

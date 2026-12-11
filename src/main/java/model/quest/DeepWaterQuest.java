@@ -1,7 +1,7 @@
 package model.quest;
 
-import model.CatchItem;
-import model.Fish;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
 
 /**
  * เควสจับปลาในน้ำลึก (เหวี่ยงจากปลายท่าเรือ) เช่น "Catch 2 fish in deep water"

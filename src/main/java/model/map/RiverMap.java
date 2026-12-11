@@ -1,7 +1,7 @@
 package model.map;
 
 import data.FishData;
-import model.OldWhiskers;
+import model.catchitem.OldWhiskers;
 import system.WorldLayout;
 
 /**

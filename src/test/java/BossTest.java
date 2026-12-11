@@ -1,10 +1,10 @@
 import data.BossData;
 import data.FishData;
 import exception.FishNotDiscoveredException;
-import model.BossFish;
-import model.Fish;
+import model.catchitem.BossFish;
+import model.catchitem.Fish;
 import model.FishCollection;
-import model.OldWhiskers;
+import model.catchitem.OldWhiskers;
 import model.Player;
 import model.equipment.Equipment;
 import model.quest.CatchRarityQuest;

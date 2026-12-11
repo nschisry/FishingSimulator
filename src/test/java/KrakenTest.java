@@ -1,9 +1,9 @@
 import data.BossData;
 import exception.FishNotDiscoveredException;
-import model.BossFish;
-import model.Fish;
-import model.Kraken;
-import model.OldWhiskers;
+import model.catchitem.BossFish;
+import model.catchitem.Fish;
+import model.catchitem.Kraken;
+import model.catchitem.OldWhiskers;
 import model.Player;
 import model.map.RiverMap;
 import model.map.SeaMap;

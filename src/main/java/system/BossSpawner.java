@@ -1,6 +1,6 @@
 package system;
 
-import model.BossFish;
+import model.catchitem.BossFish;
 
 import java.util.Random;
 

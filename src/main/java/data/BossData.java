@@ -1,8 +1,8 @@
 package data;
 
-import model.BossFish;
-import model.Kraken;
-import model.OldWhiskers;
+import model.catchitem.BossFish;
+import model.catchitem.Kraken;
+import model.catchitem.OldWhiskers;
 
 import java.util.ArrayList;
 

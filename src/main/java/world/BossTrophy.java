@@ -4,8 +4,8 @@ import interfaces.Interactable;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import model.FishCollection;
-import screen.FishArt;
-import screen.SparkleArt;
+import screen.art.FishArt;
+import screen.art.SparkleArt;
 
 /**
  * แท่นถ้วยรางวัลปลาบอส (ข้างตู้ปลา)

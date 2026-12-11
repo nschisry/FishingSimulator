@@ -1,7 +1,7 @@
 package model.map;
 
 import data.FishData;
-import model.Kraken;
+import model.catchitem.Kraken;
 
 /**
  * แผนที่ทะเล (ไปได้ด้วยเรือที่ปลายท่าเรือแม่น้ำ ครั้งแรกต้องซื้อตั๋ว)

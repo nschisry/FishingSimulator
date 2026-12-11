@@ -1,6 +1,6 @@
 package system;
 
-import model.CatchItem;
+import model.catchitem.CatchItem;
 
 /**
  * กลไกการดึงปลา (Java ล้วน ไม่มีโค้ดหน้าจอ จึงเขียน JUnit ทดสอบได้)

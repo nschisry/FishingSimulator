@@ -23,18 +23,20 @@ import javafx.util.Duration;
 
 import exception.OutOfBaitException;
 import model.Bait;
-import model.BossFish;
-import model.CatchItem;
-import model.Fish;
-import model.JunkItem;
+import model.catchitem.BossFish;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
+import model.catchitem.JunkItem;
 import model.Player;
-import model.TreasureChest;
+import model.catchitem.TreasureChest;
 import model.quest.Quest;
 
 import system.ReelState;
 import system.ReelingSystem;
 
 import java.util.ArrayList;
+import screen.art.FishArt;
+import screen.art.ItemArt;
 
 /**
  * มินิเกมดึงปลา (หรือขยะ/หีบสมบัติ ที่ติดเบ็ดขึ้นมาแทนปลา)

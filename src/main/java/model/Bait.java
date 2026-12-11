@@ -3,6 +3,10 @@ package model;
 
 import exception.OutOfBaitException;
 
+/**
+ * เหยื่อตกปลา 1 ชนิด เก็บชื่อ ราคา ระดับคุณภาพ และจำนวนที่มี
+ * ยิ่งคุณภาพสูง ยิ่งมีโอกาสได้ปลาหายาก (Bare Hook ใช้ได้ไม่จำกัด)
+ */
 public class Bait {
 
     private String name;

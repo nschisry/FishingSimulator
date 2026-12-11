@@ -1,10 +1,10 @@
 import data.FishData;
 import model.Bait;
-import model.CatchItem;
-import model.Fish;
-import model.JunkItem;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
+import model.catchitem.JunkItem;
 import model.Player;
-import model.TreasureChest;
+import model.catchitem.TreasureChest;
 import org.junit.jupiter.api.Test;
 import system.CatchCelebration;
 import system.FishingSystem;

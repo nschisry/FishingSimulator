@@ -1,6 +1,6 @@
 package model.quest;
 
-import model.CatchItem;
+import model.catchitem.CatchItem;
 
 /**
  * คลาสแม่ของเควสทุกแบบบนบอร์ดเควส

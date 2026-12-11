@@ -1,6 +1,8 @@
 package model;
 
 import java.util.ArrayList;
+import model.catchitem.Fish;
+import model.catchitem.JunkItem;
 
 /**
  * กระเป๋าของผู้เล่น

@@ -1,7 +1,7 @@
-import model.CommonFish;
-import model.EpicFish;
-import model.Fish;
-import model.RareFish;
+import model.catchitem.CommonFish;
+import model.catchitem.EpicFish;
+import model.catchitem.Fish;
+import model.catchitem.RareFish;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

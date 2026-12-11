@@ -1,7 +1,7 @@
 package model.quest;
 
-import model.CatchItem;
-import model.JunkItem;
+import model.catchitem.CatchItem;
+import model.catchitem.JunkItem;
 
 /**
  * เควสเก็บขยะในแม่น้ำ (รองเท้า กระป๋อง สาหร่าย) เช่น "Clean up 2 junk items"

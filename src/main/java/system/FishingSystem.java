@@ -2,20 +2,25 @@
 package system;
 
 import model.Bait;
-import model.CatchItem;
-import model.Fish;
-import model.JunkItem;
-import model.TreasureChest;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
+import model.catchitem.JunkItem;
+import model.catchitem.TreasureChest;
 
 import data.BossData;
 import data.FishData;
-import model.BossFish;
+import model.catchitem.BossFish;
 import model.buff.Buff;
 import model.map.GameMap;
 
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * ระบบสุ่มของที่ติดเบ็ด: หีบสมบัติ ขยะ หรือปลา
+ * ระดับความหายากของปลาขึ้นกับคุณภาพเหยื่อ ระยะเหวี่ยง เวลากลางคืน จุดฟองน้ำ และบัฟจากอาหาร
+ * ไม่ import JavaFX จึงทดสอบด้วย JUnit ได้
+ */
 public class FishingSystem {
 
     /** โอกาสที่ปลาจะเป็นตัวเรืองแสง (1.5% ≈ 1 ใน 67 ตัว) เท่ากันทุกชนิด */

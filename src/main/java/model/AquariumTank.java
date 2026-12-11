@@ -5,6 +5,8 @@ import data.FishData;
 import exception.FishNotDiscoveredException;
 
 import java.util.ArrayList;
+import model.catchitem.BossFish;
+import model.catchitem.Fish;
 
 /**
  * ปลาที่ผู้เล่นเลือกไว้โชว์ในตู้ปลา 3 ช่อง

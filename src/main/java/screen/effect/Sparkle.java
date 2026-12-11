@@ -2,7 +2,7 @@ package screen.effect;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import screen.SparkleArt;
+import screen.art.SparkleArt;
 
 /**
  * ประกายวิ้ง ๆ รูปกากบาท 4 แฉกแบบ Pixel Art

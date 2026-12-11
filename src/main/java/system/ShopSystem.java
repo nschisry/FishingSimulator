@@ -5,7 +5,7 @@ import exception.SeaLockedException;
 import exception.UpgradeLockedException;
 import interfaces.Upgradeable;
 import model.Bait;
-import model.Fish;
+import model.catchitem.Fish;
 import model.Player;
 import model.Seasoning;
 import model.map.SeaMap;

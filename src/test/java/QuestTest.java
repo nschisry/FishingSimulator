@@ -1,9 +1,9 @@
 import data.FishData;
 import exception.QuestNotCompleteException;
-import model.Fish;
-import model.JunkItem;
+import model.catchitem.Fish;
+import model.catchitem.JunkItem;
 import model.Player;
-import model.TreasureChest;
+import model.catchitem.TreasureChest;
 import model.quest.CatchRarityQuest;
 import model.quest.CatchSpeciesQuest;
 import model.quest.DeepWaterQuest;

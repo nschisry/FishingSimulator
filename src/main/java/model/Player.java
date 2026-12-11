@@ -14,7 +14,15 @@ import system.QuestSystem;
 import system.ReelStats;
 
 import java.util.ArrayList;
+import model.catchitem.BossFish;
+import model.catchitem.Fish;
+import model.catchitem.JunkItem;
+import model.catchitem.TreasureChest;
 
+/**
+ * ข้อมูลทั้งหมดของผู้เล่น: เงิน กระเป๋า เหยื่อ อุปกรณ์ สมุดสะสม ตู้ปลา เวลา เควส เครื่องปรุง และบัฟ
+ * Player เก็บ object ของคลาสอื่นไว้ในตัว แล้วเรียกใช้ แต่ละคลาสดูแลข้อมูลของตัวเอง
+ */
 public class Player {
 
     private int coins;

@@ -2,7 +2,7 @@
 interface interfaces.Sellable {
 }
 
-abstract class model.Fish {
+abstract class model.catchitem.Fish {
 - String rarity
 - int basePrice
 - double weight
@@ -26,7 +26,7 @@ abstract class model.Fish {
 }
 
 
-class model.CommonFish {
+class model.catchitem.CommonFish {
 + <<Create>> CommonFish(String,int,double,double)
 + double getTensionRate(double)
 + double getEscapeSpeed()
@@ -36,7 +36,7 @@ class model.CommonFish {
 }
 
 
-class model.UncommonFish {
+class model.catchitem.UncommonFish {
 + <<Create>> UncommonFish(String,int,double,double)
 + double getTensionRate(double)
 + double getEscapeSpeed()
@@ -45,7 +45,7 @@ class model.UncommonFish {
 + Fish copy()
 }
 
-class model.RareFish {
+class model.catchitem.RareFish {
 - {static} double BASE_TENSION
 - {static} double SURGE_INTERVAL
 - {static} double SURGE_DURATION
@@ -79,7 +79,7 @@ class model.Bait {
 }
 
 
-abstract class model.CatchItem {
+abstract class model.catchitem.CatchItem {
 - String name
 + <<Create>> CatchItem(String)
 + String getName()
@@ -114,7 +114,7 @@ class model.Seasoning {
 }
 
 
-class model.TreasureChest {
+class model.catchitem.TreasureChest {
 + {static} String NAME
 - String rewardBaitName
 - int rewardAmount
@@ -132,7 +132,7 @@ class model.TreasureChest {
 }
 
 
-class model.JunkItem {
+class model.catchitem.JunkItem {
 + {static} String OLD_BOOT
 + {static} String TIN_CAN
 + {static} String SEAWEED
@@ -152,7 +152,7 @@ class model.JunkItem {
 }
 
 
-class model.LegendaryFish {
+class model.catchitem.LegendaryFish {
 - {static} double BASE_TENSION
 - {static} double SURGE_CHANCE
 - {static} double SURGE_DURATION
@@ -223,7 +223,7 @@ class model.Player {
 }
 
 
-class model.OldWhiskers {
+class model.catchitem.OldWhiskers {
 + {static} String NAME
 + <<Create>> OldWhiskers()
 # double getBaseTension()
@@ -304,7 +304,7 @@ class model.FishCollection {
 }
 
 
-abstract class model.BossFish {
+abstract class model.catchitem.BossFish {
 + {static} String MYTHIC
 + <<Create>> BossFish(String,double,double)
 # {abstract}double getBaseTension()
@@ -324,7 +324,7 @@ abstract class model.BossFish {
 }
 
 
-class model.EpicFish {
+class model.catchitem.EpicFish {
 - {static} double BASE_TENSION
 - {static} double WAVE_SIZE
 - {static} double WAVE_SPEED
@@ -338,7 +338,7 @@ class model.EpicFish {
 }
 
 
-class model.Kraken {
+class model.catchitem.Kraken {
 + {static} String NAME
 + <<Create>> Kraken()
 # double getBaseTension()
@@ -399,16 +399,16 @@ class model.AquariumTank {
 }
 
 
-model.CatchItem <|-- model.Fish
-model.Fish <|-- model.CommonFish
-model.Fish <|-- model.UncommonFish
-model.Fish <|-- model.RareFish
-interfaces.Sellable <|.. model.CatchItem
-model.CatchItem <|-- model.TreasureChest
-model.CatchItem <|-- model.JunkItem
-model.Fish <|-- model.LegendaryFish
-model.BossFish <|-- model.OldWhiskers
-model.Fish <|-- model.BossFish
-model.Fish <|-- model.EpicFish
-model.BossFish <|-- model.Kraken
+model.catchitem.CatchItem <|-- model.catchitem.Fish
+model.catchitem.Fish <|-- model.catchitem.CommonFish
+model.catchitem.Fish <|-- model.catchitem.UncommonFish
+model.catchitem.Fish <|-- model.catchitem.RareFish
+interfaces.Sellable <|.. model.catchitem.CatchItem
+model.catchitem.CatchItem <|-- model.catchitem.TreasureChest
+model.catchitem.CatchItem <|-- model.catchitem.JunkItem
+model.catchitem.Fish <|-- model.catchitem.LegendaryFish
+model.catchitem.BossFish <|-- model.catchitem.OldWhiskers
+model.catchitem.Fish <|-- model.catchitem.BossFish
+model.catchitem.Fish <|-- model.catchitem.EpicFish
+model.catchitem.BossFish <|-- model.catchitem.Kraken
 @enduml

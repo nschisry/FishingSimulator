@@ -2,6 +2,9 @@ package screen;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import screen.art.FishArt;
+import screen.art.ItemArt;
+import screen.art.SparkleArt;
 
 /**
  * ตัวละครผู้เล่นบนแผนที่

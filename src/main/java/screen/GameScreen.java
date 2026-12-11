@@ -35,10 +35,10 @@ import exception.NotEnoughCoinsException;
 import exception.OutOfBaitException;
 import exception.SeaLockedException;
 import model.Bait;
-import model.CatchItem;
-import model.Fish;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
 import model.Food;
-import model.JunkItem;
+import model.catchitem.JunkItem;
 import model.Player;
 import model.Recipe;
 import model.buff.Buff;
@@ -67,6 +67,15 @@ import world.WorldObject;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import screen.art.FishArt;
+import screen.art.ItemArt;
+import screen.panel.AquariumPanel;
+import screen.panel.CollectionPanel;
+import screen.panel.CookingPanel;
+import screen.panel.InventoryPanel;
+import screen.panel.MessageDialog;
+import screen.panel.QuestPanel;
+import screen.panel.ShopPanel;
 
 /**
  * หน้าจอหลักของเกม

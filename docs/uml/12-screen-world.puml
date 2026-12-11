@@ -1,7 +1,7 @@
 @startuml
 title screen (2/2): ฉากเกมและการวาดภาพ
 
-class screen.SparkleArt {
+class screen.art.SparkleArt {
 + {static} Color SHINY_COLOR
 + {static} Color ELECTRIC_COLOR
 + {static} void drawStar(GraphicsContext,double,double,double,Color,double)
@@ -18,11 +18,11 @@ class screen.MenuBackground {
 }
 
 
-class screen.FishLook {
+class screen.art.FishLook {
 }
 
 
-class screen.RiverBackground {
+class screen.background.RiverBackground {
 + <<Create>> RiverBackground(GameMap)
 # void drawLand(GraphicsContext,double)
 # void drawWaterDecorations(GraphicsContext,double)
@@ -31,7 +31,7 @@ class screen.RiverBackground {
 }
 
 
-class screen.SeaBackground {
+class screen.background.SeaBackground {
 + <<Create>> SeaBackground(GameMap)
 # Color getWaterColor(int)
 # void drawLand(GraphicsContext,double)
@@ -42,7 +42,7 @@ class screen.SeaBackground {
 }
 
 
-abstract class screen.WorldBackground {
+abstract class screen.background.WorldBackground {
 # {static} int TILE
 # GameMap map
 # double width
@@ -74,7 +74,7 @@ abstract class screen.WorldBackground {
 }
 
 
-class screen.FishArt {
+class screen.art.FishArt {
 + {static} int GRID_W
 + {static} int GRID_H
 + {static} Canvas createCanvas(String,double)
@@ -164,7 +164,7 @@ class screen.FishingWorld {
 }
 
 
-class screen.ItemArt {
+class screen.art.ItemArt {
 + {static} int SIZE
 + {static} Canvas createCanvas(String,double)
 + {static} Canvas createEquipmentCanvas(String,int,double)
@@ -174,7 +174,7 @@ class screen.ItemArt {
 
 
 javafx.scene.canvas.Canvas <|-- screen.MenuBackground
-screen.WorldBackground <|-- screen.RiverBackground
-screen.WorldBackground <|-- screen.SeaBackground
+screen.background.WorldBackground <|-- screen.background.RiverBackground
+screen.background.WorldBackground <|-- screen.background.SeaBackground
 javafx.scene.canvas.Canvas <|-- screen.FishingWorld
 @enduml

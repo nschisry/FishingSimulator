@@ -3,7 +3,7 @@ package screen.effect;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-import screen.SparkleArt;
+import screen.art.SparkleArt;
 
 /**
  * จุดแสงเรืองใต้น้ำ: โผล่ตอนหมอกยามเช้า หมอกละ 1 จุด อยู่ได้ 40 วินาที

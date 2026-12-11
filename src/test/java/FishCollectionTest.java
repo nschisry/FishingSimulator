@@ -1,5 +1,5 @@
 import data.FishData;
-import model.Fish;
+import model.catchitem.Fish;
 import model.FishCollection;
 import model.Player;
 import org.junit.jupiter.api.Test;

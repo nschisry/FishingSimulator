@@ -1,7 +1,7 @@
 import data.FishData;
 import exception.FishNotDiscoveredException;
 import model.AquariumTank;
-import model.Fish;
+import model.catchitem.Fish;
 import model.FishCollection;
 import model.Player;
 import org.junit.jupiter.api.Test;

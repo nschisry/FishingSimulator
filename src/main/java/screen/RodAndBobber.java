@@ -11,6 +11,7 @@ import screen.effect.SplashParticle;
 
 import java.util.ArrayList;
 import java.util.Random;
+import screen.art.SparkleArt;
 
 /**
  * คันเบ็ด สายเบ็ด และทุ่น ที่ตัวละครถืออยู่

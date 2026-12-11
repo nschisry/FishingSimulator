@@ -15,12 +15,12 @@ import javafx.util.Duration;
 
 import data.FishData;
 import model.Bait;
-import model.Fish;
+import model.catchitem.Fish;
 import model.FishCollection;
 import model.Player;
 import screen.GameScreen;
 import screen.MenuBackground;
-import screen.MessageDialog;
+import screen.panel.MessageDialog;
 import screen.SoundManager;
 import screen.UIStyle;
 import screen.VolumeControls;
@@ -28,6 +28,11 @@ import system.SaveManager;
 
 import java.io.IOException;
 
+/**
+ * จุดเริ่มต้นของเกม (JavaFX Application)
+ * สร้างหน้าต่างหลัก แสดงเมนู NEW GAME / CONTINUE GAME / DEMO MODE
+ * แล้วสลับไปหน้าจอเกม (GameScreen) ตามปุ่มที่ผู้เล่นเลือก
+ */
 public class Main extends Application {
 
     private final SaveManager saveManager = new SaveManager();

@@ -1,6 +1,6 @@
-import model.CommonFish;
-import model.Fish;
-import model.LegendaryFish;
+import model.catchitem.CommonFish;
+import model.catchitem.Fish;
+import model.catchitem.LegendaryFish;
 import org.junit.jupiter.api.Test;
 import system.ReelState;
 import system.ReelStats;

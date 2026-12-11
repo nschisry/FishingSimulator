@@ -2,7 +2,7 @@ import data.FishData;
 import exception.NotEnoughCoinsException;
 import exception.SeaLockedException;
 import model.Bait;
-import model.Fish;
+import model.catchitem.Fish;
 import model.FishCollection;
 import model.Player;
 import model.quest.Quest;

@@ -1,11 +1,11 @@
 package data;
 
-import model.CommonFish;
-import model.EpicFish;
-import model.Fish;
-import model.LegendaryFish;
-import model.RareFish;
-import model.UncommonFish;
+import model.catchitem.CommonFish;
+import model.catchitem.EpicFish;
+import model.catchitem.Fish;
+import model.catchitem.LegendaryFish;
+import model.catchitem.RareFish;
+import model.catchitem.UncommonFish;
 
 import java.util.ArrayList;
 

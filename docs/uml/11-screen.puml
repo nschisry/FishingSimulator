@@ -2,7 +2,7 @@
 title screen (1/2): หน้าจอและหน้าต่าง
 left to right direction
 
-class screen.ShopPanel {
+class screen.panel.ShopPanel {
 + <<Create>> ShopPanel(Player,ShopSystem,Runnable,Runnable)
 }
 
@@ -77,7 +77,7 @@ class screen.UIStyle {
 }
 
 
-class screen.MessageDialog {
+class screen.panel.MessageDialog {
 + <<Create>> MessageDialog(String,String,String,String,Runnable)
 + <<Create>> MessageDialog(String,String,String,Runnable,String,Runnable,String)
 + void show(StackPane)
@@ -85,7 +85,7 @@ class screen.MessageDialog {
 }
 
 
-class screen.CookingPanel {
+class screen.panel.CookingPanel {
 + <<Create>> CookingPanel(Player,CookingSystem,Runnable,Consumer<Recipe>)
 }
 
@@ -100,35 +100,35 @@ class screen.VolumeControls {
 }
 
 
-class screen.AquariumPanel {
+class screen.panel.AquariumPanel {
 + <<Create>> AquariumPanel(Player,Runnable,Runnable)
 }
 
 
-class screen.QuestPanel {
+class screen.panel.QuestPanel {
 + <<Create>> QuestPanel(Player,Runnable,Runnable)
 }
 
 
-class screen.InventoryPanel {
+class screen.panel.InventoryPanel {
 + <<Create>> InventoryPanel(Player,Runnable,Consumer<Fish>,Consumer<Food>)
 }
 
 
-class screen.CollectionPanel {
+class screen.panel.CollectionPanel {
 + <<Create>> CollectionPanel(Player,Runnable)
 }
 
 
-javafx.scene.layout.VBox <|-- screen.ShopPanel
+javafx.scene.layout.VBox <|-- screen.panel.ShopPanel
 javafx.scene.layout.Pane <|-- screen.RewardEffects
 javafx.scene.layout.VBox <|-- screen.QuickTravelBar
-javafx.scene.layout.StackPane <|-- screen.MessageDialog
-javafx.scene.layout.VBox <|-- screen.CookingPanel
+javafx.scene.layout.StackPane <|-- screen.panel.MessageDialog
+javafx.scene.layout.VBox <|-- screen.panel.CookingPanel
 javafx.scene.layout.VBox <|-- screen.GrillingMinigame
 javafx.scene.layout.HBox <|-- screen.VolumeControls
-javafx.scene.layout.VBox <|-- screen.AquariumPanel
-javafx.scene.layout.VBox <|-- screen.QuestPanel
-javafx.scene.layout.VBox <|-- screen.InventoryPanel
-javafx.scene.layout.VBox <|-- screen.CollectionPanel
+javafx.scene.layout.VBox <|-- screen.panel.AquariumPanel
+javafx.scene.layout.VBox <|-- screen.panel.QuestPanel
+javafx.scene.layout.VBox <|-- screen.panel.InventoryPanel
+javafx.scene.layout.VBox <|-- screen.panel.CollectionPanel
 @enduml

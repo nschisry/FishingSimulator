@@ -1,10 +1,10 @@
 package system;
 
 import exception.MissingIngredientException;
-import model.Fish;
+import model.catchitem.Fish;
 import model.Food;
 import model.Inventory;
-import model.JunkItem;
+import model.catchitem.JunkItem;
 import model.Player;
 import model.Recipe;
 import model.Seasoning;

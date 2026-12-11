@@ -4,6 +4,7 @@ import data.BossData;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import model.catchitem.Fish;
 
 /**
  * สมุดสะสมปลา

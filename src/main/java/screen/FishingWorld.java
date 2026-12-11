@@ -15,17 +15,20 @@ import screen.effect.GlowSpot;
 import screen.effect.Effect;
 import screen.effect.FloatingText;
 import screen.effect.Sparkle;
+import screen.background.RiverBackground;
+import screen.background.SeaBackground;
+import screen.background.WorldBackground;
 
 import interfaces.Interactable;
 import model.FishCollection;
-import model.OldWhiskers;
+import model.catchitem.OldWhiskers;
 import model.map.GameMap;
 import model.map.RiverMap;
 import model.map.SeaMap;
 import system.BossSpawner;
 import data.BossData;
-import model.BossFish;
-import model.Kraken;
+import model.catchitem.BossFish;
+import model.catchitem.Kraken;
 import system.Camera;
 import system.CatchCelebration;
 import system.GameClock;
@@ -37,6 +40,7 @@ import world.WorldObject;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.function.DoubleConsumer;
+import screen.art.SparkleArt;
 
 /**
  * ฉากเกมหลัก (แผนที่แม่น้ำ หรือ ทะเล — เปลี่ยนด้วย changeMap)

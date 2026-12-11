@@ -1,6 +1,6 @@
 import data.FishData;
 import model.Bait;
-import model.Fish;
+import model.catchitem.Fish;
 import org.junit.jupiter.api.Test;
 import system.FishingSystem;
 

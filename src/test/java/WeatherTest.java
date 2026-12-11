@@ -1,5 +1,5 @@
 import model.Bait;
-import model.Kraken;
+import model.catchitem.Kraken;
 import model.map.RiverMap;
 import model.map.SeaMap;
 import org.junit.jupiter.api.Test;

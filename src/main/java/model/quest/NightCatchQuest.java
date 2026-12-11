@@ -1,7 +1,7 @@
 package model.quest;
 
-import model.CatchItem;
-import model.Fish;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
 
 /**
  * เควสจับปลาตอนกลางคืน (ชนิดไหนก็ได้) เช่น "Catch 3 fish at night"

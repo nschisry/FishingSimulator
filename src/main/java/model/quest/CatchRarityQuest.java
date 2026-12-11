@@ -1,7 +1,7 @@
 package model.quest;
 
-import model.CatchItem;
-import model.Fish;
+import model.catchitem.CatchItem;
+import model.catchitem.Fish;
 
 /**
  * เควสจับปลาที่หายากตั้งแต่ระดับที่กำหนดขึ้นไป เช่น "Catch 1 Rare+ fish"

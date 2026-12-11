@@ -21,6 +21,7 @@ import system.GrillingSystem;
 
 import java.util.Random;
 import java.util.function.Consumer;
+import screen.art.FishArt;
 
 /**
  * มินิเกมย่างปลา "พลิกปลา" (เปิดทับฉากเกมหลังกด COOK)
