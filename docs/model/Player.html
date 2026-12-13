@@ -74,10 +74,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#getBaits()" tabindex="0">getBaits()</a></li>
 <li><a href="#addCoins(int)" tabindex="0">addCoins(int)</a></li>
 <li><a href="#spendCoins(int)" tabindex="0">spendCoins(int)</a></li>
-<li><a href="#catchFish(model.Fish)" tabindex="0">catchFish(Fish)</a></li>
-<li><a href="#catchBoss(model.BossFish)" tabindex="0">catchBoss(BossFish)</a></li>
-<li><a href="#catchJunk(model.JunkItem)" tabindex="0">catchJunk(JunkItem)</a></li>
-<li><a href="#openTreasure(model.TreasureChest)" tabindex="0">openTreasure(TreasureChest)</a></li>
+<li><a href="#catchFish(model.catchitem.Fish)" tabindex="0">catchFish(Fish)</a></li>
+<li><a href="#catchBoss(model.catchitem.BossFish)" tabindex="0">catchBoss(BossFish)</a></li>
+<li><a href="#catchJunk(model.catchitem.JunkItem)" tabindex="0">catchJunk(JunkItem)</a></li>
+<li><a href="#openTreasure(model.catchitem.TreasureChest)" tabindex="0">openTreasure(TreasureChest)</a></li>
 <li><a href="#hasDiscovered(java.lang.String)" tabindex="0">hasDiscovered(String)</a></li>
 <li><a href="#getDiscoveredCount()" tabindex="0">getDiscoveredCount()</a></li>
 <li><a href="#getCollection()" tabindex="0">getCollection()</a></li>
@@ -119,6 +119,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Player</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">ข้อมูลทั้งหมดของผู้เล่น: เงิน กระเป๋า เหยื่อ อุปกรณ์ สมุดสะสม ตู้ปลา เวลา เควส เครื่องปรุง และบัฟ
+ Player เก็บ object ของคลาสอื่นไว้ในตัว แล้วเรียกใช้ แต่ละคลาสดูแลข้อมูลของตัวเอง</div>
 </div>
 </section>
 <section class="summary">
@@ -157,18 +159,18 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addCoins(int)" class="member-name-link">addCoins</a><wbr>(int&nbsp;amount)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#catchBoss(model.BossFish)" class="member-name-link">catchBoss</a><wbr>(<a href="BossFish.html" title="class in model">BossFish</a>&nbsp;boss)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#catchBoss(model.catchitem.BossFish)" class="member-name-link">catchBoss</a><wbr>(<a href="catchitem/BossFish.html" title="class in model.catchitem">BossFish</a>&nbsp;boss)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">จับปลาบอสได้: บันทึกลงสมุดสะสม (ช่อง Boss) เท่านั้น
  บอสไม่เข้ากระเป๋าจึงขายไม่ได้ และไม่นับในรางวัลค้นพบ (ไม่ได้เงิน)</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#catchFish(model.Fish)" class="member-name-link">catchFish</a><wbr>(<a href="Fish.html" title="class in model">Fish</a>&nbsp;fish)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#catchFish(model.catchitem.Fish)" class="member-name-link">catchFish</a><wbr>(<a href="catchitem/Fish.html" title="class in model.catchitem">Fish</a>&nbsp;fish)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">เก็บปลาเข้า Inventory และบันทึกลงสมุดสะสมปลา</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#catchJunk(model.JunkItem)" class="member-name-link">catchJunk</a><wbr>(<a href="JunkItem.html" title="class in model">JunkItem</a>&nbsp;junk)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#catchJunk(model.catchitem.JunkItem)" class="member-name-link">catchJunk</a><wbr>(<a href="catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a>&nbsp;junk)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">เก็บขยะเข้ากระเป๋า (ขยะไม่ถูกบันทึกลงสมุดสะสมปลา)</div>
 </div>
@@ -254,7 +256,7 @@ loadScripts(document, 'script');</script>
 <div class="block">ซื้อตั๋วเรือไปทะเลแล้วหรือยัง</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#openTreasure(model.TreasureChest)" class="member-name-link">openTreasure</a><wbr>(<a href="TreasureChest.html" title="class in model">TreasureChest</a>&nbsp;chest)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#openTreasure(model.catchitem.TreasureChest)" class="member-name-link">openTreasure</a><wbr>(<a href="catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a>&nbsp;chest)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">เปิดหีบสมบัติ: เพิ่มเหยื่อที่อยู่ในหีบให้ผู้เล่น (ไม่ได้เงิน)</div>
 </div>
@@ -364,10 +366,10 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="catchFish(model.Fish)">
+<section class="detail" id="catchFish(model.catchitem.Fish)">
 <h3>catchFish</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">catchFish</span><wbr><span class="parameters">(<a href="Fish.html" title="class in model">Fish</a>&nbsp;fish)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">catchFish</span><wbr><span class="parameters">(<a href="catchitem/Fish.html" title="class in model.catchitem">Fish</a>&nbsp;fish)</span></div>
 <div class="block">เก็บปลาเข้า Inventory และบันทึกลงสมุดสะสมปลา</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -377,10 +379,10 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="catchBoss(model.BossFish)">
+<section class="detail" id="catchBoss(model.catchitem.BossFish)">
 <h3>catchBoss</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">catchBoss</span><wbr><span class="parameters">(<a href="BossFish.html" title="class in model">BossFish</a>&nbsp;boss)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">catchBoss</span><wbr><span class="parameters">(<a href="catchitem/BossFish.html" title="class in model.catchitem">BossFish</a>&nbsp;boss)</span></div>
 <div class="block">จับปลาบอสได้: บันทึกลงสมุดสะสม (ช่อง Boss) เท่านั้น
  บอสไม่เข้ากระเป๋าจึงขายไม่ได้ และไม่นับในรางวัลค้นพบ (ไม่ได้เงิน)</div>
 <dl class="notes">
@@ -391,19 +393,19 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="catchJunk(model.JunkItem)">
+<section class="detail" id="catchJunk(model.catchitem.JunkItem)">
 <h3>catchJunk</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">catchJunk</span><wbr><span class="parameters">(<a href="JunkItem.html" title="class in model">JunkItem</a>&nbsp;junk)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">catchJunk</span><wbr><span class="parameters">(<a href="catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a>&nbsp;junk)</span></div>
 <div class="block">เก็บขยะเข้ากระเป๋า (ขยะไม่ถูกบันทึกลงสมุดสะสมปลา)</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="openTreasure(model.TreasureChest)">
+<section class="detail" id="openTreasure(model.catchitem.TreasureChest)">
 <h3>openTreasure</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">openTreasure</span><wbr><span class="parameters">(<a href="TreasureChest.html" title="class in model">TreasureChest</a>&nbsp;chest)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">openTreasure</span><wbr><span class="parameters">(<a href="catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a>&nbsp;chest)</span></div>
 <div class="block">เปิดหีบสมบัติ: เพิ่มเหยื่อที่อยู่ในหีบให้ผู้เล่น (ไม่ได้เงิน)</div>
 <dl class="notes">
 <dt>Returns:</dt>

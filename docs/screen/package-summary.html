@@ -76,8 +76,14 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><a href="art/package-summary.html">screen.art</a></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><a href="background/package-summary.html">screen.background</a></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><a href="effect/package-summary.html">screen.effect</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><a href="panel/package-summary.html">screen.panel</a></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </div>
 </li>
@@ -87,38 +93,6 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="AquariumPanel.html" title="class in screen">AquariumPanel</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">หน้าเลือกปลาโชว์ในตู้ปลา (กด E ที่ตู้ปลา)
-
- แถวบน = ตู้ 3 ช่อง (คลิกเพื่อเลือกช่อง), ด้านล่าง = ปลาที่ค้นพบแล้วในสมุดสะสม
- กด TO SLOT n เพื่อใส่ปลาลงช่องที่เลือกอยู่; ช่องที่ไม่ได้เลือก = อัตโนมัติ (ปลาหายากสุด)</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="CollectionPanel.html" title="class in screen">CollectionPanel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">สมุดสะสมปลา: ปลาทั้ง 40 ชนิด แยก 2 แท็บ RIVER / SEA (แท็บละ 20 ชนิด)
- แต่ละแท็บมีหมวด BOSS ของแผนที่นั้นต่อท้าย (RIVER = Old Whiskers, SEA = Kraken)
- ชนิดที่จับได้แล้วแสดงรูปและสถิติ ชนิดที่ยังไม่พบแสดงเป็นเงาดำ
- บอสที่ยังจับไม่ได้แสดงคำใบ้ว่าโผล่ตอนไหน
- เปิดสมุดตอนอยู่แผนที่ไหน แท็บของแผนที่นั้นจะถูกเลือกไว้ก่อน</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="CookingPanel.html" title="class in screen">CookingPanel</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">หน้าสูตรอาหารที่กองไฟ (กด E ที่กองไฟ → COOK)
-
- แสดงอาหาร 5 เมนู แต่ละแถวมี
- - ไอคอน ชื่ออาหาร และบัฟที่ได้ (เวลาบัฟปกติ / Perfect)
- - ปุ่ม COOK + ความเร็วมินิเกม (heat) ใต้ปุ่ม
- - วัตถุดิบ: มีแล้ว = สีเขียว, ขาด = สีแดง
- - ปลาที่จะถูกใช้ (ระบบเลือกตัวที่ถูกที่สุดให้)
- - ปุ่ม COOK กดได้เมื่อวัตถุดิบครบ → ไปมินิเกมย่างปลา
-
- กติกาการตรวจวัตถุดิบอยู่ใน CookingSystem คลาสนี้ทำแค่หน้าจอ</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="FishArt.html" title="class in screen">FishArt</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">วาดรูปปลาแต่ละชนิดแบบ Pixel Art ด้วยโค้ด (ไม่ใช้ไฟล์รูป)</div>
-</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="FishingMinigame.html" title="class in screen">FishingMinigame</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">มินิเกมดึงปลา (หรือขยะ/หีบสมบัติ ที่ติดเบ็ดขึ้นมาแทนปลา)
@@ -160,51 +134,17 @@ loadScripts(document, 'script');</script>
 
  กติกา (ตัดสินผล/นับเวลา) อยู่ใน GrillingSystem คลาสนี้ทำแค่การวาดและรับปุ่ม</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="InventoryPanel.html" title="class in screen">InventoryPanel</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">หน้ากระเป๋าของผู้เล่น
- แสดงอุปกรณ์ เหยื่อ ของแปลก ถ้วยบอส และปลาที่จับได้ พร้อมรูป
-
- หัวข้อด้านบนกับปุ่ม CLOSE อยู่กับที่ ส่วนเนื้อหาทั้งหมดอยู่ใน ScrollPane เดียว
- (เนื้อหายาวแค่ไหนก็เลื่อนดูได้ ไม่ถูกบีบจนมองไม่เห็น)</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ItemArt.html" title="class in screen">ItemArt</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">รูปไอคอนเหยื่อ อุปกรณ์ ของแปลกที่ตกได้ (ขยะ หีบสมบัติ) อาหาร และเครื่องปรุง แบบ Pixel Art ขนาด 16 x 16 ช่อง
-
- รูปแต่ละรูปเขียนเป็นข้อความ 16 บรรทัด บรรทัดละ 16 ตัวอักษร
- - ตัวอักษร 1 ตัว = pixel 1 ช่อง
- - '.' = ช่องว่าง (โปร่งใส)
- - ตัวอักษรอื่น = สีตามตาราง palette ในบรรทัดแรก เช่น "K#2B2B33" แปลว่า K คือสี #2B2B33</div>
-</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="MenuBackground.html" title="class in screen">MenuBackground</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">ฉากหลังเคลื่อนไหวของหน้าเมนูหลัก
  ท้องฟ้ายามเย็น ภูเขา เมฆลอย น้ำเป็นคลื่น ปลากระโดด และคนตกปลาบนท่าเรือ</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="MessageDialog.html" title="class in screen">MessageDialog</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PlayerCharacter.html" title="class in screen">PlayerCharacter</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">กล่องข้อความแบบเดียวกับธีมเกม (ใช้แทน Alert สีขาวของ JavaFX)
-
- วางทับหน้าจอเดิม พื้นหลังมืดลง และมีกรอบไม้อยู่ตรงกลาง
- ใช้ได้ 3 แบบ
- - ถามยืนยัน: มีปุ่มตกลงและยกเลิก
- - แจ้งเตือน: มีปุ่มตกลงอย่างเดียว (ส่ง cancelText เป็น null)
- - เลือก 2 ทาง: มี 2 ปุ่มตัวเลือก + ปุ่มยกเลิก (เช่น กองไฟ REST / COOK / CANCEL)</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PlayerCharacter.html" title="class in screen">PlayerCharacter</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">ตัวละครผู้เล่นบนแผนที่
 
  ดูแล 3 เรื่อง
  1.</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="QuestPanel.html" title="class in screen">QuestPanel</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">หน้าบอร์ดเควส (กด E ที่บอร์ดเควส)
-
- แสดงเควส 3 ข้อเป็นการ์ด: ข้อความเควส, แถบความคืบหน้า, รางวัล และปุ่ม CLAIM
- ปุ่ม CLAIM กดได้เฉพาะข้อที่ทำเสร็จแล้ว → ได้เหยื่อ แล้วมีเควสใหม่มาแทน</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="QuickTravelBar.html" title="class in screen">QuickTravelBar</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
@@ -222,38 +162,15 @@ loadScripts(document, 'script');</script>
 
  ใช้ Transition ของ JavaFX ทั้งหมด (แบบเดียวกับจอมืดตอนนอนที่กองไฟ)</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="RiverBackground.html" title="class in screen">RiverBackground</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="RodAndBobber.html" title="class in screen">RodAndBobber</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">ฉากหลังของแผนที่แม่น้ำ (ฉากเดิมของเกม)
- พื้นหญ้า หาดแคบ ใบบัว ต้นกก และต้นไม้ใบกลม
-
- ตำแหน่งของตกแต่งสร้างครั้งเดียวตอนเริ่ม (สุ่มด้วย seed คงที่ เปิดเกมกี่ครั้งก็ได้ฉากเหมือนเดิม)
- - ป่าด้านซ้ายและขวา: สุ่ม
- - หมู่บ้านกลางแผนที่ (x 620 - 1980): จัดวางเองทีละจุด ไม่ให้บังสิ่งก่อสร้าง</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="RodAndBobber.html" title="class in screen">RodAndBobber</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">คันเบ็ด สายเบ็ด และทุ่น ที่ตัวละครถืออยู่
 
  ดูแลทุกขั้นตอนที่มองเห็นได้ของการตกปลา
  1.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SeaBackground.html" title="class in screen">SeaBackground</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">ฉากหลังของแผนที่ทะเล
- หญ้าริมหาดด้านบน หาดทรายกว้าง เปลือกหอย ปลาดาว ร่มชายหาด ต้นมะพร้าว
- น้ำทะเลสีฟ้าอมเขียว คลื่นซัดหาด และทุ่นลอยในน้ำลึก
-
- override จากคลาสแม่: drawLand, drawWaterDecorations, drawShoreDecorations,
- drawTree (ต้นมะพร้าว), getWaterColor (สีน้ำทะเล) และ drawObjects (เพิ่มร่มชายหาด)</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ShopPanel.html" title="class in screen">ShopPanel</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SoundManager.html" title="class in screen">SoundManager</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">หน้าต่างร้านค้า มี 4 แท็บ
- 1.</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SoundManager.html" title="class in screen">SoundManager</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">เล่นเสียงประกอบและเพลงพื้นหลัง
 
  - เสียงประกอบสั้น ๆ ใช้ AudioClip
@@ -261,16 +178,6 @@ loadScripts(document, 'script');</script>
 
  ไฟล์เสียงอยู่ใน src/main/resources/sounds/
  ถ้าหาไฟล์ไม่เจอหรือเครื่องเล่นเสียงไม่ได้ เกมยังเล่นต่อได้ตามปกติ (แค่ไม่มีเสียง)</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SparkleArt.html" title="class in screen">SparkleArt</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">ส่วนวาดประกายวิ้ง ๆ แบบ Pixel Art (ใช้ซ้ำได้หลายที่)
-
- - drawStar      วาดดาว 4 แฉก 1 ดวง (ใช้ใน Effect "Sparkle" ด้วย)
- - drawSparkles  วาดดาวหลายดวงรอบกรอบสี่เหลี่ยม แต่ละดวงกะพริบไม่พร้อมกัน
- - drawLightning วาดสายฟ้าซิกแซกรอบกรอบ กะพริบสลับกัน (ปลาไหลไฟฟ้า)
-
- ใช้กับปลาเรืองแสง (Shiny), ถ้วยบอส และปลาไหลไฟฟ้า</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="UIStyle.html" title="class in screen">UIStyle</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
@@ -285,13 +192,6 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">ตัวปรับเสียง: ปุ่มเปิด/ปิดเสียง + แถบเลื่อนความดังเพลง และเสียงประกอบ
  ใช้ได้ทั้งในหน้าเมนูและในเกม</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="WorldBackground.html" title="class in screen">WorldBackground</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">คลาสแม่ของฉากหลังทุกแผนที่ วาดแบบ Pixel Art ด้วยโค้ด (ไม่ใช้ไฟล์รูป)
-
- แบ่งเป็น 3 ชั้น
- 1.</div>
 </div>
 </div>
 </div>

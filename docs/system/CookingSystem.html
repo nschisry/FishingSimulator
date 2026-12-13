@@ -69,9 +69,9 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#canUseFish(model.Fish)" tabindex="0">canUseFish(Fish)</a></li>
+<li><a href="#canUseFish(model.catchitem.Fish)" tabindex="0">canUseFish(Fish)</a></li>
 <li><a href="#findMainFish(model.Recipe,model.Inventory)" tabindex="0">findMainFish(Recipe, Inventory)</a></li>
-<li><a href="#findExtraFish(model.Recipe,model.Inventory,model.Fish)" tabindex="0">findExtraFish(Recipe, Inventory, Fish)</a></li>
+<li><a href="#findExtraFish(model.Recipe,model.Inventory,model.catchitem.Fish)" tabindex="0">findExtraFish(Recipe, Inventory, Fish)</a></li>
 <li><a href="#hasMainFish(model.Recipe,model.Player)" tabindex="0">hasMainFish(Recipe, Player)</a></li>
 <li><a href="#hasExtraFish(model.Recipe,model.Player)" tabindex="0">hasExtraFish(Recipe, Player)</a></li>
 <li><a href="#hasSeasoning(model.Recipe,model.Player)" tabindex="0">hasSeasoning(Recipe, Player)</a></li>
@@ -141,7 +141,7 @@ loadScripts(document, 'script');</script>
 <div class="block">วัตถุดิบครบทุกอย่างไหม</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canUseFish(model.Fish)" class="member-name-link">canUseFish</a><wbr>(<a href="../model/Fish.html" title="class in model">Fish</a>&nbsp;fish)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canUseFish(model.catchitem.Fish)" class="member-name-link">canUseFish</a><wbr>(<a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a>&nbsp;fish)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">ปลาตัวนี้เอาไปทำอาหารได้ไหม (ไม่ใช้ Legendary และตัวเรืองแสง)</div>
 </div>
@@ -159,14 +159,14 @@ loadScripts(document, 'script');</script>
 <div class="block">ทำอาหารเสร็จ (เรียกหลังจบมินิเกมย่างปลา): หักวัตถุดิบ แล้วได้อาหาร 1 จาน
  ยังไม่ได้กิน → ผู้เรียกเลือกเองว่าจะกินเลย (player.eatFood) หรือเก็บ (inventory.addFood)</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a><wbr>&lt;<a href="../model/Fish.html" title="class in model">Fish</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findExtraFish(model.Recipe,model.Inventory,model.Fish)" class="member-name-link">findExtraFish</a><wbr>(<a href="../model/Recipe.html" title="class in model">Recipe</a>&nbsp;recipe,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a><wbr>&lt;<a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findExtraFish(model.Recipe,model.Inventory,model.catchitem.Fish)" class="member-name-link">findExtraFish</a><wbr>(<a href="../model/Recipe.html" title="class in model">Recipe</a>&nbsp;recipe,
  <a href="../model/Inventory.html" title="class in model">Inventory</a>&nbsp;inventory,
- <a href="../model/Fish.html" title="class in model">Fish</a>&nbsp;mainFish)</code></div>
+ <a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a>&nbsp;mainFish)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">หาปลา "อะไรก็ได้" ของสูตร: ตัวที่ราคาถูกที่สุด ไม่ซ้ำกับปลาหลัก</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/Fish.html" title="class in model">Fish</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findMainFish(model.Recipe,model.Inventory)" class="member-name-link">findMainFish</a><wbr>(<a href="../model/Recipe.html" title="class in model">Recipe</a>&nbsp;recipe,
  <a href="../model/Inventory.html" title="class in model">Inventory</a>&nbsp;inventory)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -234,10 +234,10 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="canUseFish(model.Fish)">
+<section class="detail" id="canUseFish(model.catchitem.Fish)">
 <h3>canUseFish</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canUseFish</span><wbr><span class="parameters">(<a href="../model/Fish.html" title="class in model">Fish</a>&nbsp;fish)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canUseFish</span><wbr><span class="parameters">(<a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a>&nbsp;fish)</span></div>
 <div class="block">ปลาตัวนี้เอาไปทำอาหารได้ไหม (ไม่ใช้ Legendary และตัวเรืองแสง)</div>
 </div>
 </section>
@@ -246,7 +246,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="findMainFish(model.Recipe,model.Inventory)">
 <h3>findMainFish</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/Fish.html" title="class in model">Fish</a></span>&nbsp;<span class="element-name">findMainFish</span><wbr><span class="parameters">(<a href="../model/Recipe.html" title="class in model">Recipe</a>&nbsp;recipe,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></span>&nbsp;<span class="element-name">findMainFish</span><wbr><span class="parameters">(<a href="../model/Recipe.html" title="class in model">Recipe</a>&nbsp;recipe,
  <a href="../model/Inventory.html" title="class in model">Inventory</a>&nbsp;inventory)</span></div>
 <div class="block">หาปลาหลักของสูตร: ปลาระดับที่กำหนด ตัวที่ราคาขายถูกที่สุด</div>
 <dl class="notes">
@@ -257,12 +257,12 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="findExtraFish(model.Recipe,model.Inventory,model.Fish)">
+<section class="detail" id="findExtraFish(model.Recipe,model.Inventory,model.catchitem.Fish)">
 <h3>findExtraFish</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a>&lt;<a href="../model/Fish.html" title="class in model">Fish</a>&gt;</span>&nbsp;<span class="element-name">findExtraFish</span><wbr><span class="parameters">(<a href="../model/Recipe.html" title="class in model">Recipe</a>&nbsp;recipe,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a>&lt;<a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a>&gt;</span>&nbsp;<span class="element-name">findExtraFish</span><wbr><span class="parameters">(<a href="../model/Recipe.html" title="class in model">Recipe</a>&nbsp;recipe,
  <a href="../model/Inventory.html" title="class in model">Inventory</a>&nbsp;inventory,
- <a href="../model/Fish.html" title="class in model">Fish</a>&nbsp;mainFish)</span></div>
+ <a href="../model/catchitem/Fish.html" title="class in model.catchitem">Fish</a>&nbsp;mainFish)</span></div>
 <div class="block">หาปลา "อะไรก็ได้" ของสูตร: ตัวที่ราคาถูกที่สุด ไม่ซ้ำกับปลาหลัก</div>
 <dl class="notes">
 <dt>Parameters:</dt>

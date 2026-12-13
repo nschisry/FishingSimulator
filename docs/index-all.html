@@ -62,13 +62,13 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/Player.html#addCoins(int)" class="member-name-link">addCoins(int)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Inventory.html#addFish(model.Fish)" class="member-name-link">addFish(Fish)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
+<dt><a href="model/Inventory.html#addFish(model.catchitem.Fish)" class="member-name-link">addFish(Fish)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/Inventory.html#addFood(model.Food)" class="member-name-link">addFood(Food)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
 <dd>
 <div class="block">เก็บอาหารเข้ากระเป๋า</div>
 </dd>
-<dt><a href="model/Inventory.html#addJunk(model.JunkItem)" class="member-name-link">addJunk(JunkItem)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
+<dt><a href="model/Inventory.html#addJunk(model.catchitem.JunkItem)" class="member-name-link">addJunk(JunkItem)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
 <dd>
 <div class="block">เก็บขยะเข้ากระเป๋า</div>
 </dd>
@@ -86,7 +86,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/effect/Effect.html#age" class="member-name-link">age</a> - Variable in class screen.effect.<a href="screen/effect/Effect.html" title="class in screen.effect">Effect</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#ALL_NAMES" class="member-name-link">ALL_NAMES</a> - Static variable in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#ALL_NAMES" class="member-name-link">ALL_NAMES</a> - Static variable in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>
 <div class="block">ชื่อขยะทุกชนิด (ใช้วนตอนแสดงผลและเซฟ)</div>
 </dd>
@@ -130,14 +130,14 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="screen/QuickTravelBar.html#AQUARIUM" class="member-name-link">AQUARIUM</a> - Static variable in class screen.<a href="screen/QuickTravelBar.html" title="class in screen">QuickTravelBar</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/AquariumPanel.html" class="type-name-link" title="class in screen">AquariumPanel</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/AquariumPanel.html" class="type-name-link" title="class in screen.panel">AquariumPanel</a> - Class in <a href="screen/panel/package-summary.html">screen.panel</a></dt>
 <dd>
 <div class="block">หน้าเลือกปลาโชว์ในตู้ปลา (กด E ที่ตู้ปลา)
 
  แถวบน = ตู้ 3 ช่อง (คลิกเพื่อเลือกช่อง), ด้านล่าง = ปลาที่ค้นพบแล้วในสมุดสะสม
  กด TO SLOT n เพื่อใส่ปลาลงช่องที่เลือกอยู่; ช่องที่ไม่ได้เลือก = อัตโนมัติ (ปลาหายากสุด)</div>
 </dd>
-<dt><a href="screen/AquariumPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">AquariumPanel(Player, Runnable, Runnable)</a> - Constructor for class screen.<a href="screen/AquariumPanel.html" title="class in screen">AquariumPanel</a></dt>
+<dt><a href="screen/panel/AquariumPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">AquariumPanel(Player, Runnable, Runnable)</a> - Constructor for class screen.panel.<a href="screen/panel/AquariumPanel.html" title="class in screen.panel">AquariumPanel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/AquariumTank.html" class="type-name-link" title="class in model">AquariumTank</a> - Class in <a href="model/package-summary.html">model</a></dt>
 <dd>
@@ -154,7 +154,10 @@ loadScripts(document, 'script');</script>
 <h2 class="title" id="I:B">B</h2>
 <dl class="index">
 <dt><a href="model/Bait.html" class="type-name-link" title="class in model">Bait</a> - Class in <a href="model/package-summary.html">model</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">เหยื่อตกปลา 1 ชนิด เก็บชื่อ ราคา ระดับคุณภาพ และจำนวนที่มี
+ ยิ่งคุณภาพสูง ยิ่งมีโอกาสได้ปลาหายาก (Bare Hook ใช้ได้ไม่จำกัด)</div>
+</dd>
 <dt><a href="model/Bait.html#%3Cinit%3E(java.lang.String,int,int)" class="member-name-link">Bait(String, int, int)</a> - Constructor for class model.<a href="model/Bait.html" title="class in model">Bait</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/buff/BiteSpeedBuff.html" class="type-name-link" title="class in model.buff">BiteSpeedBuff</a> - Class in <a href="model/buff/package-summary.html">model.buff</a></dt>
@@ -184,7 +187,7 @@ loadScripts(document, 'script');</script>
 <div class="block">รายชื่อปลาบอสทั้งหมด (แยกจาก FishData เพราะบอสไม่อยู่ในการสุ่มปลาปกติ)
  มี Old Whiskers (แม่น้ำ) และ Kraken (ทะเล) — แผนที่บอกชื่อบอสของตัวเองด้วย GameMap.getBossName()</div>
 </dd>
-<dt><a href="model/BossFish.html" class="type-name-link" title="class in model">BossFish</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/BossFish.html" class="type-name-link" title="class in model.catchitem">BossFish</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">คลาสแม่ของปลาบอส (ปลาในตำนานที่โผล่นาน ๆ ครั้ง)
 
@@ -195,7 +198,7 @@ loadScripts(document, 'script');</script>
 
  บอสแต่ละตัว (คลาสลูก) กำหนดเองว่า ดิ้นแรงแค่ไหน พุ่งบ่อยแค่ไหน และโผล่เมื่อไร (Polymorphism)</div>
 </dd>
-<dt><a href="model/BossFish.html#%3Cinit%3E(java.lang.String,double,double)" class="member-name-link">BossFish(String, double, double)</a> - Constructor for class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#%3Cinit%3E(java.lang.String,double,double)" class="member-name-link">BossFish(String, double, double)</a> - Constructor for class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/effect/BossShadow.html" class="type-name-link" title="class in screen.effect">BossShadow</a> - Class in <a href="screen/effect/package-summary.html">screen.effect</a></dt>
 <dd>
@@ -222,7 +225,7 @@ loadScripts(document, 'script');</script>
 
  ไม่มีโค้ดหน้าจอ จึงเขียน JUnit ทดสอบได้ (ส่วนวาดเงาอยู่ใน screen/effect/BossShadow)</div>
 </dd>
-<dt><a href="system/BossSpawner.html#%3Cinit%3E(model.BossFish,java.util.Random)" class="member-name-link">BossSpawner(BossFish, Random)</a> - Constructor for class system.<a href="system/BossSpawner.html" title="class in system">BossSpawner</a></dt>
+<dt><a href="system/BossSpawner.html#%3Cinit%3E(model.catchitem.BossFish,java.util.Random)" class="member-name-link">BossSpawner(BossFish, Random)</a> - Constructor for class system.<a href="system/BossSpawner.html" title="class in system">BossSpawner</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="world/BossTrophy.html" class="type-name-link" title="class in world">BossTrophy</a> - Class in <a href="world/package-summary.html">world</a></dt>
 <dd>
@@ -315,17 +318,17 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="screen/QuickTravelBar.html#CAMPFIRE" class="member-name-link">CAMPFIRE</a> - Static variable in class screen.<a href="screen/QuickTravelBar.html" title="class in screen">QuickTravelBar</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#canAppear(boolean,java.lang.String)" class="member-name-link">canAppear(boolean, String)</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#canAppear(boolean,java.lang.String)" class="member-name-link">canAppear(boolean, String)</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">ตอนนี้บอสโผล่ได้ไหม (บอสแต่ละตัวมีเงื่อนไขของตัวเอง)</div>
 </dd>
-<dt><a href="model/Kraken.html#canAppear(boolean,java.lang.String)" class="member-name-link">canAppear(boolean, String)</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#canAppear(boolean,java.lang.String)" class="member-name-link">canAppear(boolean, String)</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>
 <div class="block">โผล่ได้ 2 แบบ:
  - กลางคืนที่มีพายุ
  - ตอนหมอกยามเช้า (ไม่ต้องเป็นกลางคืน)</div>
 </dd>
-<dt><a href="model/OldWhiskers.html#canAppear(boolean,java.lang.String)" class="member-name-link">canAppear(boolean, String)</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#canAppear(boolean,java.lang.String)" class="member-name-link">canAppear(boolean, String)</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>
 <div class="block">โผล่ได้เฉพาะกลางคืนที่ฝนตก (พายุก็นับว่าฝนตก)</div>
 </dd>
@@ -359,7 +362,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/equipment/Equipment.html#canUpgrade(int,int)" class="member-name-link">canUpgrade(int, int)</a> - Method in class model.equipment.<a href="model/equipment/Equipment.html" title="class in model.equipment">Equipment</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="system/CookingSystem.html#canUseFish(model.Fish)" class="member-name-link">canUseFish(Fish)</a> - Static method in class system.<a href="system/CookingSystem.html" title="class in system">CookingSystem</a></dt>
+<dt><a href="system/CookingSystem.html#canUseFish(model.catchitem.Fish)" class="member-name-link">canUseFish(Fish)</a> - Static method in class system.<a href="system/CookingSystem.html" title="class in system">CookingSystem</a></dt>
 <dd>
 <div class="block">ปลาตัวนี้เอาไปทำอาหารได้ไหม (ไม่ใช้ Legendary และตัวเรืองแสง)</div>
 </dd>
@@ -380,7 +383,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ทุ่นตกในเงาบอส: ได้บอสตัวนั้นแน่นอน (ไม่มีขยะ/หีบ, บอสไม่มีตัวเรืองแสง)</div>
 </dd>
-<dt><a href="model/Player.html#catchBoss(model.BossFish)" class="member-name-link">catchBoss(BossFish)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
+<dt><a href="model/Player.html#catchBoss(model.catchitem.BossFish)" class="member-name-link">catchBoss(BossFish)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>
 <div class="block">จับปลาบอสได้: บันทึกลงสมุดสะสม (ช่อง Boss) เท่านั้น
  บอสไม่เข้ากระเป๋าจึงขายไม่ได้ และไม่นับในรางวัลค้นพบ (ไม่ได้เงิน)</div>
@@ -402,11 +405,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">สุ่มปลาที่มากินเหยื่อ</div>
 </dd>
-<dt><a href="model/Player.html#catchFish(model.Fish)" class="member-name-link">catchFish(Fish)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
+<dt><a href="model/Player.html#catchFish(model.catchitem.Fish)" class="member-name-link">catchFish(Fish)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>
 <div class="block">เก็บปลาเข้า Inventory และบันทึกลงสมุดสะสมปลา</div>
 </dd>
-<dt><a href="model/CatchItem.html" class="type-name-link" title="class in model">CatchItem</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/CatchItem.html" class="type-name-link" title="class in model.catchitem">CatchItem</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">คลาสแม่ของ "ทุกอย่างที่ดึงขึ้นมาจากน้ำได้" ได้แก่ ปลา ขยะ และหีบสมบัติ
 
@@ -416,9 +419,9 @@ loadScripts(document, 'script');</script>
 
  คลาสลูก: Fish (ปลา 5 ระดับ), JunkItem (ขยะ), TreasureChest (หีบสมบัติ)</div>
 </dd>
-<dt><a href="model/CatchItem.html#%3Cinit%3E(java.lang.String)" class="member-name-link">CatchItem(String)</a> - Constructor for class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#%3Cinit%3E(java.lang.String)" class="member-name-link">CatchItem(String)</a> - Constructor for class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Player.html#catchJunk(model.JunkItem)" class="member-name-link">catchJunk(JunkItem)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
+<dt><a href="model/Player.html#catchJunk(model.catchitem.JunkItem)" class="member-name-link">catchJunk(JunkItem)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>
 <div class="block">เก็บขยะเข้ากระเป๋า (ขยะไม่ถูกบันทึกลงสมุดสะสมปลา)</div>
 </dd>
@@ -489,7 +492,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">กด ESC ตอนหน้าต่างนี้เปิดอยู่ = ปิดหน้าต่าง (ใช้คู่กับ createCloseButton)</div>
 </dd>
-<dt><a href="screen/CollectionPanel.html" class="type-name-link" title="class in screen">CollectionPanel</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/CollectionPanel.html" class="type-name-link" title="class in screen.panel">CollectionPanel</a> - Class in <a href="screen/panel/package-summary.html">screen.panel</a></dt>
 <dd>
 <div class="block">สมุดสะสมปลา: ปลาทั้ง 40 ชนิด แยก 2 แท็บ RIVER / SEA (แท็บละ 20 ชนิด)
  แต่ละแท็บมีหมวด BOSS ของแผนที่นั้นต่อท้าย (RIVER = Old Whiskers, SEA = Kraken)
@@ -497,13 +500,13 @@ loadScripts(document, 'script');</script>
  บอสที่ยังจับไม่ได้แสดงคำใบ้ว่าโผล่ตอนไหน
  เปิดสมุดตอนอยู่แผนที่ไหน แท็บของแผนที่นั้นจะถูกเลือกไว้ก่อน</div>
 </dd>
-<dt><a href="screen/CollectionPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable)" class="member-name-link">CollectionPanel(Player, Runnable)</a> - Constructor for class screen.<a href="screen/CollectionPanel.html" title="class in screen">CollectionPanel</a></dt>
+<dt><a href="screen/panel/CollectionPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable)" class="member-name-link">CollectionPanel(Player, Runnable)</a> - Constructor for class screen.panel.<a href="screen/panel/CollectionPanel.html" title="class in screen.panel">CollectionPanel</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CommonFish.html" class="type-name-link" title="class in model">CommonFish</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/CommonFish.html" class="type-name-link" title="class in model.catchitem">CommonFish</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">ปลาธรรมดา: ดิ้นเบาและสม่ำเสมอ ดึงง่าย</div>
 </dd>
-<dt><a href="model/CommonFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">CommonFish(String, int, double, double)</a> - Constructor for class model.<a href="model/CommonFish.html" title="class in model">CommonFish</a></dt>
+<dt><a href="model/catchitem/CommonFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">CommonFish(String, int, double, double)</a> - Constructor for class model.catchitem.<a href="model/catchitem/CommonFish.html" title="class in model.catchitem">CommonFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/BossSpawner.html#CONDITION_DELAY" class="member-name-link">CONDITION_DELAY</a> - Static variable in class system.<a href="system/BossSpawner.html" title="class in system">BossSpawner</a></dt>
 <dd>
@@ -522,7 +525,7 @@ loadScripts(document, 'script');</script>
 <div class="block">ทำอาหารเสร็จ (เรียกหลังจบมินิเกมย่างปลา): หักวัตถุดิบ แล้วได้อาหาร 1 จาน
  ยังไม่ได้กิน → ผู้เรียกเลือกเองว่าจะกินเลย (player.eatFood) หรือเก็บ (inventory.addFood)</div>
 </dd>
-<dt><a href="screen/CookingPanel.html" class="type-name-link" title="class in screen">CookingPanel</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/CookingPanel.html" class="type-name-link" title="class in screen.panel">CookingPanel</a> - Class in <a href="screen/panel/package-summary.html">screen.panel</a></dt>
 <dd>
 <div class="block">หน้าสูตรอาหารที่กองไฟ (กด E ที่กองไฟ → COOK)
 
@@ -535,7 +538,7 @@ loadScripts(document, 'script');</script>
 
  กติกาการตรวจวัตถุดิบอยู่ใน CookingSystem คลาสนี้ทำแค่หน้าจอ</div>
 </dd>
-<dt><a href="screen/CookingPanel.html#%3Cinit%3E(model.Player,system.CookingSystem,java.lang.Runnable,java.util.function.Consumer)" class="member-name-link">CookingPanel(Player, CookingSystem, Runnable, Consumer&lt;Recipe&gt;)</a> - Constructor for class screen.<a href="screen/CookingPanel.html" title="class in screen">CookingPanel</a></dt>
+<dt><a href="screen/panel/CookingPanel.html#%3Cinit%3E(model.Player,system.CookingSystem,java.lang.Runnable,java.util.function.Consumer)" class="member-name-link">CookingPanel(Player, CookingSystem, Runnable, Consumer&lt;Recipe&gt;)</a> - Constructor for class screen.panel.<a href="screen/panel/CookingPanel.html" title="class in screen.panel">CookingPanel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/CookingSystem.html" class="type-name-link" title="class in system">CookingSystem</a> - Class in <a href="system/package-summary.html">system</a></dt>
 <dd>
@@ -554,23 +557,23 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">เวลารอระหว่างการขุดแต่ละครั้ง (วินาที)</div>
 </dd>
-<dt><a href="model/CommonFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/CommonFish.html" title="class in model">CommonFish</a></dt>
+<dt><a href="model/catchitem/CommonFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/CommonFish.html" title="class in model.catchitem">CommonFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/EpicFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/EpicFish.html" title="class in model">EpicFish</a></dt>
+<dt><a href="model/catchitem/EpicFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Fish.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>
 <div class="block">สร้างปลาชนิดเดียวกันตัวใหม่ (ใช้ตอนสุ่มปลาจากรายการต้นแบบ)</div>
 </dd>
-<dt><a href="model/Kraken.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/LegendaryFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/RareFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/RareFish.html" title="class in model">RareFish</a></dt>
+<dt><a href="model/catchitem/RareFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/UncommonFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.<a href="model/UncommonFish.html" title="class in model">UncommonFish</a></dt>
+<dt><a href="model/catchitem/UncommonFish.html#copy()" class="member-name-link">copy()</a> - Method in class model.catchitem.<a href="model/catchitem/UncommonFish.html" title="class in model.catchitem">UncommonFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="data/BossData.html#createBoss(java.lang.String)" class="member-name-link">createBoss(String)</a> - Static method in class data.<a href="data/BossData.html" title="class in data">BossData</a></dt>
 <dd>
@@ -586,15 +589,15 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/UIStyle.html#createButton(java.lang.String)" class="member-name-link">createButton(String)</a> - Static method in class screen.<a href="screen/UIStyle.html" title="class in screen">UIStyle</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/FishArt.html#createCanvas(java.lang.String,double)" class="member-name-link">createCanvas(String, double)</a> - Static method in class screen.<a href="screen/FishArt.html" title="class in screen">FishArt</a></dt>
+<dt><a href="screen/art/FishArt.html#createCanvas(java.lang.String,double)" class="member-name-link">createCanvas(String, double)</a> - Static method in class screen.art.<a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></dt>
 <dd>
 <div class="block">สร้าง Canvas ที่มีรูปปลา ใช้ใส่ใน Label หรือ Layout ได้เลย</div>
 </dd>
-<dt><a href="screen/ItemArt.html#createCanvas(java.lang.String,double)" class="member-name-link">createCanvas(String, double)</a> - Static method in class screen.<a href="screen/ItemArt.html" title="class in screen">ItemArt</a></dt>
+<dt><a href="screen/art/ItemArt.html#createCanvas(java.lang.String,double)" class="member-name-link">createCanvas(String, double)</a> - Static method in class screen.art.<a href="screen/art/ItemArt.html" title="class in screen.art">ItemArt</a></dt>
 <dd>
 <div class="block">สร้าง Canvas ไอคอนเหยื่อหรืออุปกรณ์</div>
 </dd>
-<dt><a href="screen/FishArt.html#createCanvas(java.lang.String,double,boolean)" class="member-name-link">createCanvas(String, double, boolean)</a> - Static method in class screen.<a href="screen/FishArt.html" title="class in screen">FishArt</a></dt>
+<dt><a href="screen/art/FishArt.html#createCanvas(java.lang.String,double,boolean)" class="member-name-link">createCanvas(String, double, boolean)</a> - Static method in class screen.art.<a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></dt>
 <dd>
 <div class="block">สร้าง Canvas รูปปลา ถ้าเป็นตัวเรืองแสงจะวาดประกายทับ (ภาพนิ่ง)</div>
 </dd>
@@ -602,7 +605,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ปุ่ม CLOSE (ESC) ของหน้าต่างที่เปิดทับ กดแล้วเรียก onClose</div>
 </dd>
-<dt><a href="screen/ItemArt.html#createEquipmentCanvas(java.lang.String,int,double)" class="member-name-link">createEquipmentCanvas(String, int, double)</a> - Static method in class screen.<a href="screen/ItemArt.html" title="class in screen">ItemArt</a></dt>
+<dt><a href="screen/art/ItemArt.html#createEquipmentCanvas(java.lang.String,int,double)" class="member-name-link">createEquipmentCanvas(String, int, double)</a> - Static method in class screen.art.<a href="screen/art/ItemArt.html" title="class in screen.art">ItemArt</a></dt>
 <dd>
 <div class="block">ไอคอนอุปกรณ์พร้อมกรอบสีตามเลเวล (Lv.1 ไม้ ...</div>
 </dd>
@@ -634,7 +637,7 @@ loadScripts(document, 'script');</script>
 <div class="block">ข้อความชื่อบนการ์ด ถ้ายาวเกินความกว้างการ์ดจะขึ้นบรรทัดใหม่ (ไม่ถูกตัดเป็น ...)
  เช่น "Giant Freshwater Stingray" บนการ์ดกว้าง 160</div>
 </dd>
-<dt><a href="screen/FishArt.html#createSilhouette(java.lang.String,double)" class="member-name-link">createSilhouette(String, double)</a> - Static method in class screen.<a href="screen/FishArt.html" title="class in screen">FishArt</a></dt>
+<dt><a href="screen/art/FishArt.html#createSilhouette(java.lang.String,double)" class="member-name-link">createSilhouette(String, double)</a> - Static method in class screen.art.<a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></dt>
 <dd>
 <div class="block">สร้าง Canvas รูปเงาดำของปลา (ใช้กับปลาที่ยังไม่ค้นพบ)</div>
 </dd>
@@ -727,35 +730,35 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">แต่ละสิ่งก่อสร้างวาดหน้าตาของตัวเอง</div>
 </dd>
-<dt><a href="screen/FishArt.html#draw(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double)" class="member-name-link">draw(GraphicsContext, String, double, double, double)</a> - Static method in class screen.<a href="screen/FishArt.html" title="class in screen">FishArt</a></dt>
+<dt><a href="screen/art/FishArt.html#draw(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double)" class="member-name-link">draw(GraphicsContext, String, double, double, double)</a> - Static method in class screen.art.<a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></dt>
 <dd>
 <div class="block">วาดปลาลงบน GraphicsContext ที่ตำแหน่ง (x, y) โดยจัดให้อยู่กึ่งกลางกรอบ 44 x 20 ช่อง</div>
 </dd>
-<dt><a href="screen/ItemArt.html#draw(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double)" class="member-name-link">draw(GraphicsContext, String, double, double, double)</a> - Static method in class screen.<a href="screen/ItemArt.html" title="class in screen">ItemArt</a></dt>
+<dt><a href="screen/art/ItemArt.html#draw(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double)" class="member-name-link">draw(GraphicsContext, String, double, double, double)</a> - Static method in class screen.art.<a href="screen/art/ItemArt.html" title="class in screen.art">ItemArt</a></dt>
 <dd>
 <div class="block">วาดไอคอนที่ตำแหน่ง (x, y)</div>
 </dd>
-<dt><a href="screen/FishArt.html#draw(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double,javafx.scene.paint.Color)" class="member-name-link">draw(GraphicsContext, String, double, double, double, Color)</a> - Static method in class screen.<a href="screen/FishArt.html" title="class in screen">FishArt</a></dt>
+<dt><a href="screen/art/FishArt.html#draw(javafx.scene.canvas.GraphicsContext,java.lang.String,double,double,double,javafx.scene.paint.Color)" class="member-name-link">draw(GraphicsContext, String, double, double, double, Color)</a> - Static method in class screen.art.<a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/RodAndBobber.html#drawBobber(javafx.scene.canvas.GraphicsContext)" class="member-name-link">drawBobber(GraphicsContext)</a> - Method in class screen.<a href="screen/RodAndBobber.html" title="class in screen">RodAndBobber</a></dt>
 <dd>
 <div class="block">ทุ่นและเงาปลา (วาดก่อนตัวละคร เพราะอยู่บนผิวน้ำ)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#drawGround(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawGround(GraphicsContext, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawGround(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawGround(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/RodAndBobber.html#drawIndicators(javafx.scene.canvas.GraphicsContext)" class="member-name-link">drawIndicators(GraphicsContext)</a> - Method in class screen.<a href="screen/RodAndBobber.html" title="class in screen">RodAndBobber</a></dt>
 <dd>
 <div class="block">แถบพลังเหวี่ยง และป้าย ! (วาดบนสุด)</div>
 </dd>
-<dt><a href="screen/RiverBackground.html#drawLand(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawLand(GraphicsContext, double)</a> - Method in class screen.<a href="screen/RiverBackground.html" title="class in screen">RiverBackground</a></dt>
+<dt><a href="screen/background/RiverBackground.html#drawLand(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawLand(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/RiverBackground.html" title="class in screen.background">RiverBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SeaBackground.html#drawLand(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawLand(GraphicsContext, double)</a> - Method in class screen.<a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></dt>
+<dt><a href="screen/background/SeaBackground.html#drawLand(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawLand(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#drawLand(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawLand(GraphicsContext, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawLand(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawLand(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">พื้นดินทั้งหมดเหนือผิวน้ำ</div>
 </dd>
-<dt><a href="screen/SparkleArt.html#drawLightning(javafx.scene.canvas.GraphicsContext,double,double,double,double,double)" class="member-name-link">drawLightning(GraphicsContext, double, double, double, double, double)</a> - Static method in class screen.<a href="screen/SparkleArt.html" title="class in screen">SparkleArt</a></dt>
+<dt><a href="screen/art/SparkleArt.html#drawLightning(javafx.scene.canvas.GraphicsContext,double,double,double,double,double)" class="member-name-link">drawLightning(GraphicsContext, double, double, double, double, double)</a> - Static method in class screen.art.<a href="screen/art/SparkleArt.html" title="class in screen.art">SparkleArt</a></dt>
 <dd>
 <div class="block">วาดสายฟ้าซิกแซกรอบกรอบสี่เหลี่ยม (เช่น รอบรูปปลาไหลไฟฟ้า)
  แต่ละเส้นกะพริบไม่พร้อมกัน ส่ง time ที่เปลี่ยนทุกเฟรม = กะพริบ, ส่งค่าคงที่ = ภาพนิ่ง</div>
@@ -785,53 +788,53 @@ loadScripts(document, 'script');</script>
 <div class="block">แสงไฟตอนกลางคืน (วาดทับความมืด)
  ค่าเริ่มต้นคือไม่มีไฟ สิ่งก่อสร้างที่มีไฟให้ override เอง</div>
 </dd>
-<dt><a href="screen/SeaBackground.html#drawObjects(javafx.scene.canvas.GraphicsContext,double,double,boolean)" class="member-name-link">drawObjects(GraphicsContext, double, double, boolean)</a> - Method in class screen.<a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></dt>
+<dt><a href="screen/background/SeaBackground.html#drawObjects(javafx.scene.canvas.GraphicsContext,double,double,boolean)" class="member-name-link">drawObjects(GraphicsContext, double, double, boolean)</a> - Method in class screen.background.<a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></dt>
 <dd>
 <div class="block">วาดต้นมะพร้าวและหินแบบคลาสแม่ แล้วเพิ่มร่มชายหาด (เรียงความลึกแบบเดียวกัน)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#drawObjects(javafx.scene.canvas.GraphicsContext,double,double,boolean)" class="member-name-link">drawObjects(GraphicsContext, double, double, boolean)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawObjects(javafx.scene.canvas.GraphicsContext,double,double,boolean)" class="member-name-link">drawObjects(GraphicsContext, double, double, boolean)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">วาดต้นไม้และหินที่อยู่ "หลัง" หรือ "หน้า" ตัวละคร
  ถ้าโคนต้นไม้อยู่สูงกว่าเท้าตัวละคร ให้วาดก่อน (ตัวละครบังต้นไม้)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#drawRock(javafx.scene.canvas.GraphicsContext,double,double,double)" class="member-name-link">drawRock(GraphicsContext, double, double, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawRock(javafx.scene.canvas.GraphicsContext,double,double,double)" class="member-name-link">drawRock(GraphicsContext, double, double, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/RodAndBobber.html#drawRod(javafx.scene.canvas.GraphicsContext)" class="member-name-link">drawRod(GraphicsContext)</a> - Method in class screen.<a href="screen/RodAndBobber.html" title="class in screen">RodAndBobber</a></dt>
 <dd>
 <div class="block">คันเบ็ดและสายเบ็ด (วาดหลังหรือหน้าตัวละคร แล้วแต่ทิศที่หัน)</div>
 </dd>
-<dt><a href="screen/RiverBackground.html#drawShoreDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawShoreDecorations(GraphicsContext, double)</a> - Method in class screen.<a href="screen/RiverBackground.html" title="class in screen">RiverBackground</a></dt>
+<dt><a href="screen/background/RiverBackground.html#drawShoreDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawShoreDecorations(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/RiverBackground.html" title="class in screen.background">RiverBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SeaBackground.html#drawShoreDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawShoreDecorations(GraphicsContext, double)</a> - Method in class screen.<a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></dt>
+<dt><a href="screen/background/SeaBackground.html#drawShoreDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawShoreDecorations(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#drawShoreDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawShoreDecorations(GraphicsContext, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawShoreDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawShoreDecorations(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">ของริมน้ำ (วาดทับฟองคลื่น)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#drawSky(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawSky(GraphicsContext, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawSky(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawSky(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SparkleArt.html#drawSparkles(javafx.scene.canvas.GraphicsContext,double,double,double,double,double,double,javafx.scene.paint.Color)" class="member-name-link">drawSparkles(GraphicsContext, double, double, double, double, double, double, Color)</a> - Static method in class screen.<a href="screen/SparkleArt.html" title="class in screen">SparkleArt</a></dt>
+<dt><a href="screen/art/SparkleArt.html#drawSparkles(javafx.scene.canvas.GraphicsContext,double,double,double,double,double,double,javafx.scene.paint.Color)" class="member-name-link">drawSparkles(GraphicsContext, double, double, double, double, double, double, Color)</a> - Static method in class screen.art.<a href="screen/art/SparkleArt.html" title="class in screen.art">SparkleArt</a></dt>
 <dd>
 <div class="block">วาดประกายหลายดวงรอบกรอบสี่เหลี่ยม (เช่น รอบรูปปลา)
  ส่ง time ที่เปลี่ยนทุกเฟรม = กะพริบ, ส่งค่าคงที่ = ภาพนิ่ง</div>
 </dd>
-<dt><a href="screen/SparkleArt.html#drawStar(javafx.scene.canvas.GraphicsContext,double,double,double,javafx.scene.paint.Color,double)" class="member-name-link">drawStar(GraphicsContext, double, double, double, Color, double)</a> - Static method in class screen.<a href="screen/SparkleArt.html" title="class in screen">SparkleArt</a></dt>
+<dt><a href="screen/art/SparkleArt.html#drawStar(javafx.scene.canvas.GraphicsContext,double,double,double,javafx.scene.paint.Color,double)" class="member-name-link">drawStar(GraphicsContext, double, double, double, Color, double)</a> - Static method in class screen.art.<a href="screen/art/SparkleArt.html" title="class in screen.art">SparkleArt</a></dt>
 <dd>
 <div class="block">วาดดาว 4 แฉก 1 ดวง</div>
 </dd>
-<dt><a href="screen/RiverBackground.html#drawTree(javafx.scene.canvas.GraphicsContext,double,double,double,double)" class="member-name-link">drawTree(GraphicsContext, double, double, double, double)</a> - Method in class screen.<a href="screen/RiverBackground.html" title="class in screen">RiverBackground</a></dt>
+<dt><a href="screen/background/RiverBackground.html#drawTree(javafx.scene.canvas.GraphicsContext,double,double,double,double)" class="member-name-link">drawTree(GraphicsContext, double, double, double, double)</a> - Method in class screen.background.<a href="screen/background/RiverBackground.html" title="class in screen.background">RiverBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SeaBackground.html#drawTree(javafx.scene.canvas.GraphicsContext,double,double,double,double)" class="member-name-link">drawTree(GraphicsContext, double, double, double, double)</a> - Method in class screen.<a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></dt>
+<dt><a href="screen/background/SeaBackground.html#drawTree(javafx.scene.canvas.GraphicsContext,double,double,double,double)" class="member-name-link">drawTree(GraphicsContext, double, double, double, double)</a> - Method in class screen.background.<a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#drawTree(javafx.scene.canvas.GraphicsContext,double,double,double,double)" class="member-name-link">drawTree(GraphicsContext, double, double, double, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawTree(javafx.scene.canvas.GraphicsContext,double,double,double,double)" class="member-name-link">drawTree(GraphicsContext, double, double, double, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">ต้นไม้ 1 ต้น (โคนต้นอยู่ที่ x, baseY ขนาด s เท่า)</div>
 </dd>
-<dt><a href="screen/RiverBackground.html#drawWaterDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawWaterDecorations(GraphicsContext, double)</a> - Method in class screen.<a href="screen/RiverBackground.html" title="class in screen">RiverBackground</a></dt>
+<dt><a href="screen/background/RiverBackground.html#drawWaterDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawWaterDecorations(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/RiverBackground.html" title="class in screen.background">RiverBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SeaBackground.html#drawWaterDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawWaterDecorations(GraphicsContext, double)</a> - Method in class screen.<a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></dt>
+<dt><a href="screen/background/SeaBackground.html#drawWaterDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawWaterDecorations(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#drawWaterDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawWaterDecorations(GraphicsContext, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#drawWaterDecorations(javafx.scene.canvas.GraphicsContext,double)" class="member-name-link">drawWaterDecorations(GraphicsContext, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">ของที่ลอยอยู่บนน้ำ</div>
 </dd>
@@ -851,7 +854,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/effect/Effect.html#%3Cinit%3E(double,double,double)" class="member-name-link">Effect(double, double, double)</a> - Constructor for class screen.effect.<a href="screen/effect/Effect.html" title="class in screen.effect">Effect</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SparkleArt.html#ELECTRIC_COLOR" class="member-name-link">ELECTRIC_COLOR</a> - Static variable in class screen.<a href="screen/SparkleArt.html" title="class in screen">SparkleArt</a></dt>
+<dt><a href="screen/art/SparkleArt.html#ELECTRIC_COLOR" class="member-name-link">ELECTRIC_COLOR</a> - Static variable in class screen.art.<a href="screen/art/SparkleArt.html" title="class in screen.art">SparkleArt</a></dt>
 <dd>
 <div class="block">สีสายฟ้าของปลาไหลไฟฟ้า (เหลือง และฟ้าขาว สลับกัน)</div>
 </dd>
@@ -859,12 +862,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">จำนวนประกายของปลา Epic</div>
 </dd>
-<dt><a href="model/EpicFish.html" class="type-name-link" title="class in model">EpicFish</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/EpicFish.html" class="type-name-link" title="class in model.catchitem">EpicFish</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">ปลาระดับ Epic: แรงดิ้นขึ้นลงเป็นคลื่น ระหว่าง 20 ถึง 40
  ใช้ฟังก์ชัน sin ทำให้แรงค่อย ๆ เพิ่มแล้วค่อย ๆ ลด</div>
 </dd>
-<dt><a href="model/EpicFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">EpicFish(String, int, double, double)</a> - Constructor for class model.<a href="model/EpicFish.html" title="class in model">EpicFish</a></dt>
+<dt><a href="model/catchitem/EpicFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">EpicFish(String, int, double, double)</a> - Constructor for class model.catchitem.<a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/equipment/Equipment.html" class="type-name-link" title="class in model.equipment">Equipment</a> - Class in <a href="model/equipment/package-summary.html">model.equipment</a></dt>
 <dd>
@@ -890,7 +893,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">หาเหยื่อจากชื่อ (ใช้ตอนโหลดเซฟ)</div>
 </dd>
-<dt><a href="system/CookingSystem.html#findExtraFish(model.Recipe,model.Inventory,model.Fish)" class="member-name-link">findExtraFish(Recipe, Inventory, Fish)</a> - Method in class system.<a href="system/CookingSystem.html" title="class in system">CookingSystem</a></dt>
+<dt><a href="system/CookingSystem.html#findExtraFish(model.Recipe,model.Inventory,model.catchitem.Fish)" class="member-name-link">findExtraFish(Recipe, Inventory, Fish)</a> - Method in class system.<a href="system/CookingSystem.html" title="class in system">CookingSystem</a></dt>
 <dd>
 <div class="block">หาปลา "อะไรก็ได้" ของสูตร: ตัวที่ราคาถูกที่สุด ไม่ซ้ำกับปลาหลัก</div>
 </dd>
@@ -916,7 +919,7 @@ loadScripts(document, 'script');</script>
 <div class="block">จบการตกปลา พร้อมเอฟเฟกต์
  ถ้าตกได้ ตัวละครจะชูปลาโชว์ช่วงรอก่อนเหวี่ยงใหม่ (ปลาหลุด = ไม่ชู)</div>
 </dd>
-<dt><a href="model/Fish.html" class="type-name-link" title="class in model">Fish</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/Fish.html" class="type-name-link" title="class in model.catchitem">Fish</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">คลาสแม่ของปลาทุกชนิด (สืบทอดจาก CatchItem เหมือนขยะและหีบสมบัติ)
 
@@ -924,9 +927,9 @@ loadScripts(document, 'script');</script>
  แต่ "วิธีดิ้น" ต่างกันตามความหายาก จึงให้คลาสลูกเป็นคนกำหนด
  ผ่านเมธอด abstract getTensionRate() และ getEscapeSpeed() ที่ประกาศไว้ใน CatchItem</div>
 </dd>
-<dt><a href="model/Fish.html#%3Cinit%3E(java.lang.String,java.lang.String,int,double,double)" class="member-name-link">Fish(String, String, int, double, double)</a> - Constructor for class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#%3Cinit%3E(java.lang.String,java.lang.String,int,double,double)" class="member-name-link">Fish(String, String, int, double, double)</a> - Constructor for class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/FishArt.html" class="type-name-link" title="class in screen">FishArt</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/art/FishArt.html" class="type-name-link" title="class in screen.art">FishArt</a> - Class in <a href="screen/art/package-summary.html">screen.art</a></dt>
 <dd>
 <div class="block">วาดรูปปลาแต่ละชนิดแบบ Pixel Art ด้วยโค้ด (ไม่ใช้ไฟล์รูป)</div>
 </dd>
@@ -970,7 +973,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="model/equipment/FishingRod.html#%3Cinit%3E()" class="member-name-link">FishingRod()</a> - Constructor for class model.equipment.<a href="model/equipment/FishingRod.html" title="class in model.equipment">FishingRod</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/FishingSystem.html" class="type-name-link" title="class in system">FishingSystem</a> - Class in <a href="system/package-summary.html">system</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">ระบบสุ่มของที่ติดเบ็ด: หีบสมบัติ ขยะ หรือปลา
+ ระดับความหายากของปลาขึ้นกับคุณภาพเหยื่อ ระยะเหวี่ยง เวลากลางคืน จุดฟองน้ำ และบัฟจากอาหาร
+ ไม่ import JavaFX จึงทดสอบด้วย JUnit ได้</div>
+</dd>
 <dt><a href="system/FishingSystem.html#%3Cinit%3E()" class="member-name-link">FishingSystem()</a> - Constructor for class system.<a href="system/FishingSystem.html" title="class in system">FishingSystem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/FishingSystem.html#%3Cinit%3E(java.util.Random)" class="member-name-link">FishingSystem(Random)</a> - Constructor for class system.<a href="system/FishingSystem.html" title="class in system">FishingSystem</a></dt>
@@ -1104,13 +1111,13 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">โอกาสโผล่ตอนนี้: ยังไม่เคยจับ = โอกาสแรกของบอสตัวนี้, เคยจับแล้ว = โอกาสหลัง</div>
 </dd>
-<dt><a href="model/BossFish.html#getAppearHint()" class="member-name-link">getAppearHint()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getAppearHint()" class="member-name-link">getAppearHint()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">คำใบ้ในสมุดสะสม ตอนยังจับไม่ได้</div>
 </dd>
-<dt><a href="model/Kraken.html#getAppearHint()" class="member-name-link">getAppearHint()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getAppearHint()" class="member-name-link">getAppearHint()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getAppearHint()" class="member-name-link">getAppearHint()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getAppearHint()" class="member-name-link">getAppearHint()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/map/GameMap.html#getArrivalX()" class="member-name-link">getArrivalX()</a> - Method in class model.map.<a href="model/map/GameMap.html" title="class in model.map">GameMap</a></dt>
 <dd>
@@ -1122,17 +1129,17 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="model/Player.html#getBaits()" class="member-name-link">getBaits()</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Fish.html#getBasePrice()" class="member-name-link">getBasePrice()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getBasePrice()" class="member-name-link">getBasePrice()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/Recipe.html#getBaseSeconds()" class="member-name-link">getBaseSeconds()</a> - Method in class model.<a href="model/Recipe.html" title="class in model">Recipe</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#getBaseTension()" class="member-name-link">getBaseTension()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getBaseTension()" class="member-name-link">getBaseTension()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">แรงดิ้นปกติ (ความตึงที่เพิ่มต่อวินาทีตอนดึง)</div>
 </dd>
-<dt><a href="model/Kraken.html#getBaseTension()" class="member-name-link">getBaseTension()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getBaseTension()" class="member-name-link">getBaseTension()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getBaseTension()" class="member-name-link">getBaseTension()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getBaseTension()" class="member-name-link">getBaseTension()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/FishCollection.html#getBestWeight(java.lang.String)" class="member-name-link">getBestWeight(String)</a> - Method in class model.<a href="model/FishCollection.html" title="class in model">FishCollection</a></dt>
 <dd>&nbsp;</dd>
@@ -1192,15 +1199,15 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="system/ReelStats.html#getCastBonus()" class="member-name-link">getCastBonus()</a> - Method in class system.<a href="system/ReelStats.html" title="class in system">ReelStats</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ข้อความหัวเรื่องตอนดึงขึ้นมาได้ (คลาสลูก override ได้)</div>
 </dd>
-<dt><a href="model/JunkItem.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getCatchMessage()" class="member-name-link">getCatchMessage()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/FishCollection.html#getCaughtCount(java.lang.String)" class="member-name-link">getCaughtCount(String)</a> - Method in class model.<a href="model/FishCollection.html" title="class in model">FishCollection</a></dt>
 <dd>&nbsp;</dd>
@@ -1244,37 +1251,37 @@ loadScripts(document, 'script');</script>
 <div class="block">ความมืดของฉาก 0.0 (สว่าง) ถึง 0.55 (มืดสุด)
  ค่อย ๆ มืดลงช่วง 17:00-19:00 และค่อย ๆ สว่างช่วง 05:00-07:00</div>
 </dd>
-<dt><a href="model/BossFish.html#getDashDuration()" class="member-name-link">getDashDuration()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getDashDuration()" class="member-name-link">getDashDuration()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">พุ่งหนีครั้งละกี่วินาที</div>
 </dd>
-<dt><a href="model/Kraken.html#getDashDuration()" class="member-name-link">getDashDuration()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getDashDuration()" class="member-name-link">getDashDuration()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getDashDuration()" class="member-name-link">getDashDuration()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getDashDuration()" class="member-name-link">getDashDuration()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#getDashInterval()" class="member-name-link">getDashInterval()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getDashInterval()" class="member-name-link">getDashInterval()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">พุ่งหนีทุก ๆ กี่วินาที</div>
 </dd>
-<dt><a href="model/Kraken.html#getDashInterval()" class="member-name-link">getDashInterval()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getDashInterval()" class="member-name-link">getDashInterval()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getDashInterval()" class="member-name-link">getDashInterval()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getDashInterval()" class="member-name-link">getDashInterval()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#getDashPullSpeed()" class="member-name-link">getDashPullSpeed()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getDashPullSpeed()" class="member-name-link">getDashPullSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">ระหว่างพุ่ง ลากทุ่นกลับออกไปเร็วแค่ไหน (% ต่อวินาที)</div>
 </dd>
-<dt><a href="model/Kraken.html#getDashPullSpeed()" class="member-name-link">getDashPullSpeed()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getDashPullSpeed()" class="member-name-link">getDashPullSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getDashPullSpeed()" class="member-name-link">getDashPullSpeed()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getDashPullSpeed()" class="member-name-link">getDashPullSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#getDashTensionMultiplier()" class="member-name-link">getDashTensionMultiplier()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getDashTensionMultiplier()" class="member-name-link">getDashTensionMultiplier()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">ระหว่างพุ่ง สายตึงเร็วขึ้นกี่เท่า</div>
 </dd>
-<dt><a href="model/Kraken.html#getDashTensionMultiplier()" class="member-name-link">getDashTensionMultiplier()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getDashTensionMultiplier()" class="member-name-link">getDashTensionMultiplier()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getDashTensionMultiplier()" class="member-name-link">getDashTensionMultiplier()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getDashTensionMultiplier()" class="member-name-link">getDashTensionMultiplier()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/GameClock.html#getDay()" class="member-name-link">getDay()</a> - Method in class system.<a href="system/GameClock.html" title="class in system">GameClock</a></dt>
 <dd>&nbsp;</dd>
@@ -1340,7 +1347,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ปลายท่าเรือ (ขอบล่าง)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#getDockEnd()" class="member-name-link">getDockEnd()</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#getDockEnd()" class="member-name-link">getDockEnd()</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/WorldLayout.html#getDockEnd()" class="member-name-link">getDockEnd()</a> - Static method in class system.<a href="system/WorldLayout.html" title="class in system">WorldLayout</a></dt>
 <dd>
@@ -1348,11 +1355,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/map/GameMap.html#getDockLeft()" class="member-name-link">getDockLeft()</a> - Method in class model.map.<a href="model/map/GameMap.html" title="class in model.map">GameMap</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#getDockLeft()" class="member-name-link">getDockLeft()</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#getDockLeft()" class="member-name-link">getDockLeft()</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/map/GameMap.html#getDockRight()" class="member-name-link">getDockRight()</a> - Method in class model.map.<a href="model/map/GameMap.html" title="class in model.map">GameMap</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#getDockRight()" class="member-name-link">getDockRight()</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#getDockRight()" class="member-name-link">getDockRight()</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/WorldLayout.html#getDockRight()" class="member-name-link">getDockRight()</a> - Static method in class system.<a href="system/WorldLayout.html" title="class in system">WorldLayout</a></dt>
 <dd>&nbsp;</dd>
@@ -1374,27 +1381,27 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="model/Player.html#getEquipmentList()" class="member-name-link">getEquipmentList()</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ของว่ายหนี/จมกลับออกไปเร็วแค่ไหน ตอนผู้เล่นปล่อยสาย (% ต่อวินาที)</div>
 </dd>
-<dt><a href="model/CommonFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/CommonFish.html" title="class in model">CommonFish</a></dt>
+<dt><a href="model/catchitem/CommonFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/CommonFish.html" title="class in model.catchitem">CommonFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/EpicFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/EpicFish.html" title="class in model">EpicFish</a></dt>
+<dt><a href="model/catchitem/EpicFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Kraken.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/LegendaryFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/RareFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/RareFish.html" title="class in model">RareFish</a></dt>
+<dt><a href="model/catchitem/RareFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/UncommonFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.<a href="model/UncommonFish.html" title="class in model">UncommonFish</a></dt>
+<dt><a href="model/catchitem/UncommonFish.html#getEscapeSpeed()" class="member-name-link">getEscapeSpeed()</a> - Method in class model.catchitem.<a href="model/catchitem/UncommonFish.html" title="class in model.catchitem">UncommonFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/Recipe.html#getExtraFishCount()" class="member-name-link">getExtraFishCount()</a> - Method in class model.<a href="model/Recipe.html" title="class in model">Recipe</a></dt>
 <dd>&nbsp;</dd>
@@ -1402,7 +1409,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ตำแหน่งเท้า (ใช้ตรวจการชนและเรียงลำดับการวาด)</div>
 </dd>
-<dt><a href="model/BossFish.html#getFirstChance()" class="member-name-link">getFirstChance()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getFirstChance()" class="member-name-link">getFirstChance()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">โอกาสที่เงาจะโผล่ในคืนที่เข้าเงื่อนไข ตอนยังไม่เคยจับบอสตัวนี้ (ค่าเริ่มต้น 40%)</div>
 </dd>
@@ -1492,11 +1499,11 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="system/ReelStats.html#getMaxTension()" class="member-name-link">getMaxTension()</a> - Method in class system.<a href="system/ReelStats.html" title="class in system">ReelStats</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Fish.html#getMaxWeight()" class="member-name-link">getMaxWeight()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getMaxWeight()" class="member-name-link">getMaxWeight()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/FishCollection.html#getMilestonesClaimed()" class="member-name-link">getMilestonesClaimed()</a> - Method in class model.<a href="model/FishCollection.html" title="class in model">FishCollection</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Fish.html#getMinWeight()" class="member-name-link">getMinWeight()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getMinWeight()" class="member-name-link">getMinWeight()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="exception/MissingIngredientException.html#getMissingText()" class="member-name-link">getMissingText()</a> - Method in exception class exception.<a href="exception/MissingIngredientException.html" title="class in exception">MissingIngredientException</a></dt>
 <dd>&nbsp;</dd>
@@ -1510,7 +1517,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="model/Bait.html#getName()" class="member-name-link">getName()</a> - Method in class model.<a href="model/Bait.html" title="class in model">Bait</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getName()" class="member-name-link">getName()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getName()" class="member-name-link">getName()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/equipment/Equipment.html#getName()" class="member-name-link">getName()</a> - Method in class model.equipment.<a href="model/equipment/Equipment.html" title="class in model.equipment">Equipment</a></dt>
 <dd>&nbsp;</dd>
@@ -1584,9 +1591,9 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="world/ShopBuilding.html#getPromptText()" class="member-name-link">getPromptText()</a> - Method in class world.<a href="world/ShopBuilding.html" title="class in world">ShopBuilding</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#getPullBackSpeed(double)" class="member-name-link">getPullBackSpeed(double)</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getPullBackSpeed(double)" class="member-name-link">getPullBackSpeed(double)</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getPullBackSpeed(double)" class="member-name-link">getPullBackSpeed(double)</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getPullBackSpeed(double)" class="member-name-link">getPullBackSpeed(double)</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ความเร็วที่ของลากทุ่นกลับออกไป แม้ผู้เล่นกำลังดึงอยู่ (% ต่อวินาที)
  ค่าเริ่มต้น 0 = ไม่ลาก (ปลาปกติ ขยะ หีบ) — ปลาบอสจะ override ให้พุ่งหนีเป็นช่วง ๆ</div>
@@ -1613,42 +1620,42 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/buff/LuckBuff.html#getRareMultiplier()" class="member-name-link">getRareMultiplier()</a> - Method in class model.buff.<a href="model/buff/LuckBuff.html" title="class in model.buff">LuckBuff</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ประเภท/ระดับ เช่น "Rare", "Junk", "Treasure" (ใช้เลือกสีและจำนวนประกาย)</div>
 </dd>
-<dt><a href="model/Fish.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getRarity()" class="member-name-link">getRarity()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/ReelStats.html#getRecoveryRate()" class="member-name-link">getRecoveryRate()</a> - Method in class system.<a href="system/ReelStats.html" title="class in system">ReelStats</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/Player.html#getReel()" class="member-name-link">getReel()</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ต้านแรงรอกแค่ไหน
  1.0 = ดึงได้เต็มความเร็วรอก, มากกว่า 1.0 = เบา ดึงง่ายกว่าปกติ</div>
 </dd>
-<dt><a href="model/CommonFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/CommonFish.html" title="class in model">CommonFish</a></dt>
+<dt><a href="model/catchitem/CommonFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/CommonFish.html" title="class in model.catchitem">CommonFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/EpicFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/EpicFish.html" title="class in model">EpicFish</a></dt>
+<dt><a href="model/catchitem/EpicFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Kraken.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/LegendaryFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/RareFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/RareFish.html" title="class in model">RareFish</a></dt>
+<dt><a href="model/catchitem/RareFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/UncommonFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.<a href="model/UncommonFish.html" title="class in model">UncommonFish</a></dt>
+<dt><a href="model/catchitem/UncommonFish.html#getReelFactor()" class="member-name-link">getReelFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/UncommonFish.html" title="class in model.catchitem">UncommonFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/ReelStats.html#getReelSpeed()" class="member-name-link">getReelSpeed()</a> - Method in class system.<a href="system/ReelStats.html" title="class in system">ReelStats</a></dt>
 <dd>&nbsp;</dd>
@@ -1659,7 +1666,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/buff/Buff.html#getRemainingSeconds()" class="member-name-link">getRemainingSeconds()</a> - Method in class model.buff.<a href="model/buff/Buff.html" title="class in model.buff">Buff</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#getRepeatChance()" class="member-name-link">getRepeatChance()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getRepeatChance()" class="member-name-link">getRepeatChance()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">โอกาสที่เงาจะโผล่ หลังจากเคยจับบอสตัวนี้ได้แล้ว (ค่าเริ่มต้น 10%)</div>
 </dd>
@@ -1677,29 +1684,29 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ผลรวม 2 ด้าน (เรียกหลังย่างเสร็จ)</div>
 </dd>
-<dt><a href="model/BossFish.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">บอสไม่มีราคาขาย จึงบอกว่าได้ถ้วยรางวัลแทน</div>
 </dd>
-<dt><a href="model/CatchItem.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">รายละเอียดที่แสดงในกรอบผล เช่น น้ำหนักและราคา (คลาสลูกกำหนดเอง)</div>
 </dd>
-<dt><a href="model/Fish.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>
 <div class="block">รายละเอียดในกรอบผลตอนตกได้: ระดับ น้ำหนัก ราคา</div>
 </dd>
-<dt><a href="model/JunkItem.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getResultText()" class="member-name-link">getResultText()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="model/catchitem/TreasureChest.html#getRewardAmount()" class="member-name-link">getRewardAmount()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/quest/Quest.html#getRewardAmount()" class="member-name-link">getRewardAmount()</a> - Method in class model.quest.<a href="model/quest/Quest.html" title="class in model.quest">Quest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getRewardAmount()" class="member-name-link">getRewardAmount()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getRewardBaitName()" class="member-name-link">getRewardBaitName()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/quest/Quest.html#getRewardBaitName()" class="member-name-link">getRewardBaitName()</a> - Method in class model.quest.<a href="model/quest/Quest.html" title="class in model.quest">Quest</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getRewardBaitName()" class="member-name-link">getRewardBaitName()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/quest/Quest.html#getRewardText()" class="member-name-link">getRewardText()</a> - Method in class model.quest.<a href="model/quest/Quest.html" title="class in model.quest">Quest</a></dt>
 <dd>
@@ -1711,27 +1718,27 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">สุ่มไปแล้วกี่ครั้ง (ใช้ตอนทดสอบ)</div>
 </dd>
-<dt><a href="model/CatchItem.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ตอนติดเบ็ด จะพุ่งหนีออกไปไกลขึ้นกี่ % (ของที่ไม่มีชีวิต = 0)</div>
 </dd>
-<dt><a href="model/CommonFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/CommonFish.html" title="class in model">CommonFish</a></dt>
+<dt><a href="model/catchitem/CommonFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/CommonFish.html" title="class in model.catchitem">CommonFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/EpicFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/EpicFish.html" title="class in model">EpicFish</a></dt>
+<dt><a href="model/catchitem/EpicFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Kraken.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/LegendaryFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/RareFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/RareFish.html" title="class in model">RareFish</a></dt>
+<dt><a href="model/catchitem/RareFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/UncommonFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.<a href="model/UncommonFish.html" title="class in model">UncommonFish</a></dt>
+<dt><a href="model/catchitem/UncommonFish.html#getRunDistance()" class="member-name-link">getRunDistance()</a> - Method in class model.catchitem.<a href="model/catchitem/UncommonFish.html" title="class in model.catchitem">UncommonFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/buff/Buff.html#getSaveCode()" class="member-name-link">getSaveCode()</a> - Method in class model.buff.<a href="model/buff/Buff.html" title="class in model.buff">Buff</a></dt>
 <dd>
@@ -1757,13 +1764,13 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="interfaces/Sellable.html#getSellPrice()" class="member-name-link">getSellPrice()</a> - Method in interface interfaces.<a href="interfaces/Sellable.html" title="interface in interfaces">Sellable</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Fish.html#getSellPrice()" class="member-name-link">getSellPrice()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getSellPrice()" class="member-name-link">getSellPrice()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>
 <div class="block">ราคาขาย: ตัวเบาสุดได้ 70% ของราคาพื้นฐาน ตัวหนักสุดได้ 130%</div>
 </dd>
-<dt><a href="model/JunkItem.html#getSellPrice()" class="member-name-link">getSellPrice()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getSellPrice()" class="member-name-link">getSellPrice()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getSellPrice()" class="member-name-link">getSellPrice()</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getSellPrice()" class="member-name-link">getSellPrice()</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>
 <div class="block">หีบเปิดทันที ไม่ได้เอาไปขาย</div>
 </dd>
@@ -1842,25 +1849,25 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ความตึงเป็นเปอร์เซ็นต์ของค่าสูงสุด (ใช้กับแถบบนหน้าจอ)</div>
 </dd>
-<dt><a href="model/BossFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ความตึงของสายที่เพิ่มขึ้นต่อวินาที ขณะผู้เล่นกำลังดึง</div>
 </dd>
-<dt><a href="model/CommonFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/CommonFish.html" title="class in model">CommonFish</a></dt>
+<dt><a href="model/catchitem/CommonFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/CommonFish.html" title="class in model.catchitem">CommonFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/EpicFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/EpicFish.html" title="class in model">EpicFish</a></dt>
+<dt><a href="model/catchitem/EpicFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/LegendaryFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/RareFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/RareFish.html" title="class in model">RareFish</a></dt>
+<dt><a href="model/catchitem/RareFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/UncommonFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.<a href="model/UncommonFish.html" title="class in model">UncommonFish</a></dt>
+<dt><a href="model/catchitem/UncommonFish.html#getTensionRate(double)" class="member-name-link">getTensionRate(double)</a> - Method in class model.catchitem.<a href="model/catchitem/UncommonFish.html" title="class in model.catchitem">UncommonFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/buff/Buff.html#getTimeText()" class="member-name-link">getTimeText()</a> - Method in class model.buff.<a href="model/buff/Buff.html" title="class in model.buff">Buff</a></dt>
 <dd>
@@ -1937,36 +1944,36 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">เวลารอปลากินเบ็ดตามสภาพอากาศ: ฝน ×0.6, พายุ ×0.5 (หมอก/แจ่มใส = ปกติ)</div>
 </dd>
-<dt><a href="screen/SeaBackground.html#getWaterColor(int)" class="member-name-link">getWaterColor(int)</a> - Method in class screen.<a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></dt>
+<dt><a href="screen/background/SeaBackground.html#getWaterColor(int)" class="member-name-link">getWaterColor(int)</a> - Method in class screen.background.<a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#getWaterColor(int)" class="member-name-link">getWaterColor(int)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#getWaterColor(int)" class="member-name-link">getWaterColor(int)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">สีน้ำแต่ละชั้น จากตื้นไปลึก (ค่าเริ่มต้นเป็นสีแม่น้ำ แผนที่อื่น override ได้)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#getWaterColorAt(double)" class="member-name-link">getWaterColorAt(double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#getWaterColorAt(double)" class="member-name-link">getWaterColorAt(double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">สีน้ำที่ความลึกนี้ (ตรงกับแถบสีใน drawWater)</div>
 </dd>
 <dt><a href="model/map/GameMap.html#getWaterY()" class="member-name-link">getWaterY()</a> - Method in class model.map.<a href="model/map/GameMap.html" title="class in model.map">GameMap</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#getWaterY()" class="member-name-link">getWaterY()</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#getWaterY()" class="member-name-link">getWaterY()</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/FishingWorld.html#getWeatherType()" class="member-name-link">getWeatherType()</a> - Method in class screen.<a href="screen/FishingWorld.html" title="class in screen">FishingWorld</a></dt>
 <dd>
 <div class="block">สภาพอากาศตอนนี้ Weather.CLEAR / RAIN / STORM / FOG</div>
 </dd>
-<dt><a href="model/Fish.html#getWeight()" class="member-name-link">getWeight()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getWeight()" class="member-name-link">getWeight()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/CatchItem.html#getWeightFactor()" class="member-name-link">getWeightFactor()</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#getWeightFactor()" class="member-name-link">getWeightFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ตัวคูณแรงดึงตามน้ำหนัก (ค่าเริ่มต้น 1.0; Fish override ให้ตัวหนักดิ้นแรงขึ้น)</div>
 </dd>
-<dt><a href="model/Fish.html#getWeightFactor()" class="member-name-link">getWeightFactor()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getWeightFactor()" class="member-name-link">getWeightFactor()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>
 <div class="block">ปลาตัวหนักดิ้นแรงกว่า
  ตัวเบาสุดของชนิดนั้น = 1.0, ตัวหนักสุด = 1.2</div>
 </dd>
-<dt><a href="model/Fish.html#getWeightRatio()" class="member-name-link">getWeightRatio()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#getWeightRatio()" class="member-name-link">getWeightRatio()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>
 <div class="block">น้ำหนักเทียบกับปลาชนิดเดียวกัน
  ตัวเบาสุด = 0.0, ตัวหนักสุด = 1.0</div>
@@ -2016,9 +2023,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ตัดสินผลของ 1 ด้าน จากเวลาที่ย่าง (ช่วงยังไม่เลื่อน)</div>
 </dd>
-<dt><a href="screen/FishArt.html#GRID_H" class="member-name-link">GRID_H</a> - Static variable in class screen.<a href="screen/FishArt.html" title="class in screen">FishArt</a></dt>
+<dt><a href="screen/art/FishArt.html#GRID_H" class="member-name-link">GRID_H</a> - Static variable in class screen.art.<a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/FishArt.html#GRID_W" class="member-name-link">GRID_W</a> - Static variable in class screen.<a href="screen/FishArt.html" title="class in screen">FishArt</a></dt>
+<dt><a href="screen/art/FishArt.html#GRID_W" class="member-name-link">GRID_W</a> - Static variable in class screen.art.<a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/GrillingMinigame.html" class="type-name-link" title="class in screen">GrillingMinigame</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
 <dd>
@@ -2078,7 +2085,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="system/CookingSystem.html#hasExtraFish(model.Recipe,model.Player)" class="member-name-link">hasExtraFish(Recipe, Player)</a> - Method in class system.<a href="system/CookingSystem.html" title="class in system">CookingSystem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/ItemArt.html#hasIcon(java.lang.String)" class="member-name-link">hasIcon(String)</a> - Static method in class screen.<a href="screen/ItemArt.html" title="class in screen">ItemArt</a></dt>
+<dt><a href="screen/art/ItemArt.html#hasIcon(java.lang.String)" class="member-name-link">hasIcon(String)</a> - Static method in class screen.art.<a href="screen/art/ItemArt.html" title="class in screen.art">ItemArt</a></dt>
 <dd>
 <div class="block">มีรูปไอคอนของชื่อนี้ไหม (ใช้แยกว่าของที่ชูเป็นของแปลก ไม่ใช่ปลา)</div>
 </dd>
@@ -2103,7 +2110,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ทะเลมีพายุ (Kraken โผล่ตอนกลางคืนที่มีพายุ)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#height" class="member-name-link">height</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#height" class="member-name-link">height</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/Seasoning.html#HERBS" class="member-name-link">HERBS</a> - Static variable in class model.<a href="model/Seasoning.html" title="class in model">Seasoning</a></dt>
 <dd>&nbsp;</dd>
@@ -2173,7 +2180,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/Inventory.html#%3Cinit%3E()" class="member-name-link">Inventory()</a> - Constructor for class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/InventoryPanel.html" class="type-name-link" title="class in screen">InventoryPanel</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/InventoryPanel.html" class="type-name-link" title="class in screen.panel">InventoryPanel</a> - Class in <a href="screen/panel/package-summary.html">screen.panel</a></dt>
 <dd>
 <div class="block">หน้ากระเป๋าของผู้เล่น
  แสดงอุปกรณ์ เหยื่อ ของแปลก ถ้วยบอส และปลาที่จับได้ พร้อมรูป
@@ -2181,7 +2188,7 @@ loadScripts(document, 'script');</script>
  หัวข้อด้านบนกับปุ่ม CLOSE อยู่กับที่ ส่วนเนื้อหาทั้งหมดอยู่ใน ScrollPane เดียว
  (เนื้อหายาวแค่ไหนก็เลื่อนดูได้ ไม่ถูกบีบจนมองไม่เห็น)</div>
 </dd>
-<dt><a href="screen/InventoryPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable,java.util.function.Consumer,java.util.function.Consumer)" class="member-name-link">InventoryPanel(Player, Runnable, Consumer&lt;Fish&gt;, Consumer&lt;Food&gt;)</a> - Constructor for class screen.<a href="screen/InventoryPanel.html" title="class in screen">InventoryPanel</a></dt>
+<dt><a href="screen/panel/InventoryPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable,java.util.function.Consumer,java.util.function.Consumer)" class="member-name-link">InventoryPanel(Player, Runnable, Consumer&lt;Fish&gt;, Consumer&lt;Food&gt;)</a> - Constructor for class screen.panel.<a href="screen/panel/InventoryPanel.html" title="class in screen.panel">InventoryPanel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/buff/Buff.html#isActive()" class="member-name-link">isActive()</a> - Method in class model.buff.<a href="model/buff/Buff.html" title="class in model.buff">Buff</a></dt>
 <dd>
@@ -2217,7 +2224,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ตำแหน่งนี้อยู่ในน้ำลึกไหม บนแผนที่แม่น้ำ (แผนที่อื่นใช้ GameMap.isDeepWater)</div>
 </dd>
-<dt><a href="screen/SparkleArt.html#isElectric(java.lang.String)" class="member-name-link">isElectric(String)</a> - Static method in class screen.<a href="screen/SparkleArt.html" title="class in screen">SparkleArt</a></dt>
+<dt><a href="screen/art/SparkleArt.html#isElectric(java.lang.String)" class="member-name-link">isElectric(String)</a> - Static method in class screen.art.<a href="screen/art/SparkleArt.html" title="class in screen.art">SparkleArt</a></dt>
 <dd>
 <div class="block">ปลาชนิดนี้มีประกายไฟฟ้าไหม</div>
 </dd>
@@ -2275,7 +2282,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ต้องยืนอยู่หน้าประตู</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#isNearTree(double,double,double)" class="member-name-link">isNearTree(double, double, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#isNearTree(double,double,double)" class="member-name-link">isNearTree(double, double, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">มีต้นไม้อยู่ใกล้ตำแหน่งนี้ในระยะ distance แล้วหรือยัง</div>
 </dd>
@@ -2310,33 +2317,33 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ซื้อตั๋วเรือไปทะเลแล้วหรือยัง</div>
 </dd>
-<dt><a href="model/JunkItem.html#isSeaweed()" class="member-name-link">isSeaweed()</a> - Method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#isSeaweed()" class="member-name-link">isSeaweed()</a> - Method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>
 <div class="block">สาหร่ายเก็บไว้ทำอาหาร (Seaweed Snack) ร้านจึงไม่รับซื้อ</div>
 </dd>
-<dt><a href="model/Fish.html#isShiny()" class="member-name-link">isShiny()</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#isShiny()" class="member-name-link">isShiny()</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>
 <div class="block">ปลาตัวนี้เป็นตัวเรืองแสงหรือไม่</div>
 </dd>
 <dt><a href="system/Weather.html#isStorm()" class="member-name-link">isStorm()</a> - Method in class system.<a href="system/Weather.html" title="class in system">Weather</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">กำลังพุ่งหนีอยู่ไหม
  ทุก ๆ getDashInterval() วินาที จะพุ่งในช่วงท้ายของรอบ นาน getDashDuration() วินาที
  เช่น รอบละ 6 วิ พุ่ง 1.5 วิ → พุ่งช่วง 4.5–6, 10.5–12, 16.5–18 ...</div>
 </dd>
-<dt><a href="model/CatchItem.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.<a href="model/CatchItem.html" title="class in model">CatchItem</a></dt>
+<dt><a href="model/catchitem/CatchItem.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.catchitem.<a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></dt>
 <dd>
 <div class="block">ตอนนี้กำลังกระชากแรงอยู่หรือไม่ (ค่าเริ่มต้น: ไม่กระชาก)</div>
 </dd>
-<dt><a href="model/EpicFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.<a href="model/EpicFish.html" title="class in model">EpicFish</a></dt>
+<dt><a href="model/catchitem/EpicFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.catchitem.<a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></dt>
 <dd>
 <div class="block">ช่วงที่คลื่นแรงใกล้จุดสูงสุด</div>
 </dd>
-<dt><a href="model/LegendaryFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.<a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.catchitem.<a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/RareFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.<a href="model/RareFish.html" title="class in model">RareFish</a></dt>
+<dt><a href="model/catchitem/RareFish.html#isStruggling(double)" class="member-name-link">isStruggling(double)</a> - Method in class model.catchitem.<a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></dt>
 <dd>
 <div class="block">ช่วงท้ายของทุก ๆ 3 วินาที คือช่วงที่ปลากระชาก</div>
 </dd>
@@ -2348,7 +2355,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">จับบอสตัวนี้ได้แล้วหรือยัง</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#isVisible(double,double,double)" class="member-name-link">isVisible(double, double, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#isVisible(double,double,double)" class="member-name-link">isVisible(double, double, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">จุดนี้อยู่ในจอไหม (เผื่อขอบไว้ margin พิกเซล สำหรับของที่ใหญ่กว่าจุด)</div>
 </dd>
@@ -2357,7 +2364,7 @@ loadScripts(document, 'script');</script>
 <div class="block">ผู้เล่นยืนอยู่ในวงกลมรัศมีนี้รอบสิ่งก่อสร้างไหม
  ใช้ร่วมกันในคลาสลูกที่เช็กระยะกด E เป็นวงกลม (ต่างกันแค่รัศมี)</div>
 </dd>
-<dt><a href="screen/ItemArt.html" class="type-name-link" title="class in screen">ItemArt</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/art/ItemArt.html" class="type-name-link" title="class in screen.art">ItemArt</a> - Class in <a href="screen/art/package-summary.html">screen.art</a></dt>
 <dd>
 <div class="block">รูปไอคอนเหยื่อ อุปกรณ์ ของแปลกที่ตกได้ (ขยะ หีบสมบัติ) อาหาร และเครื่องปรุง แบบ Pixel Art ขนาด 16 x 16 ช่อง
 
@@ -2379,7 +2386,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/buff/JunkGuardBuff.html#%3Cinit%3E(double)" class="member-name-link">JunkGuardBuff(double)</a> - Constructor for class model.buff.<a href="model/buff/JunkGuardBuff.html" title="class in model.buff">JunkGuardBuff</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html" class="type-name-link" title="class in model">JunkItem</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/JunkItem.html" class="type-name-link" title="class in model.catchitem">JunkItem</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">ขยะที่ดึงขึ้นมาจากน้ำ: รองเท้าบู๊ต กระป๋อง สาหร่าย
 
@@ -2387,7 +2394,7 @@ loadScripts(document, 'script');</script>
  - ขายได้นิดหน่อย (1-3 coins) ยกเว้นสาหร่ายที่เก็บไว้ทำอาหารทีหลัง
  - ไม่ถูกบันทึกลงสมุดสะสมปลา</div>
 </dd>
-<dt><a href="model/JunkItem.html#%3Cinit%3E(java.lang.String)" class="member-name-link">JunkItem(String)</a> - Constructor for class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#%3Cinit%3E(java.lang.String)" class="member-name-link">JunkItem(String)</a> - Constructor for class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/quest/JunkQuest.html" class="type-name-link" title="class in model.quest">JunkQuest</a> - Class in <a href="model/quest/package-summary.html">model.quest</a></dt>
 <dd>
@@ -2398,7 +2405,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:K">K</h2>
 <dl class="index">
-<dt><a href="model/Kraken.html" class="type-name-link" title="class in model">Kraken</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/Kraken.html" class="type-name-link" title="class in model.catchitem">Kraken</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">บอสทะเล: Kraken ปลาหมึกยักษ์จากทะเลลึก
 
@@ -2407,7 +2414,7 @@ loadScripts(document, 'script');</script>
  - ตัวหนักมาก ดึงช้า และตอนพุ่งหนีสายตึงเร็ว
    (จำลองด้วย ReelingSystem: ต้องมีรอกและสายอย่างน้อย Lv4 ทั้งคู่ ยากกว่า Old Whiskers 1 ขั้น)</div>
 </dd>
-<dt><a href="model/Kraken.html#%3Cinit%3E()" class="member-name-link">Kraken()</a> - Constructor for class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#%3Cinit%3E()" class="member-name-link">Kraken()</a> - Constructor for class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/effect/KrakenShadow.html" class="type-name-link" title="class in screen.effect">KrakenShadow</a> - Class in <a href="screen/effect/package-summary.html">screen.effect</a></dt>
 <dd>
@@ -2435,12 +2442,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">จำนวนประกายของปลา Legendary</div>
 </dd>
-<dt><a href="model/LegendaryFish.html" class="type-name-link" title="class in model">LegendaryFish</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html" class="type-name-link" title="class in model.catchitem">LegendaryFish</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">ปลาในตำนาน: กระชากแบบสุ่ม เดาจังหวะไม่ได้
  ทุก ๆ 1 วินาที มีโอกาส 20% ที่ปลาจะกระชากแรงขึ้น 1.8 เท่า นาน 1 วินาที</div>
 </dd>
-<dt><a href="model/LegendaryFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">LegendaryFish(String, int, double, double)</a> - Constructor for class model.<a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></dt>
+<dt><a href="model/catchitem/LegendaryFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">LegendaryFish(String, int, double, double)</a> - Constructor for class model.catchitem.<a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/effect/Effect.html#lifetime" class="member-name-link">lifetime</a> - Variable in class screen.effect.<a href="screen/effect/Effect.html" title="class in screen.effect">Effect</a></dt>
 <dd>&nbsp;</dd>
@@ -2467,32 +2474,36 @@ loadScripts(document, 'script');</script>
 <dt><a href="Main.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class <a href="Main.html" title="class in Unnamed Package">Main</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="Main.html" class="type-name-link" title="class in Unnamed Package">Main</a> - Class in <a href="package-summary.html">Unnamed Package</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">จุดเริ่มต้นของเกม (JavaFX Application)
+ สร้างหน้าต่างหลัก แสดงเมนู NEW GAME / CONTINUE GAME / DEMO MODE
+ แล้วสลับไปหน้าจอเกม (GameScreen) ตามปุ่มที่ผู้เล่นเลือก</div>
+</dd>
 <dt><a href="Main.html#%3Cinit%3E()" class="member-name-link">Main()</a> - Constructor for class <a href="Main.html" title="class in Unnamed Package">Main</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#map" class="member-name-link">map</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#map" class="member-name-link">map</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/quest/CatchRarityQuest.html#matches(model.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/CatchRarityQuest.html" title="class in model.quest">CatchRarityQuest</a></dt>
+<dt><a href="model/quest/CatchRarityQuest.html#matches(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/CatchRarityQuest.html" title="class in model.quest">CatchRarityQuest</a></dt>
 <dd>
 <div class="block">นับเฉพาะปลาที่ระดับความหายากไม่ต่ำกว่า minRarity</div>
 </dd>
-<dt><a href="model/quest/CatchSpeciesQuest.html#matches(model.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/CatchSpeciesQuest.html" title="class in model.quest">CatchSpeciesQuest</a></dt>
+<dt><a href="model/quest/CatchSpeciesQuest.html#matches(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/CatchSpeciesQuest.html" title="class in model.quest">CatchSpeciesQuest</a></dt>
 <dd>
 <div class="block">นับเฉพาะปลา (instanceof Fish) ที่ชื่อตรงกัน</div>
 </dd>
-<dt><a href="model/quest/DeepWaterQuest.html#matches(model.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/DeepWaterQuest.html" title="class in model.quest">DeepWaterQuest</a></dt>
+<dt><a href="model/quest/DeepWaterQuest.html#matches(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/DeepWaterQuest.html" title="class in model.quest">DeepWaterQuest</a></dt>
 <dd>
 <div class="block">นับเฉพาะปลาที่ทุ่นอยู่ในน้ำลึก</div>
 </dd>
-<dt><a href="model/quest/JunkQuest.html#matches(model.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/JunkQuest.html" title="class in model.quest">JunkQuest</a></dt>
+<dt><a href="model/quest/JunkQuest.html#matches(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/JunkQuest.html" title="class in model.quest">JunkQuest</a></dt>
 <dd>
 <div class="block">นับเฉพาะขยะ (instanceof JunkItem) ปลาและหีบสมบัติไม่นับ</div>
 </dd>
-<dt><a href="model/quest/NightCatchQuest.html#matches(model.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/NightCatchQuest.html" title="class in model.quest">NightCatchQuest</a></dt>
+<dt><a href="model/quest/NightCatchQuest.html#matches(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/NightCatchQuest.html" title="class in model.quest">NightCatchQuest</a></dt>
 <dd>
 <div class="block">นับเฉพาะปลาที่จับได้ตอนกลางคืน</div>
 </dd>
-<dt><a href="model/quest/Quest.html#matches(model.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/Quest.html" title="class in model.quest">Quest</a></dt>
+<dt><a href="model/quest/Quest.html#matches(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">matches(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/Quest.html" title="class in model.quest">Quest</a></dt>
 <dd>
 <div class="block">ของที่ตกได้ชิ้นนี้นับให้เควสนี้ไหม</div>
 </dd>
@@ -2511,7 +2522,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/MenuBackground.html#%3Cinit%3E()" class="member-name-link">MenuBackground()</a> - Constructor for class screen.<a href="screen/MenuBackground.html" title="class in screen">MenuBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/MessageDialog.html" class="type-name-link" title="class in screen">MessageDialog</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/MessageDialog.html" class="type-name-link" title="class in screen.panel">MessageDialog</a> - Class in <a href="screen/panel/package-summary.html">screen.panel</a></dt>
 <dd>
 <div class="block">กล่องข้อความแบบเดียวกับธีมเกม (ใช้แทน Alert สีขาวของ JavaFX)
 
@@ -2521,11 +2532,11 @@ loadScripts(document, 'script');</script>
  - แจ้งเตือน: มีปุ่มตกลงอย่างเดียว (ส่ง cancelText เป็น null)
  - เลือก 2 ทาง: มี 2 ปุ่มตัวเลือก + ปุ่มยกเลิก (เช่น กองไฟ REST / COOK / CANCEL)</div>
 </dd>
-<dt><a href="screen/MessageDialog.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.Runnable,java.lang.String,java.lang.Runnable,java.lang.String)" class="member-name-link">MessageDialog(String, String, String, Runnable, String, Runnable, String)</a> - Constructor for class screen.<a href="screen/MessageDialog.html" title="class in screen">MessageDialog</a></dt>
+<dt><a href="screen/panel/MessageDialog.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.Runnable,java.lang.String,java.lang.Runnable,java.lang.String)" class="member-name-link">MessageDialog(String, String, String, Runnable, String, Runnable, String)</a> - Constructor for class screen.panel.<a href="screen/panel/MessageDialog.html" title="class in screen.panel">MessageDialog</a></dt>
 <dd>
 <div class="block">กล่องเลือก 2 ทาง + ปุ่มยกเลิก</div>
 </dd>
-<dt><a href="screen/MessageDialog.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.Runnable)" class="member-name-link">MessageDialog(String, String, String, String, Runnable)</a> - Constructor for class screen.<a href="screen/MessageDialog.html" title="class in screen">MessageDialog</a></dt>
+<dt><a href="screen/panel/MessageDialog.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.Runnable)" class="member-name-link">MessageDialog(String, String, String, String, Runnable)</a> - Constructor for class screen.panel.<a href="screen/panel/MessageDialog.html" title="class in screen.panel">MessageDialog</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="exception/MissingIngredientException.html" class="type-name-link" title="class in exception">MissingIngredientException</a> - Exception Class in <a href="exception/package-summary.html">exception</a></dt>
 <dd>
@@ -2537,13 +2548,15 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="model/buff/package-summary.html">model.buff</a> - package model.buff</dt>
 <dd>&nbsp;</dd>
+<dt><a href="model/catchitem/package-summary.html">model.catchitem</a> - package model.catchitem</dt>
+<dd>&nbsp;</dd>
 <dt><a href="model/equipment/package-summary.html">model.equipment</a> - package model.equipment</dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/map/package-summary.html">model.map</a> - package model.map</dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/quest/package-summary.html">model.quest</a> - package model.quest</dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/BossFish.html#MYTHIC" class="member-name-link">MYTHIC</a> - Static variable in class model.<a href="model/BossFish.html" title="class in model">BossFish</a></dt>
+<dt><a href="model/catchitem/BossFish.html#MYTHIC" class="member-name-link">MYTHIC</a> - Static variable in class model.catchitem.<a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></dt>
 <dd>
 <div class="block">ระดับความหายากของบอส (สูงกว่า Legendary)</div>
 </dd>
@@ -2554,11 +2567,11 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
-<dt><a href="model/Kraken.html#NAME" class="member-name-link">NAME</a> - Static variable in class model.<a href="model/Kraken.html" title="class in model">Kraken</a></dt>
+<dt><a href="model/catchitem/Kraken.html#NAME" class="member-name-link">NAME</a> - Static variable in class model.catchitem.<a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html#NAME" class="member-name-link">NAME</a> - Static variable in class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#NAME" class="member-name-link">NAME</a> - Static variable in class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/TreasureChest.html#NAME" class="member-name-link">NAME</a> - Static variable in class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#NAME" class="member-name-link">NAME</a> - Static variable in class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/quest/NightCatchQuest.html" class="type-name-link" title="class in model.quest">NightCatchQuest</a> - Class in <a href="model/quest/package-summary.html">model.quest</a></dt>
 <dd>
@@ -2586,9 +2599,9 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:O">O</h2>
 <dl class="index">
-<dt><a href="model/JunkItem.html#OLD_BOOT" class="member-name-link">OLD_BOOT</a> - Static variable in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#OLD_BOOT" class="member-name-link">OLD_BOOT</a> - Static variable in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/OldWhiskers.html" class="type-name-link" title="class in model">OldWhiskers</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html" class="type-name-link" title="class in model.catchitem">OldWhiskers</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">บอสแม่น้ำ: Old Whiskers ราชาปลาดุกยักษ์อายุร้อยปี หนวดยาว แผลเป็นเต็มตัว
 
@@ -2597,13 +2610,13 @@ loadScripts(document, 'script');</script>
  - ตัวหนักมาก ดึงช้า → ต้องอัปเกรดรอก สาย และคันเบ็ดก่อนถึงจะสู้ไหว
    (จำลองด้วย ReelingSystem: อุปกรณ์ Lv1–2 จับไม่ได้, Lv3 ต้องเล่นเก่ง, Lv4 ขึ้นไปจับได้)</div>
 </dd>
-<dt><a href="model/OldWhiskers.html#%3Cinit%3E()" class="member-name-link">OldWhiskers()</a> - Constructor for class model.<a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></dt>
+<dt><a href="model/catchitem/OldWhiskers.html#%3Cinit%3E()" class="member-name-link">OldWhiskers()</a> - Constructor for class model.catchitem.<a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/quest/Quest.html#onCatch(model.CatchItem,boolean,boolean)" class="member-name-link">onCatch(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/Quest.html" title="class in model.quest">Quest</a></dt>
+<dt><a href="model/quest/Quest.html#onCatch(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">onCatch(CatchItem, boolean, boolean)</a> - Method in class model.quest.<a href="model/quest/Quest.html" title="class in model.quest">Quest</a></dt>
 <dd>
 <div class="block">เรียกทุกครั้งที่ดึงของขึ้นมาได้</div>
 </dd>
-<dt><a href="system/QuestSystem.html#onCatch(model.CatchItem,boolean,boolean)" class="member-name-link">onCatch(CatchItem, boolean, boolean)</a> - Method in class system.<a href="system/QuestSystem.html" title="class in system">QuestSystem</a></dt>
+<dt><a href="system/QuestSystem.html#onCatch(model.catchitem.CatchItem,boolean,boolean)" class="member-name-link">onCatch(CatchItem, boolean, boolean)</a> - Method in class system.<a href="system/QuestSystem.html" title="class in system">QuestSystem</a></dt>
 <dd>
 <div class="block">เรียกทุกครั้งที่ดึงของขึ้นมาได้สำเร็จ
  แต่ละเควสตัดสินเองว่าของชิ้นนี้นับไหม (Polymorphism ผ่าน matches())</div>
@@ -2616,7 +2629,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="screen/effect/SplashParticle.html#onUpdate(double)" class="member-name-link">onUpdate(double)</a> - Method in class screen.effect.<a href="screen/effect/SplashParticle.html" title="class in screen.effect">SplashParticle</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Player.html#openTreasure(model.TreasureChest)" class="member-name-link">openTreasure(TreasureChest)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
+<dt><a href="model/Player.html#openTreasure(model.catchitem.TreasureChest)" class="member-name-link">openTreasure(TreasureChest)</a> - Method in class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>
 <div class="block">เปิดหีบสมบัติ: เพิ่มเหยื่อที่อยู่ในหีบให้ผู้เล่น (ไม่ได้เงิน)</div>
 </dd>
@@ -2640,7 +2653,10 @@ loadScripts(document, 'script');</script>
 <div class="block">เล่นเสียงประกอบ เช่น play("splash") จะเล่นไฟล์ sounds/splash.wav</div>
 </dd>
 <dt><a href="model/Player.html" class="type-name-link" title="class in model">Player</a> - Class in <a href="model/package-summary.html">model</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">ข้อมูลทั้งหมดของผู้เล่น: เงิน กระเป๋า เหยื่อ อุปกรณ์ สมุดสะสม ตู้ปลา เวลา เควส เครื่องปรุง และบัฟ
+ Player เก็บ object ของคลาสอื่นไว้ในตัว แล้วเรียกใช้ แต่ละคลาสดูแลข้อมูลของตัวเอง</div>
+</dd>
 <dt><a href="model/Player.html#%3Cinit%3E()" class="member-name-link">Player()</a> - Constructor for class model.<a href="model/Player.html" title="class in model">Player</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/PlayerCharacter.html" class="type-name-link" title="class in screen">PlayerCharacter</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
@@ -2652,7 +2668,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/PlayerCharacter.html#%3Cinit%3E()" class="member-name-link">PlayerCharacter()</a> - Constructor for class screen.<a href="screen/PlayerCharacter.html" title="class in screen">PlayerCharacter</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#priceOf(java.lang.String)" class="member-name-link">priceOf(String)</a> - Static method in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#priceOf(java.lang.String)" class="member-name-link">priceOf(String)</a> - Static method in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>
 <div class="block">ราคาขายของขยะแต่ละชนิด</div>
 </dd>
@@ -2692,14 +2708,14 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="exception/QuestNotCompleteException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">QuestNotCompleteException(String)</a> - Constructor for exception class exception.<a href="exception/QuestNotCompleteException.html" title="class in exception">QuestNotCompleteException</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/QuestPanel.html" class="type-name-link" title="class in screen">QuestPanel</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/QuestPanel.html" class="type-name-link" title="class in screen.panel">QuestPanel</a> - Class in <a href="screen/panel/package-summary.html">screen.panel</a></dt>
 <dd>
 <div class="block">หน้าบอร์ดเควส (กด E ที่บอร์ดเควส)
 
  แสดงเควส 3 ข้อเป็นการ์ด: ข้อความเควส, แถบความคืบหน้า, รางวัล และปุ่ม CLAIM
  ปุ่ม CLAIM กดได้เฉพาะข้อที่ทำเสร็จแล้ว → ได้เหยื่อ แล้วมีเควสใหม่มาแทน</div>
 </dd>
-<dt><a href="screen/QuestPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">QuestPanel(Player, Runnable, Runnable)</a> - Constructor for class screen.<a href="screen/QuestPanel.html" title="class in screen">QuestPanel</a></dt>
+<dt><a href="screen/panel/QuestPanel.html#%3Cinit%3E(model.Player,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">QuestPanel(Player, Runnable, Runnable)</a> - Constructor for class screen.panel.<a href="screen/panel/QuestPanel.html" title="class in screen.panel">QuestPanel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/QuickTravelBar.html#QUESTS" class="member-name-link">QUESTS</a> - Static variable in class screen.<a href="screen/QuickTravelBar.html" title="class in screen">QuickTravelBar</a></dt>
 <dd>&nbsp;</dd>
@@ -2749,12 +2765,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">สุ่มตำแหน่งฟองน้ำจุดใหม่</div>
 </dd>
-<dt><a href="model/RareFish.html" class="type-name-link" title="class in model">RareFish</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/RareFish.html" class="type-name-link" title="class in model.catchitem">RareFish</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">ปลาหายาก: กระชากแรงเป็นจังหวะ ทุก 3 วินาที จะกระชากแรงขึ้น 1.6 เท่า นาน 0.8 วินาที
  ผู้เล่นจับจังหวะได้ ถ้าเห็นปลากระชากให้ปล่อยสายก่อน</div>
 </dd>
-<dt><a href="model/RareFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">RareFish(String, int, double, double)</a> - Constructor for class model.<a href="model/RareFish.html" title="class in model">RareFish</a></dt>
+<dt><a href="model/catchitem/RareFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">RareFish(String, int, double, double)</a> - Constructor for class model.catchitem.<a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/UIStyle.html#rarityColor(java.lang.String)" class="member-name-link">rarityColor(String)</a> - Static method in class screen.<a href="screen/UIStyle.html" title="class in screen">UIStyle</a></dt>
 <dd>&nbsp;</dd>
@@ -2787,7 +2803,7 @@ loadScripts(document, 'script');</script>
  | Seafood Feast  | ปลา Epic 1 + ปลาอะไรก็ได้ 2 + Spice Box        | ปลา Rare+ บ่อยขึ้น      | 120 | x2.5 |
  | Seaweed Snack  | สาหร่าย 2                                      | ขยะลดลงครึ่งหนึ่ง        | 60  | x1.5 |</div>
 </dd>
-<dt><a href="model/FishCollection.html#record(model.Fish)" class="member-name-link">record(Fish)</a> - Method in class model.<a href="model/FishCollection.html" title="class in model">FishCollection</a></dt>
+<dt><a href="model/FishCollection.html#record(model.catchitem.Fish)" class="member-name-link">record(Fish)</a> - Method in class model.<a href="model/FishCollection.html" title="class in model">FishCollection</a></dt>
 <dd>
 <div class="block">บันทึกปลาที่จับได้</div>
 </dd>
@@ -2810,7 +2826,7 @@ loadScripts(document, 'script');</script>
  ระยะ 100% = ปลาหนี
  ความตึงถึงค่าสูงสุดของคันเบ็ด = สายขาด</div>
 </dd>
-<dt><a href="system/ReelingSystem.html#%3Cinit%3E(model.CatchItem,system.ReelStats,double)" class="member-name-link">ReelingSystem(CatchItem, ReelStats, double)</a> - Constructor for class system.<a href="system/ReelingSystem.html" title="class in system">ReelingSystem</a></dt>
+<dt><a href="system/ReelingSystem.html#%3Cinit%3E(model.catchitem.CatchItem,system.ReelStats,double)" class="member-name-link">ReelingSystem(CatchItem, ReelStats, double)</a> - Constructor for class system.<a href="system/ReelingSystem.html" title="class in system">ReelingSystem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/ReelState.html" class="type-name-link" title="enum class in system">ReelState</a> - Enum Class in <a href="system/package-summary.html">system</a></dt>
 <dd>
@@ -2823,7 +2839,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="system/ReelStats.html#%3Cinit%3E()" class="member-name-link">ReelStats()</a> - Constructor for class system.<a href="system/ReelStats.html" title="class in system">ReelStats</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/Inventory.html#removeFish(model.Fish)" class="member-name-link">removeFish(Fish)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
+<dt><a href="model/Inventory.html#removeFish(model.catchitem.Fish)" class="member-name-link">removeFish(Fish)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
 <dd>
 <div class="block">เอาปลาออกจากกระเป๋าโดยไม่ได้เงิน (ใช้ตอนเอาปลาไปทำอาหาร)</div>
 </dd>
@@ -2865,7 +2881,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/effect/Ripple.html#%3Cinit%3E(double,double,double,double)" class="member-name-link">Ripple(double, double, double, double)</a> - Constructor for class screen.effect.<a href="screen/effect/Ripple.html" title="class in screen.effect">Ripple</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/RiverBackground.html" class="type-name-link" title="class in screen">RiverBackground</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/background/RiverBackground.html" class="type-name-link" title="class in screen.background">RiverBackground</a> - Class in <a href="screen/background/package-summary.html">screen.background</a></dt>
 <dd>
 <div class="block">ฉากหลังของแผนที่แม่น้ำ (ฉากเดิมของเกม)
  พื้นหญ้า หาดแคบ ใบบัว ต้นกก และต้นไม้ใบกลม
@@ -2874,7 +2890,7 @@ loadScripts(document, 'script');</script>
  - ป่าด้านซ้ายและขวา: สุ่ม
  - หมู่บ้านกลางแผนที่ (x 620 - 1980): จัดวางเองทีละจุด ไม่ให้บังสิ่งก่อสร้าง</div>
 </dd>
-<dt><a href="screen/RiverBackground.html#%3Cinit%3E(model.map.GameMap)" class="member-name-link">RiverBackground(GameMap)</a> - Constructor for class screen.<a href="screen/RiverBackground.html" title="class in screen">RiverBackground</a></dt>
+<dt><a href="screen/background/RiverBackground.html#%3Cinit%3E(model.map.GameMap)" class="member-name-link">RiverBackground(GameMap)</a> - Constructor for class screen.background.<a href="screen/background/RiverBackground.html" title="class in screen.background">RiverBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/map/RiverMap.html" class="type-name-link" title="class in model.map">RiverMap</a> - Class in <a href="model/map/package-summary.html">model.map</a></dt>
 <dd>
@@ -2885,7 +2901,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="model/map/RiverMap.html#%3Cinit%3E()" class="member-name-link">RiverMap()</a> - Constructor for class model.map.<a href="model/map/RiverMap.html" title="class in model.map">RiverMap</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#rocks" class="member-name-link">rocks</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#rocks" class="member-name-link">rocks</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/RodAndBobber.html" class="type-name-link" title="class in screen">RodAndBobber</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
 <dd>
@@ -2940,9 +2956,15 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/package-summary.html">screen</a> - package screen</dt>
 <dd>&nbsp;</dd>
+<dt><a href="screen/art/package-summary.html">screen.art</a> - package screen.art</dt>
+<dd>&nbsp;</dd>
+<dt><a href="screen/background/package-summary.html">screen.background</a> - package screen.background</dt>
+<dd>&nbsp;</dd>
 <dt><a href="screen/effect/package-summary.html">screen.effect</a> - package screen.effect</dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SeaBackground.html" class="type-name-link" title="class in screen">SeaBackground</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/package-summary.html">screen.panel</a> - package screen.panel</dt>
+<dd>&nbsp;</dd>
+<dt><a href="screen/background/SeaBackground.html" class="type-name-link" title="class in screen.background">SeaBackground</a> - Class in <a href="screen/background/package-summary.html">screen.background</a></dt>
 <dd>
 <div class="block">ฉากหลังของแผนที่ทะเล
  หญ้าริมหาดด้านบน หาดทรายกว้าง เปลือกหอย ปลาดาว ร่มชายหาด ต้นมะพร้าว
@@ -2951,7 +2973,7 @@ loadScripts(document, 'script');</script>
  override จากคลาสแม่: drawLand, drawWaterDecorations, drawShoreDecorations,
  drawTree (ต้นมะพร้าว), getWaterColor (สีน้ำทะเล) และ drawObjects (เพิ่มร่มชายหาด)</div>
 </dd>
-<dt><a href="screen/SeaBackground.html#%3Cinit%3E(model.map.GameMap)" class="member-name-link">SeaBackground(GameMap)</a> - Constructor for class screen.<a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></dt>
+<dt><a href="screen/background/SeaBackground.html#%3Cinit%3E(model.map.GameMap)" class="member-name-link">SeaBackground(GameMap)</a> - Constructor for class screen.background.<a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="exception/SeaLockedException.html" class="type-name-link" title="class in exception">SeaLockedException</a> - Exception Class in <a href="exception/package-summary.html">exception</a></dt>
 <dd>
@@ -2982,7 +3004,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="data/RecipeData.html#SEASONING_PRICES" class="member-name-link">SEASONING_PRICES</a> - Static variable in class data.<a href="data/RecipeData.html" title="class in data">RecipeData</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#SEAWEED" class="member-name-link">SEAWEED</a> - Static variable in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#SEAWEED" class="member-name-link">SEAWEED</a> - Static variable in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/GrillingSystem.html#SECOND_SIDE_SPEEDUP" class="member-name-link">SECOND_SIDE_SPEEDUP</a> - Static variable in class system.<a href="system/GrillingSystem.html" title="class in system">GrillingSystem</a></dt>
 <dd>&nbsp;</dd>
@@ -3000,9 +3022,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ขายปลาทั้งหมด ยกเว้นตัวเรืองแสง คืนค่าเงินรวมที่ได้</div>
 </dd>
-<dt><a href="model/Inventory.html#sellFish(model.Fish)" class="member-name-link">sellFish(Fish)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
+<dt><a href="model/Inventory.html#sellFish(model.catchitem.Fish)" class="member-name-link">sellFish(Fish)</a> - Method in class model.<a href="model/Inventory.html" title="class in model">Inventory</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="system/ShopSystem.html#sellFish(model.Player,model.Fish)" class="member-name-link">sellFish(Player, Fish)</a> - Method in class system.<a href="system/ShopSystem.html" title="class in system">ShopSystem</a></dt>
+<dt><a href="system/ShopSystem.html#sellFish(model.Player,model.catchitem.Fish)" class="member-name-link">sellFish(Player, Fish)</a> - Method in class system.<a href="system/ShopSystem.html" title="class in system">ShopSystem</a></dt>
 <dd>
 <div class="block">ขายปลา 1 ตัว คืนค่าเงินที่ได้</div>
 </dd>
@@ -3112,7 +3134,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">เรียกเมื่อทุ่นตกน้ำ พร้อมระยะเหวี่ยง 0.0 - 1.0</div>
 </dd>
-<dt><a href="screen/MessageDialog.html#setOnClosed(java.lang.Runnable)" class="member-name-link">setOnClosed(Runnable)</a> - Method in class screen.<a href="screen/MessageDialog.html" title="class in screen">MessageDialog</a></dt>
+<dt><a href="screen/panel/MessageDialog.html#setOnClosed(java.lang.Runnable)" class="member-name-link">setOnClosed(Runnable)</a> - Method in class screen.panel.<a href="screen/panel/MessageDialog.html" title="class in screen.panel">MessageDialog</a></dt>
 <dd>
 <div class="block">กำหนดสิ่งที่ทำทุกครั้งที่กล่องปิด (เช่น คืนการควบคุมให้ฉากเกม)</div>
 </dd>
@@ -3164,7 +3186,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ซื้อตั๋วเรือแล้ว: เควสใหม่สุ่มปลาทะเลได้ด้วย (Player.setSeaUnlocked เรียกให้)</div>
 </dd>
-<dt><a href="model/Fish.html#setShiny(boolean)" class="member-name-link">setShiny(boolean)</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#setShiny(boolean)" class="member-name-link">setShiny(boolean)</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/AquariumTank.html#setSlot(int,java.lang.String,model.FishCollection)" class="member-name-link">setSlot(int, String, FishCollection)</a> - Method in class model.<a href="model/AquariumTank.html" title="class in model">AquariumTank</a></dt>
 <dd>
@@ -3184,11 +3206,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ตั้งระยะจากขอบบนของป้ายแจ้งเตือน (GameScreen ส่งความสูงแถบด้านบนมา)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#setView(double,double,double,double)" class="member-name-link">setView(double, double, double, double)</a> - Method in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#setView(double,double,double,double)" class="member-name-link">setView(double, double, double, double)</a> - Method in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>
 <div class="block">บอกว่าตอนนี้จอเห็นส่วนไหนของโลก (เรียกทุกเฟรมก่อนวาด)</div>
 </dd>
-<dt><a href="model/Fish.html#setWeight(double)" class="member-name-link">setWeight(double)</a> - Method in class model.<a href="model/Fish.html" title="class in model">Fish</a></dt>
+<dt><a href="model/catchitem/Fish.html#setWeight(double)" class="member-name-link">setWeight(double)</a> - Method in class model.catchitem.<a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/BossSpawner.html#SHADOW_SECONDS" class="member-name-link">SHADOW_SECONDS</a> - Static variable in class system.<a href="system/BossSpawner.html" title="class in system">BossSpawner</a></dt>
 <dd>
@@ -3202,7 +3224,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">โอกาสที่ปลาจะเป็นตัวเรืองแสง (1.5% ≈ 1 ใน 67 ตัว) เท่ากันทุกชนิด</div>
 </dd>
-<dt><a href="screen/SparkleArt.html#SHINY_COLOR" class="member-name-link">SHINY_COLOR</a> - Static variable in class screen.<a href="screen/SparkleArt.html" title="class in screen">SparkleArt</a></dt>
+<dt><a href="screen/art/SparkleArt.html#SHINY_COLOR" class="member-name-link">SHINY_COLOR</a> - Static variable in class screen.art.<a href="screen/art/SparkleArt.html" title="class in screen.art">SparkleArt</a></dt>
 <dd>
 <div class="block">สีประกายของปลาเรืองแสง (ทองอ่อน)</div>
 </dd>
@@ -3219,12 +3241,12 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="world/ShopBuilding.html#%3Cinit%3E(java.lang.Runnable)" class="member-name-link">ShopBuilding(Runnable)</a> - Constructor for class world.<a href="world/ShopBuilding.html" title="class in world">ShopBuilding</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/ShopPanel.html" class="type-name-link" title="class in screen">ShopPanel</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/panel/ShopPanel.html" class="type-name-link" title="class in screen.panel">ShopPanel</a> - Class in <a href="screen/panel/package-summary.html">screen.panel</a></dt>
 <dd>
 <div class="block">หน้าต่างร้านค้า มี 4 แท็บ
  1.</div>
 </dd>
-<dt><a href="screen/ShopPanel.html#%3Cinit%3E(model.Player,system.ShopSystem,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">ShopPanel(Player, ShopSystem, Runnable, Runnable)</a> - Constructor for class screen.<a href="screen/ShopPanel.html" title="class in screen">ShopPanel</a></dt>
+<dt><a href="screen/panel/ShopPanel.html#%3Cinit%3E(model.Player,system.ShopSystem,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">ShopPanel(Player, ShopSystem, Runnable, Runnable)</a> - Constructor for class screen.panel.<a href="screen/panel/ShopPanel.html" title="class in screen.panel">ShopPanel</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/ShopSystem.html" class="type-name-link" title="class in system">ShopSystem</a> - Class in <a href="system/package-summary.html">system</a></dt>
 <dd>
@@ -3244,13 +3266,13 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ตัดสินว่าควรชูปลาไหม</div>
 </dd>
-<dt><a href="screen/MessageDialog.html#show(javafx.scene.layout.StackPane)" class="member-name-link">show(StackPane)</a> - Method in class screen.<a href="screen/MessageDialog.html" title="class in screen">MessageDialog</a></dt>
+<dt><a href="screen/panel/MessageDialog.html#show(javafx.scene.layout.StackPane)" class="member-name-link">show(StackPane)</a> - Method in class screen.panel.<a href="screen/panel/MessageDialog.html" title="class in screen.panel">MessageDialog</a></dt>
 <dd>
 <div class="block">แสดงกล่องข้อความทับหน้าจอ</div>
 </dd>
 <dt><a href="screen/GameScreen.html#show(javafx.stage.Stage,model.Player)" class="member-name-link">show(Stage, Player)</a> - Method in class screen.<a href="screen/GameScreen.html" title="class in screen">GameScreen</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/FishingMinigame.html#show(javafx.stage.Stage,model.Player,model.CatchItem,model.Bait,double,javafx.scene.control.Label,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">show(Stage, Player, CatchItem, Bait, double, Label, Runnable, Runnable)</a> - Method in class screen.<a href="screen/FishingMinigame.html" title="class in screen">FishingMinigame</a></dt>
+<dt><a href="screen/FishingMinigame.html#show(javafx.stage.Stage,model.Player,model.catchitem.CatchItem,model.Bait,double,javafx.scene.control.Label,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">show(Stage, Player, CatchItem, Bait, double, Label, Runnable, Runnable)</a> - Method in class screen.<a href="screen/FishingMinigame.html" title="class in screen">FishingMinigame</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/CatchCelebration.html#SHOW_SECONDS" class="member-name-link">SHOW_SECONDS</a> - Static variable in class system.<a href="system/CatchCelebration.html" title="class in system">CatchCelebration</a></dt>
 <dd>
@@ -3275,7 +3297,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="system/GrillingSystem.html#SIDE_COUNT" class="member-name-link">SIDE_COUNT</a> - Static variable in class system.<a href="system/GrillingSystem.html" title="class in system">GrillingSystem</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/ItemArt.html#SIZE" class="member-name-link">SIZE</a> - Static variable in class screen.<a href="screen/ItemArt.html" title="class in screen">ItemArt</a></dt>
+<dt><a href="screen/art/ItemArt.html#SIZE" class="member-name-link">SIZE</a> - Static variable in class screen.art.<a href="screen/art/ItemArt.html" title="class in screen.art">ItemArt</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/GameClock.html#skipTo(double)" class="member-name-link">skipTo(double)</a> - Method in class system.<a href="system/GameClock.html" title="class in system">GameClock</a></dt>
 <dd>
@@ -3305,7 +3327,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="screen/effect/Sparkle.html#%3Cinit%3E(double,double,double,double,double,double,javafx.scene.paint.Color)" class="member-name-link">Sparkle(double, double, double, double, double, double, Color)</a> - Constructor for class screen.effect.<a href="screen/effect/Sparkle.html" title="class in screen.effect">Sparkle</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/SparkleArt.html" class="type-name-link" title="class in screen">SparkleArt</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/art/SparkleArt.html" class="type-name-link" title="class in screen.art">SparkleArt</a> - Class in <a href="screen/art/package-summary.html">screen.art</a></dt>
 <dd>
 <div class="block">ส่วนวาดประกายวิ้ง ๆ แบบ Pixel Art (ใช้ซ้ำได้หลายที่)
 
@@ -3405,9 +3427,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ราคาตั๋วเรือ (จ่ายครั้งเดียว หลังจากนั้นไปกลับฟรี) — ปรับสมดุลเงิน เดิม 3000</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#TILE" class="member-name-link">TILE</a> - Static variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#TILE" class="member-name-link">TILE</a> - Static variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="model/JunkItem.html#TIN_CAN" class="member-name-link">TIN_CAN</a> - Static variable in class model.<a href="model/JunkItem.html" title="class in model">JunkItem</a></dt>
+<dt><a href="model/catchitem/JunkItem.html#TIN_CAN" class="member-name-link">TIN_CAN</a> - Static variable in class model.catchitem.<a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/QuestSystem.html#toSaveText()" class="member-name-link">toSaveText()</a> - Method in class system.<a href="system/QuestSystem.html" title="class in system">QuestSystem</a></dt>
 <dd>
@@ -3435,7 +3457,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">หีบสมบัติ: ประกายสีทองเท่าปลา Epic</div>
 </dd>
-<dt><a href="model/TreasureChest.html" class="type-name-link" title="class in model">TreasureChest</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html" class="type-name-link" title="class in model.catchitem">TreasureChest</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">หีบสมบัติที่ดึงขึ้นมาจากน้ำ
 
@@ -3443,9 +3465,9 @@ loadScripts(document, 'script');</script>
  ของข้างในถูกสุ่มตอนสร้างหีบ (ใน FishingSystem) แล้วเปิดทันทีตอนดึงขึ้นมาได้
  หีบจึงไม่ถูกเก็บไว้ใน Inventory</div>
 </dd>
-<dt><a href="model/TreasureChest.html#%3Cinit%3E(java.lang.String,int)" class="member-name-link">TreasureChest(String, int)</a> - Constructor for class model.<a href="model/TreasureChest.html" title="class in model">TreasureChest</a></dt>
+<dt><a href="model/catchitem/TreasureChest.html#%3Cinit%3E(java.lang.String,int)" class="member-name-link">TreasureChest(String, int)</a> - Constructor for class model.catchitem.<a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#trees" class="member-name-link">trees</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#trees" class="member-name-link">trees</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/buff/BiteSpeedBuff.html#TYPE" class="member-name-link">TYPE</a> - Static variable in class model.buff.<a href="model/buff/BiteSpeedBuff.html" title="class in model.buff">BiteSpeedBuff</a></dt>
 <dd>&nbsp;</dd>
@@ -3469,11 +3491,11 @@ loadScripts(document, 'script');</script>
  - ปุ่มและ ComboBox: ห้ามถูกบีบให้แคบกว่าข้อความ (setMinWidth(USE_PREF_SIZE))
  - ข้อความ (Label): ถ้าที่ไม่พอให้ขึ้นบรรทัดใหม่แทน (setWrapText) และห้ามถูกบีบความสูง</div>
 </dd>
-<dt><a href="model/UncommonFish.html" class="type-name-link" title="class in model">UncommonFish</a> - Class in <a href="model/package-summary.html">model</a></dt>
+<dt><a href="model/catchitem/UncommonFish.html" class="type-name-link" title="class in model.catchitem">UncommonFish</a> - Class in <a href="model/catchitem/package-summary.html">model.catchitem</a></dt>
 <dd>
 <div class="block">ปลาไม่ธรรมดา: ดิ้นสม่ำเสมอ แต่แรงกว่าและว่ายเร็วกว่าปลาธรรมดา</div>
 </dd>
-<dt><a href="model/UncommonFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">UncommonFish(String, int, double, double)</a> - Constructor for class model.<a href="model/UncommonFish.html" title="class in model">UncommonFish</a></dt>
+<dt><a href="model/catchitem/UncommonFish.html#%3Cinit%3E(java.lang.String,int,double,double)" class="member-name-link">UncommonFish(String, int, double, double)</a> - Constructor for class model.catchitem.<a href="model/catchitem/UncommonFish.html" title="class in model.catchitem">UncommonFish</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="model/buff/Buff.html#update(double)" class="member-name-link">update(double)</a> - Method in class model.buff.<a href="model/buff/Buff.html" title="class in model.buff">Buff</a></dt>
 <dd>
@@ -3582,13 +3604,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#viewHeight" class="member-name-link">viewHeight</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#viewHeight" class="member-name-link">viewHeight</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#viewWidth" class="member-name-link">viewWidth</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#viewWidth" class="member-name-link">viewWidth</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#viewX" class="member-name-link">viewX</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#viewX" class="member-name-link">viewX</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="screen/WorldBackground.html#viewY" class="member-name-link">viewY</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#viewY" class="member-name-link">viewY</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="screen/VolumeControls.html" class="type-name-link" title="class in screen">VolumeControls</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
 <dd>
@@ -3652,7 +3674,7 @@ the order they are declared.</div>
 <dd>
 <div class="block">ใส่ Random เองได้ (ใช้ใน JUnit ให้ผลเหมือนเดิมทุกครั้ง)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#width" class="member-name-link">width</a> - Variable in class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#width" class="member-name-link">width</a> - Variable in class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="world/WorldObject.html#width" class="member-name-link">width</a> - Variable in class world.<a href="world/WorldObject.html" title="class in world">WorldObject</a></dt>
 <dd>&nbsp;</dd>
@@ -3672,14 +3694,14 @@ the order they are declared.</div>
 <dd>
 <div class="block">ความกว้างของโลก (พิกเซล)</div>
 </dd>
-<dt><a href="screen/WorldBackground.html" class="type-name-link" title="class in screen">WorldBackground</a> - Class in <a href="screen/package-summary.html">screen</a></dt>
+<dt><a href="screen/background/WorldBackground.html" class="type-name-link" title="class in screen.background">WorldBackground</a> - Class in <a href="screen/background/package-summary.html">screen.background</a></dt>
 <dd>
 <div class="block">คลาสแม่ของฉากหลังทุกแผนที่ วาดแบบ Pixel Art ด้วยโค้ด (ไม่ใช้ไฟล์รูป)
 
  แบ่งเป็น 3 ชั้น
  1.</div>
 </dd>
-<dt><a href="screen/WorldBackground.html#%3Cinit%3E(model.map.GameMap)" class="member-name-link">WorldBackground(GameMap)</a> - Constructor for class screen.<a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></dt>
+<dt><a href="screen/background/WorldBackground.html#%3Cinit%3E(model.map.GameMap)" class="member-name-link">WorldBackground(GameMap)</a> - Constructor for class screen.background.<a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="system/WorldLayout.html" class="type-name-link" title="class in system">WorldLayout</a> - Class in <a href="system/package-summary.html">system</a></dt>
 <dd>

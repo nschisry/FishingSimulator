@@ -65,7 +65,7 @@ loadScripts(document, 'script');</script>
  ชนิดที่เคยได้ตัวเรืองแสง จะว่ายพร้อมประกายกะพริบ
  กด E เพื่อเปิดหน้าเลือกปลา</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/AquariumPanel.html" title="class in screen">AquariumPanel</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/panel/AquariumPanel.html" title="class in screen.panel">AquariumPanel</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">หน้าเลือกปลาโชว์ในตู้ปลา (กด E ที่ตู้ปลา)
 
@@ -82,7 +82,10 @@ loadScripts(document, 'script');</script>
  คลาสนี้ไม่มีโค้ดหน้าจอ จึงเขียน JUnit ทดสอบได้ (ส่วนวาดอยู่ใน world/Aquarium)</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/Bait.html" title="class in model">Bait</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">เหยื่อตกปลา 1 ชนิด เก็บชื่อ ราคา ระดับคุณภาพ และจำนวนที่มี
+ ยิ่งคุณภาพสูง ยิ่งมีโอกาสได้ปลาหายาก (Bare Hook ใช้ได้ไม่จำกัด)</div>
+</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="model/buff/BiteSpeedBuff.html" title="class in model.buff">BiteSpeedBuff</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">บัฟจาก Grilled Fish: ปลากินเหยื่อเร็วขึ้น 30%</div>
@@ -100,7 +103,7 @@ loadScripts(document, 'script');</script>
 <div class="block">รายชื่อปลาบอสทั้งหมด (แยกจาก FishData เพราะบอสไม่อยู่ในการสุ่มปลาปกติ)
  มี Old Whiskers (แม่น้ำ) และ Kraken (ทะเล) — แผนที่บอกชื่อบอสของตัวเองด้วย GameMap.getBossName()</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/BossFish.html" title="class in model">BossFish</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/BossFish.html" title="class in model.catchitem">BossFish</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">คลาสแม่ของปลาบอส (ปลาในตำนานที่โผล่นาน ๆ ครั้ง)
 
@@ -194,7 +197,7 @@ loadScripts(document, 'script');</script>
  เก็บแค่ "ตัวเลขและเงื่อนไข" ไว้ที่นี่ ส่วนการวาดอยู่ใน FishingWorld
  (ไม่มีส่วนหน้าจอ จึงเขียน JUnit ทดสอบได้)</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/CatchItem.html" title="class in model">CatchItem</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/CatchItem.html" title="class in model.catchitem">CatchItem</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">คลาสแม่ของ "ทุกอย่างที่ดึงขึ้นมาจากน้ำได้" ได้แก่ ปลา ขยะ และหีบสมบัติ
 
@@ -214,7 +217,7 @@ loadScripts(document, 'script');</script>
 <div class="block">เควสจับปลาชนิดที่กำหนด เช่น "Catch 2 Salmon"
  รางวัลขึ้นกับความหายากของปลาชนิดนั้น (ยิ่งหายาก รางวัลยิ่งดี)</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/CollectionPanel.html" title="class in screen">CollectionPanel</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/panel/CollectionPanel.html" title="class in screen.panel">CollectionPanel</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">สมุดสะสมปลา: ปลาทั้ง 40 ชนิด แยก 2 แท็บ RIVER / SEA (แท็บละ 20 ชนิด)
  แต่ละแท็บมีหมวด BOSS ของแผนที่นั้นต่อท้าย (RIVER = Old Whiskers, SEA = Kraken)
@@ -222,11 +225,11 @@ loadScripts(document, 'script');</script>
  บอสที่ยังจับไม่ได้แสดงคำใบ้ว่าโผล่ตอนไหน
  เปิดสมุดตอนอยู่แผนที่ไหน แท็บของแผนที่นั้นจะถูกเลือกไว้ก่อน</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/CommonFish.html" title="class in model">CommonFish</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/CommonFish.html" title="class in model.catchitem">CommonFish</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ปลาธรรมดา: ดิ้นเบาและสม่ำเสมอ ดึงง่าย</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/CookingPanel.html" title="class in screen">CookingPanel</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/panel/CookingPanel.html" title="class in screen.panel">CookingPanel</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">หน้าสูตรอาหารที่กองไฟ (กด E ที่กองไฟ → COOK)
 
@@ -266,7 +269,7 @@ loadScripts(document, 'script');</script>
  ทุกเอฟเฟกต์มีตำแหน่ง อายุ และเวลาที่จะหายไป
  คลาสลูกต้องกำหนดวิธีวาดตัวเองผ่านเมธอด draw()</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/EpicFish.html" title="class in model">EpicFish</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/EpicFish.html" title="class in model.catchitem">EpicFish</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ปลาระดับ Epic: แรงดิ้นขึ้นลงเป็นคลื่น ระหว่าง 20 ถึง 40
  ใช้ฟังก์ชัน sin ทำให้แรงค่อย ๆ เพิ่มแล้วค่อย ๆ ลด</div>
@@ -278,7 +281,7 @@ loadScripts(document, 'script');</script>
  ทุกชิ้นมีชื่อและเลเวล 1-5 และอัปเกรดด้วยกติกาเดียวกัน
  แต่ละคลาสลูกจะปรับค่าคนละตัวใน applyTo()</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/Fish.html" title="class in model">Fish</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/Fish.html" title="class in model.catchitem">Fish</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">คลาสแม่ของปลาทุกชนิด (สืบทอดจาก CatchItem เหมือนขยะและหีบสมบัติ)
 
@@ -286,7 +289,7 @@ loadScripts(document, 'script');</script>
  แต่ "วิธีดิ้น" ต่างกันตามความหายาก จึงให้คลาสลูกเป็นคนกำหนด
  ผ่านเมธอด abstract getTensionRate() และ getEscapeSpeed() ที่ประกาศไว้ใน CatchItem</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/FishArt.html" title="class in screen">FishArt</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/art/FishArt.html" title="class in screen.art">FishArt</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">วาดรูปปลาแต่ละชนิดแบบ Pixel Art ด้วยโค้ด (ไม่ใช้ไฟล์รูป)</div>
 </div>
@@ -322,7 +325,11 @@ loadScripts(document, 'script');</script>
 <div class="block">คันเบ็ด: รับความตึงได้มากขึ้น และเหวี่ยงได้ไกลขึ้น</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="system/FishingSystem.html" title="class in system">FishingSystem</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">ระบบสุ่มของที่ติดเบ็ด: หีบสมบัติ ขยะ หรือปลา
+ ระดับความหายากของปลาขึ้นกับคุณภาพเหยื่อ ระยะเหวี่ยง เวลากลางคืน จุดฟองน้ำ และบัฟจากอาหาร
+ ไม่ import JavaFX จึงทดสอบด้วย JUnit ได้</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/FishingWorld.html" title="class in screen">FishingWorld</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ฉากเกมหลัก (แผนที่แม่น้ำ หรือ ทะเล — เปลี่ยนด้วย changeMap)
@@ -450,7 +457,7 @@ loadScripts(document, 'script');</script>
  - foods      อาหารที่ย่างแล้วเก็บไว้กินทีหลัง (ไม่เกิน 5 จาน)
  แยกกันเพราะหน้าปลา/ร้านขายปลา/สมุดสะสมใช้ข้อมูลที่มีเฉพาะปลา</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/InventoryPanel.html" title="class in screen">InventoryPanel</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/panel/InventoryPanel.html" title="class in screen.panel">InventoryPanel</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">หน้ากระเป๋าของผู้เล่น
  แสดงอุปกรณ์ เหยื่อ ของแปลก ถ้วยบอส และปลาที่จับได้ พร้อมรูป
@@ -458,7 +465,7 @@ loadScripts(document, 'script');</script>
  หัวข้อด้านบนกับปุ่ม CLOSE อยู่กับที่ ส่วนเนื้อหาทั้งหมดอยู่ใน ScrollPane เดียว
  (เนื้อหายาวแค่ไหนก็เลื่อนดูได้ ไม่ถูกบีบจนมองไม่เห็น)</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/ItemArt.html" title="class in screen">ItemArt</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/art/ItemArt.html" title="class in screen.art">ItemArt</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">รูปไอคอนเหยื่อ อุปกรณ์ ของแปลกที่ตกได้ (ขยะ หีบสมบัติ) อาหาร และเครื่องปรุง แบบ Pixel Art ขนาด 16 x 16 ช่อง
 
@@ -471,7 +478,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">บัฟจาก Seaweed Snack: ได้ขยะน้อยลงครึ่งหนึ่ง</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/JunkItem.html" title="class in model">JunkItem</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/JunkItem.html" title="class in model.catchitem">JunkItem</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ขยะที่ดึงขึ้นมาจากน้ำ: รองเท้าบู๊ต กระป๋อง สาหร่าย
 
@@ -483,7 +490,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">เควสเก็บขยะในแม่น้ำ (รองเท้า กระป๋อง สาหร่าย) เช่น "Clean up 2 junk items"</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/Kraken.html" title="class in model">Kraken</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/Kraken.html" title="class in model.catchitem">Kraken</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">บอสทะเล: Kraken ปลาหมึกยักษ์จากทะเลลึก
 
@@ -507,7 +514,7 @@ loadScripts(document, 'script');</script>
  Java จะขึ้น error "JavaFX runtime components are missing"
  จึงต้องมีคลาสธรรมดาคลาสนี้มาเรียก Main อีกที</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="model/LegendaryFish.html" title="class in model">LegendaryFish</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/LegendaryFish.html" title="class in model.catchitem">LegendaryFish</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ปลาในตำนาน: กระชากแบบสุ่ม เดาจังหวะไม่ได้
  ทุก ๆ 1 วินาที มีโอกาส 20% ที่ปลาจะกระชากแรงขึ้น 1.8 เท่า นาน 1 วินาที</div>
@@ -517,13 +524,17 @@ loadScripts(document, 'script');</script>
 <div class="block">บัฟจาก Seafood Feast: ได้ปลาระดับ Rare ขึ้นไปบ่อยขึ้นเล็กน้อย</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="Main.html" title="class in Unnamed Package">Main</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">จุดเริ่มต้นของเกม (JavaFX Application)
+ สร้างหน้าต่างหลัก แสดงเมนู NEW GAME / CONTINUE GAME / DEMO MODE
+ แล้วสลับไปหน้าจอเกม (GameScreen) ตามปุ่มที่ผู้เล่นเลือก</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/MenuBackground.html" title="class in screen">MenuBackground</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ฉากหลังเคลื่อนไหวของหน้าเมนูหลัก
  ท้องฟ้ายามเย็น ภูเขา เมฆลอย น้ำเป็นคลื่น ปลากระโดด และคนตกปลาบนท่าเรือ</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/MessageDialog.html" title="class in screen">MessageDialog</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/panel/MessageDialog.html" title="class in screen.panel">MessageDialog</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">กล่องข้อความแบบเดียวกับธีมเกม (ใช้แทน Alert สีขาวของ JavaFX)
 
@@ -550,7 +561,7 @@ loadScripts(document, 'script');</script>
 <div class="block">บอร์ดสมุดสะสมปลา ริมแม่น้ำ
  เดินไปใกล้ ๆ แล้วกด E เพื่อดูปลาที่ค้นพบแล้ว</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/OldWhiskers.html" title="class in model">OldWhiskers</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/OldWhiskers.html" title="class in model.catchitem">OldWhiskers</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">บอสแม่น้ำ: Old Whiskers ราชาปลาดุกยักษ์อายุร้อยปี หนวดยาว แผลเป็นเต็มตัว
 
@@ -564,7 +575,10 @@ loadScripts(document, 'script');</script>
 <div class="block">เหยื่อที่เลือกหมดแล้ว</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/Player.html" title="class in model">Player</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">ข้อมูลทั้งหมดของผู้เล่น: เงิน กระเป๋า เหยื่อ อุปกรณ์ สมุดสะสม ตู้ปลา เวลา เควส เครื่องปรุง และบัฟ
+ Player เก็บ object ของคลาสอื่นไว้ในตัว แล้วเรียกใช้ แต่ละคลาสดูแลข้อมูลของตัวเอง</div>
+</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/PlayerCharacter.html" title="class in screen">PlayerCharacter</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ตัวละครผู้เล่นบนแผนที่
@@ -591,7 +605,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
 <div class="block">กดรับรางวัลเควสที่ยังทำไม่เสร็จ</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/QuestPanel.html" title="class in screen">QuestPanel</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/panel/QuestPanel.html" title="class in screen.panel">QuestPanel</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">หน้าบอร์ดเควส (กด E ที่บอร์ดเควส)
 
@@ -614,7 +628,7 @@ loadScripts(document, 'script');</script>
  - แม่น้ำ: SHOP / QUESTS / AQUARIUM / CAMPFIRE / BOAT
  - ทะเล: SHOP / CAMPFIRE / BOAT (ทะเลไม่มีบอร์ดเควสและตู้ปลา)</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/RareFish.html" title="class in model">RareFish</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/RareFish.html" title="class in model.catchitem">RareFish</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ปลาหายาก: กระชากแรงเป็นจังหวะ ทุก 3 วินาที จะกระชากแรงขึ้น 1.6 เท่า นาน 0.8 วินาที
  ผู้เล่นจับจังหวะได้ ถ้าเห็นปลากระชากให้ปล่อยสายก่อน</div>
@@ -678,7 +692,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">วงคลื่นบนผิวน้ำ ขยายออกแล้วค่อย ๆ จางหาย</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/RiverBackground.html" title="class in screen">RiverBackground</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/background/RiverBackground.html" title="class in screen.background">RiverBackground</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ฉากหลังของแผนที่แม่น้ำ (ฉากเดิมของเกม)
  พื้นหญ้า หาดแคบ ใบบัว ต้นกก และต้นไม้ใบกลม
@@ -726,7 +740,7 @@ loadScripts(document, 'script');</script>
 
  เขียนไฟล์ด้วย FileWriter และอ่านไฟล์ด้วย BufferedReader</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/SeaBackground.html" title="class in screen">SeaBackground</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/background/SeaBackground.html" title="class in screen.background">SeaBackground</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ฉากหลังของแผนที่ทะเล
  หญ้าริมหาดด้านบน หาดทรายกว้าง เปลือกหอย ปลาดาว ร่มชายหาด ต้นมะพร้าว
@@ -763,7 +777,7 @@ loadScripts(document, 'script');</script>
 <div class="block">ร้านขายอุปกรณ์ตกปลา
  เดินไปหน้าประตูแล้วกด E เพื่อเข้าร้าน</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/ShopPanel.html" title="class in screen">ShopPanel</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/panel/ShopPanel.html" title="class in screen.panel">ShopPanel</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">หน้าต่างร้านค้า มี 4 แท็บ
  1.</div>
@@ -789,7 +803,7 @@ loadScripts(document, 'script');</script>
 
  ใช้ตอนชูปลาโชว์ (ตกได้ หรือกดปุ่ม SHOW)</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/SparkleArt.html" title="class in screen">SparkleArt</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="screen/art/SparkleArt.html" title="class in screen.art">SparkleArt</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ส่วนวาดประกายวิ้ง ๆ แบบ Pixel Art (ใช้ซ้ำได้หลายที่)
 
@@ -808,7 +822,7 @@ loadScripts(document, 'script');</script>
 <div class="block">บัฟจาก Fish Steak: สายเบ็ดรับแรงตึงได้มากขึ้น 25% (สายขาดยากขึ้น ช่วยสู้บอส)
  ปรับค่าผ่าน applyTo แบบเดียวกับสายเบ็ด (FishingLine)</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/TreasureChest.html" title="class in model">TreasureChest</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/TreasureChest.html" title="class in model.catchitem">TreasureChest</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">หีบสมบัติที่ดึงขึ้นมาจากน้ำ
 
@@ -825,7 +839,7 @@ loadScripts(document, 'script');</script>
  - ปุ่มและ ComboBox: ห้ามถูกบีบให้แคบกว่าข้อความ (setMinWidth(USE_PREF_SIZE))
  - ข้อความ (Label): ถ้าที่ไม่พอให้ขึ้นบรรทัดใหม่แทน (setWrapText) และห้ามถูกบีบความสูง</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/UncommonFish.html" title="class in model">UncommonFish</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="model/catchitem/UncommonFish.html" title="class in model.catchitem">UncommonFish</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ปลาไม่ธรรมดา: ดิ้นสม่ำเสมอ แต่แรงกว่าและว่ายเร็วกว่าปลาธรรมดา</div>
 </div>
@@ -869,7 +883,7 @@ loadScripts(document, 'script');</script>
 
  ชนิดอากาศเก็บเป็นข้อความ (CLEAR / RAIN / STORM / FOG) ให้บอสใช้เช็คเงื่อนไขโผล่ (BossFish.canAppear)</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/WorldBackground.html" title="class in screen">WorldBackground</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="screen/background/WorldBackground.html" title="class in screen.background">WorldBackground</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">คลาสแม่ของฉากหลังทุกแผนที่ วาดแบบ Pixel Art ด้วยโค้ด (ไม่ใช้ไฟล์รูป)
 
